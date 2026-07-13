@@ -64,9 +64,9 @@ body::before {
 .brand > span:last-child { display: grid; gap: 1px; }
 .brand strong { font: 600 12px/1.1 Georgia, serif; letter-spacing: .14em; }
 .brand small { font-size: 10px; color: var(--muted); letter-spacing: .22em; }
-.main-nav { display: flex; align-items: center; gap: 34px; }
-.main-nav a { font-size: 13px; color: var(--muted); transition: color .18s; }
-.main-nav a:hover { color: var(--vermilion); }
+.main-nav { display: flex; align-items: center; gap: 30px; }
+.main-nav button { border: 0; padding: 7px 0; background: transparent; font-size: 12px; color: var(--muted); transition: color .18s; cursor: pointer; }
+.main-nav button:hover, .main-nav button.active { color: var(--vermilion); }
 .lang-toggle {
   justify-self: end;
   border: 0;
@@ -143,6 +143,29 @@ body::before {
   border-radius: 20px;
   padding: 2px 5px;
 }
+
+.section-tabs-shell { padding: 0 clamp(24px, 5vw, 76px); border-bottom: 1px solid var(--rule); background: rgba(250,248,242,.34); }
+.section-tabs { max-width: 1290px; margin: 0 auto; height: 58px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.section-tabs button {
+  border: 0;
+  border-left: 1px solid var(--rule);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 12px;
+  position: relative;
+}
+.section-tabs button:last-child { border-right: 1px solid var(--rule); }
+.section-tabs button span { color: #aaa69d; font: 500 9px Georgia, serif; }
+.section-tabs button::after { content: ""; position: absolute; left: 18%; right: 18%; bottom: -1px; height: 2px; background: var(--indigo); transform: scaleX(0); transition: transform .18s; }
+.section-tabs button:hover, .section-tabs button.active { color: var(--indigo); background: rgba(255,255,255,.32); }
+.section-tabs button.active::after { transform: scaleX(1); }
+.content-panel { animation: panel-in .24s ease-out both; }
+@keyframes panel-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
 
 .intro-section {
   max-width: 1440px;
@@ -283,6 +306,82 @@ body::before {
 .story-source a { width: fit-content; display: flex; align-items: center; gap: 11px; color: var(--vermilion); font-size: 10px; border-bottom: 1px solid currentColor; padding-bottom: 4px; }
 .story-source a b { font-weight: 400; }
 
+.story-browser { display: grid; grid-template-columns: 280px minmax(0, 1fr); border: 1px solid var(--rule); background: rgba(250,248,242,.5); }
+.story-selector { border-right: 1px solid var(--rule); }
+.story-selector button {
+  width: 100%;
+  min-height: 116px;
+  padding: 21px 20px;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: transparent;
+  display: grid;
+  grid-template-columns: 29px 1fr auto;
+  grid-template-rows: auto auto;
+  column-gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  transition: background .18s, color .18s;
+}
+.story-selector button > span { grid-row: 1 / 3; color: var(--vermilion); font: 500 11px Georgia, serif; }
+.story-selector button strong { align-self: end; font: 500 16px/1.3 "Noto Serif SC", "Songti SC", Georgia, serif; }
+.story-selector button small { color: var(--muted); font: italic 11px/1.35 Georgia, serif; margin-top: 5px; }
+.story-selector button b { grid-column: 3; grid-row: 1 / 3; align-self: center; color: var(--vermilion); font-weight: 400; }
+.story-selector button:hover, .story-selector button.active { background: var(--indigo); color: var(--surface); }
+.story-selector button:hover small, .story-selector button.active small { color: #cbd1db; }
+.story-detail { padding: clamp(28px, 4vw, 54px); min-width: 0; }
+.story-detail > header { display: flex; justify-content: space-between; gap: 24px; padding-bottom: 27px; border-bottom: 1px solid var(--rule); }
+.story-detail h3 { margin: 0; font: 500 clamp(28px, 3.2vw, 45px)/1.12 "Noto Serif SC", "Songti SC", Georgia, serif; }
+.story-detail .story-alt { font-size: 17px; margin-bottom: 0; }
+.story-detail .story-tags { align-content: flex-start; justify-content: flex-end; margin-top: 0; }
+.bilingual-lead { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 30px 0 38px; background: var(--wash); border: 1px solid var(--rule); }
+.bilingual-lead > div { padding: 23px 25px; }
+.bilingual-lead > div + div { border-left: 1px solid var(--rule); }
+.bilingual-lead span, .outline-heading span, .outline-heading small, .profile-bilingual span { color: var(--vermilion); font-size: 8px; letter-spacing: .14em; text-transform: uppercase; }
+.bilingual-lead p { margin: 10px 0 0; font-size: 12px; line-height: 1.9; color: #535752; }
+.bilingual-lead [lang="en"] p { font-family: Georgia, serif; font-size: 13px; line-height: 1.75; }
+.outline-heading { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--ink); padding-bottom: 12px; }
+.outline-heading span { color: var(--ink); font-weight: 700; }
+.outline-heading small { color: var(--muted); }
+.story-outline { list-style: none; padding: 0; margin: 0; }
+.story-outline li { display: grid; grid-template-columns: 34px 120px 1fr 1fr; gap: 18px; padding: 21px 0; border-bottom: 1px solid var(--rule); }
+.outline-index { color: var(--vermilion); font: 500 11px Georgia, serif; }
+.outline-title { display: flex; flex-direction: column; gap: 5px; }
+.outline-title strong { font: 600 12px/1.4 "Noto Serif SC", "Songti SC", Georgia, serif; }
+.outline-title small { color: var(--muted); font: italic 10px/1.35 Georgia, serif; }
+.story-outline p { margin: 0; color: #5b5f5a; font-size: 11px; line-height: 1.82; }
+.story-outline p[lang="en"] { font-family: Georgia, serif; font-size: 12px; line-height: 1.7; }
+.story-citation { margin-top: 31px; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.story-citation span { color: var(--muted); font-size: 8px; letter-spacing: .15em; text-transform: uppercase; }
+.story-citation p { margin: 8px 0 0; color: var(--indigo); font: italic 14px Georgia, serif; }
+.story-citation a { color: var(--vermilion); font-size: 10px; padding-bottom: 4px; border-bottom: 1px solid currentColor; }
+
+.index-section { max-width: 1440px; margin: 0 auto; padding: 48px clamp(24px, 6vw, 90px) 90px; }
+.index-intro { margin-bottom: 23px; }
+.index-filters { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.result-count { margin-left: auto; align-self: center; color: var(--muted); font-size: 10px; }
+.index-layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; border: 1px solid var(--rule); border-top: 0; min-height: 570px; background: rgba(250,248,242,.45); }
+.deity-index-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; }
+.deity-index-grid > button { min-height: 142px; padding: 23px; border: 0; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); background: transparent; display: grid; grid-template-columns: 52px 1fr auto; grid-template-rows: auto auto; gap: 7px 15px; text-align: left; cursor: pointer; transition: background .18s; }
+.deity-index-grid > button:nth-child(2n) { border-right: 0; }
+.deity-index-grid > button:hover, .deity-index-grid > button.active { background: var(--wash); }
+.index-native { grid-row: 1 / 3; width: 50px; height: 50px; display: grid; place-items: center; border: 1px solid var(--vermilion); color: var(--vermilion); font: 500 16px Georgia, serif; }
+.deity-index-grid strong { display: block; font: 600 15px "Noto Serif SC", "Songti SC", Georgia, serif; }
+.deity-index-grid small { display: block; margin-top: 4px; color: var(--muted); font: italic 11px Georgia, serif; }
+.deity-index-grid p { margin: 0; color: var(--teal); font-size: 9px; }
+.deity-index-grid b { grid-row: 1 / 3; font-weight: 400; color: var(--vermilion); }
+.index-profile { padding: 30px; border-left: 1px solid var(--rule); background: rgba(250,248,242,.74); }
+.profile-heading { display: flex; align-items: center; gap: 16px; padding-bottom: 23px; border-bottom: 1px solid var(--rule); }
+.profile-heading > span { width: 58px; height: 58px; display: grid; place-items: center; color: var(--surface); background: var(--vermilion); font: 500 19px Georgia, serif; }
+.profile-heading h3 { margin: 0; font: 500 25px "Noto Serif SC", "Songti SC", Georgia, serif; }
+.profile-heading h3 small { display: block; margin-top: 5px; color: var(--muted); font: italic 13px Georgia, serif; }
+.profile-bilingual { margin-top: 24px; display: grid; gap: 18px; }
+.profile-bilingual > div + div { padding-top: 18px; border-top: 1px solid var(--rule); }
+.profile-bilingual p { margin: 8px 0 0; color: #585c57; font-size: 11px; line-height: 1.8; }
+.profile-bilingual [lang="en"] p { font-family: Georgia, serif; font-size: 12px; }
+.profile-relations { margin-top: 28px; }
+.profile-relations button { grid-template-columns: 1.3fr 1fr auto; }
+
 .source-note {
   max-width: 1260px;
   margin: 0 auto 86px;
@@ -304,6 +403,7 @@ body::before {
 .future-schema { margin: 58px 0 36px; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
 .future-schema span { padding: 24px 18px; border-right: 1px solid var(--rule); font-size: 11px; color: var(--muted); }
 .future-schema span:last-child { border: 0; }
+.future-schema span.active { color: var(--vermilion); background: rgba(255,255,255,.28); }
 .coming-panel button { border: 0; border-bottom: 1px solid var(--vermilion); color: var(--vermilion); padding: 0 0 5px; background: transparent; cursor: pointer; font-size: 12px; }
 
 footer { min-height: 100px; padding: 0 clamp(24px, 5vw, 76px); border-top: 1px solid var(--rule); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; color: var(--muted); font-size: 10px; }
@@ -324,6 +424,13 @@ footer > a { justify-self: end; color: var(--vermilion); }
   .panel-source { margin-top: 30px; }
   .source-note { margin-left: 24px; margin-right: 24px; grid-template-columns: 50px 1fr; }
   .source-note > p { grid-column: 2; }
+  .story-browser { grid-template-columns: 1fr; }
+  .story-selector { border-right: 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: repeat(3, 1fr); }
+  .story-selector button { min-height: 105px; border-bottom: 0; border-right: 1px solid var(--rule); }
+  .story-selector button:last-child { border-right: 0; }
+  .story-outline li { grid-template-columns: 30px 105px 1fr 1fr; gap: 13px; }
+  .index-layout { grid-template-columns: 1fr; }
+  .index-profile { border-left: 0; border-top: 1px solid var(--rule); }
 }
 
 @media (max-width: 680px) {
@@ -335,6 +442,10 @@ footer > a { justify-self: end; color: var(--vermilion); }
   .myth-label { width: auto; height: 34px; padding: 0 18px; border-right: 0; border-bottom: 1px solid var(--rule); }
   .myth-tabs { width: 100%; }
   .myth-tab { min-width: 118px; height: 55px; }
+  .section-tabs-shell { padding: 0; }
+  .section-tabs { height: 54px; }
+  .section-tabs button { gap: 5px; padding: 0 8px; font-size: 10px; }
+  .section-tabs button span { display: none; }
   .intro-section { padding: 44px 20px 28px; }
   .intro-section h1 { font-size: 49px; }
   .stats span { font-size: 8px; }
@@ -351,6 +462,21 @@ footer > a { justify-self: end; color: var(--vermilion); }
   .story-card { grid-template-columns: 35px 1fr; gap: 10px; }
   .story-source { grid-column: 2; border-left: 0; padding: 19px 0 0; border-top: 1px solid var(--rule); }
   .story-source p { margin-bottom: 17px; }
+  .story-selector { grid-template-columns: 1fr; }
+  .story-selector button { min-height: 80px; border-right: 0; border-bottom: 1px solid var(--rule); }
+  .story-detail { padding: 26px 20px; }
+  .story-detail > header { display: block; }
+  .story-detail .story-tags { justify-content: flex-start; margin-top: 18px; }
+  .bilingual-lead { grid-template-columns: 1fr; }
+  .bilingual-lead > div + div { border-left: 0; border-top: 1px solid var(--rule); }
+  .story-outline li { grid-template-columns: 27px 1fr; gap: 10px; }
+  .story-outline p { grid-column: 2; }
+  .story-outline p[lang="en"] { padding-top: 10px; border-top: 1px dashed var(--rule); }
+  .story-citation { align-items: flex-start; flex-direction: column; }
+  .index-section { padding: 42px 18px 64px; }
+  .deity-index-grid { grid-template-columns: 1fr; }
+  .deity-index-grid > button { border-right: 0; }
+  .index-profile { padding: 25px 20px; }
   .source-note { margin: 0 18px 60px; padding: 25px 22px; grid-template-columns: 38px 1fr; gap: 15px; }
   .note-mark { width: 36px; height: 36px; }
   .future-schema { grid-template-columns: 1fr; }
