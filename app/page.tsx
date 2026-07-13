@@ -13,7 +13,19 @@ type DeityKey =
   | "shiva"
   | "parvati"
   | "ganesha"
-  | "krishna";
+  | "krishna"
+  | "durga"
+  | "kali"
+  | "rama"
+  | "sita"
+  | "hanuman"
+  | "indra"
+  | "agni"
+  | "surya"
+  | "skanda"
+  | "ganga"
+  | "arjuna"
+  | "yama";
 
 const myths: { key: MythKey; zh: string; en: string; native: string; ready: boolean }[] = [
   { key: "india", zh: "印度神话", en: "Indian", native: "भारत", ready: true },
@@ -22,117 +34,34 @@ const myths: { key: MythKey; zh: string; en: string; native: string; ready: bool
   { key: "norse", zh: "北欧神话", en: "Norse", native: "Norrœnn", ready: false },
 ];
 
-const deities: Record<
-  DeityKey,
-  {
-    zh: string;
-    en: string;
-    native: string;
-    roleZh: string;
-    roleEn: string;
-    summaryZh: string;
-    summaryEn: string;
-    group: "creation" | "preservation" | "transformation" | "devotion";
-    x: number;
-    y: number;
-  }
-> = {
-  brahma: {
-    zh: "梵天",
-    en: "Brahma",
-    native: "ब्रह्मा",
-    roleZh: "创造",
-    roleEn: "Creation",
-    summaryZh: "在许多往世书传统中与宇宙创造相关。部分叙事称其自毗湿奴脐中莲花诞生。",
-    summaryEn: "Associated with cosmic creation in many Puranic traditions; some accounts describe him as lotus-born from Vishnu.",
-    group: "creation",
-    x: 19,
-    y: 27,
-  },
-  saraswati: {
-    zh: "辩才天女",
-    en: "Saraswati",
-    native: "सरस्वती",
-    roleZh: "知识与言语",
-    roleEn: "Knowledge & speech",
-    summaryZh: "与知识、音乐、语言与学习相连的女神；常被视作梵天的配偶。",
-    summaryEn: "Goddess of knowledge, music, language and learning; often described as Brahma's consort.",
-    group: "creation",
-    x: 10,
-    y: 69,
-  },
-  vishnu: {
-    zh: "毗湿奴",
-    en: "Vishnu",
-    native: "विष्णु",
-    roleZh: "维系",
-    roleEn: "Preservation",
-    summaryZh: "维系宇宙秩序的核心神祇，以多种化身进入世界；黑天是其重要化身之一。",
-    summaryEn: "A central preserver of cosmic order who enters the world through avatars, including Krishna.",
-    group: "preservation",
-    x: 48,
-    y: 36,
-  },
-  lakshmi: {
-    zh: "吉祥天女",
-    en: "Lakshmi",
-    native: "लक्ष्मी",
-    roleZh: "吉祥与丰饶",
-    roleEn: "Fortune & abundance",
-    summaryZh: "象征吉祥、繁荣与王权的女神；在搅拌乳海的叙事中从海中升起，并与毗湿奴结合。",
-    summaryEn: "Goddess of fortune, prosperity and sovereignty; she rises from the ocean in the churning myth and joins Vishnu.",
-    group: "preservation",
-    x: 39,
-    y: 77,
-  },
-  shiva: {
-    zh: "湿婆",
-    en: "Shiva",
-    native: "शिव",
-    roleZh: "转化与毁灭",
-    roleEn: "Transformation",
-    summaryZh: "兼具苦行者、舞王与家主面貌；毁灭在此也意味着周期性的更新与再生。",
-    summaryEn: "Ascetic, cosmic dancer and householder; destruction here also makes cyclical renewal possible.",
-    group: "transformation",
-    x: 78,
-    y: 25,
-  },
-  parvati: {
-    zh: "帕尔瓦蒂",
-    en: "Parvati",
-    native: "पार्वती",
-    roleZh: "爱与神力",
-    roleEn: "Love & divine power",
-    summaryZh: "湿婆的配偶、象头神之母，也是女神力量 Shakti 的温和显现之一。",
-    summaryEn: "Shiva's consort and Ganesha's mother, and a benevolent manifestation of the Goddess's power, Shakti.",
-    group: "transformation",
-    x: 89,
-    y: 58,
-  },
-  ganesha: {
-    zh: "象头神",
-    en: "Ganesha",
-    native: "गणेश",
-    roleZh: "开端与智慧",
-    roleEn: "Beginnings & wisdom",
-    summaryZh: "湿婆与帕尔瓦蒂之子；常在新事业、学习或旅程开始时受到礼敬。",
-    summaryEn: "Son of Shiva and Parvati, honored at the beginning of undertakings, study and journeys.",
-    group: "devotion",
-    x: 73,
-    y: 79,
-  },
-  krishna: {
-    zh: "黑天",
-    en: "Krishna",
-    native: "कृष्ण",
-    roleZh: "化身与奉爱",
-    roleEn: "Avatar & devotion",
-    summaryZh: "毗湿奴的重要化身之一；在《薄伽梵歌》中向阿周那显现宇宙形相并阐述行动与奉爱。",
-    summaryEn: "A major avatar of Vishnu who reveals the cosmic form to Arjuna and teaches action and devotion in the Bhagavad Gita.",
-    group: "devotion",
-    x: 50,
-    y: 8,
-  },
+type DeityRecord = {
+  zh: string; en: string; native: string; roleZh: string; roleEn: string;
+  summaryZh: string; summaryEn: string; source: string;
+  group: "creation" | "preservation" | "transformation" | "devotion";
+  graph: boolean; x: number; y: number;
+};
+
+const deities: Record<DeityKey, DeityRecord> = {
+  brahma: { zh: "梵天", en: "Brahma", native: "ब्रह्मा", roleZh: "创造与宇宙生成", roleEn: "Creation & cosmogony", summaryZh: "往世书传统中的创造者神。部分叙事称其从毗湿奴脐中莲花出生；不同教派对其地位与宇宙起源有不同解释。", summaryEn: "The creator deity of many Puranic accounts. Some traditions describe him as lotus-born from Vishnu; sectarian texts frame his status and cosmic origin differently.", source: "Viṣṇu Purāṇa · Book I", group: "creation", graph: true, x: 11, y: 32 },
+  saraswati: { zh: "辩才天女", en: "Saraswati", native: "सरस्वती", roleZh: "知识、言语与音乐", roleEn: "Knowledge, speech & music", summaryZh: "从吠陀中的河流与言语神圣性发展为知识、音乐和学习的女神；后世常被视作梵天的配偶。", summaryEn: "Developing from Vedic associations with river and sacred speech, she becomes the goddess of knowledge, music and learning, and is often Brahma's consort in later traditions.", source: "Ṛg Veda 6.61 · later Purāṇic traditions", group: "creation", graph: false, x: 8, y: 72 },
+  vishnu: { zh: "毗湿奴", en: "Vishnu", native: "विष्णु", roleZh: "秩序维系与化身", roleEn: "Preservation & avatars", summaryZh: "维系宇宙秩序的核心神祇，通过化身进入世界以重建达摩。罗摩、黑天与人狮等均属于重要化身传统。", summaryEn: "A central preserver of cosmic order who enters the world through avatars to restore dharma. Rama, Krishna and Narasimha belong to major avatar traditions.", source: "Ṛg Veda · Viṣṇu Purāṇa · Bhagavad Gītā", group: "preservation", graph: true, x: 38, y: 29 },
+  lakshmi: { zh: "吉祥天女", en: "Lakshmi", native: "लक्ष्मी", roleZh: "吉祥、丰饶与王权", roleEn: "Fortune, abundance & sovereignty", summaryZh: "象征繁荣、吉祥与王权的女神。在乳海搅拌故事中从海中升起并选择毗湿奴；后世也常与其化身的伴侣相对应。", summaryEn: "Goddess of prosperity, auspiciousness and sovereignty. She rises from the Ocean of Milk and chooses Vishnu, and later traditions pair her with the companions of his avatars.", source: "Śrī Sūkta · Viṣṇu Purāṇa I.9", group: "preservation", graph: true, x: 27, y: 64 },
+  shiva: { zh: "湿婆", en: "Shiva", native: "शिव", roleZh: "转化、苦行与毁灭", roleEn: "Transformation, asceticism & dissolution", summaryZh: "兼具苦行者、舞王、家主与至高神等面貌。其毁灭并非纯粹终结，也意味着宇宙周期中的转化与更新。", summaryEn: "Ascetic, cosmic dancer, householder and, in Shaiva traditions, supreme deity. His destructive aspect is also transformation and renewal within cosmic cycles.", source: "Śvetāśvatara Upaniṣad · Śiva Purāṇa", group: "transformation", graph: true, x: 82, y: 22 },
+  parvati: { zh: "帕尔瓦蒂", en: "Parvati", native: "पार्वती", roleZh: "爱、婚姻与神力", roleEn: "Love, marriage & divine power", summaryZh: "雪山之女、湿婆的配偶，也是象头神与室建陀之母。她与乌玛、杜尔迦等女神形态的关系会因文本与传统而变化。", summaryEn: "Daughter of the mountain, consort of Shiva, and mother of Ganesha and Skanda. Her relationship to forms such as Uma and Durga varies across texts and traditions.", source: "Kena Upaniṣad 3–4 · Śiva Purāṇa", group: "transformation", graph: true, x: 89, y: 50 },
+  ganesha: { zh: "象头神", en: "Ganesha", native: "गणेश", roleZh: "开端、智慧与除障", roleEn: "Beginnings, wisdom & obstacles", summaryZh: "湿婆与帕尔瓦蒂之子，既能设置也能移除障碍，因此常在学习、旅行和仪式开始时受到礼敬。其出生故事存在多种版本。", summaryEn: "Son of Shiva and Parvati, able both to place and remove obstacles, and therefore invoked at beginnings. His birth and elephant head are explained through several textual variants.", source: "Śiva Purāṇa · Rudra-saṃhitā 2.4.13–18", group: "transformation", graph: true, x: 84, y: 82 },
+  krishna: { zh: "黑天", en: "Krishna", native: "कृष्ण", roleZh: "化身、王族英雄与奉爱", roleEn: "Avatar, royal hero & devotion", summaryZh: "毗湿奴的重要化身，也是《摩诃婆罗多》中的政治家、友人与战车御者。《薄伽梵歌》将其呈现为宇宙性的至高存在。", summaryEn: "A major avatar of Vishnu and a statesman, friend and charioteer in the Mahabharata. The Bhagavad Gita reveals him as a cosmic supreme being.", source: "Mahābhārata · Bhagavad Gītā · Bhāgavata Purāṇa", group: "preservation", graph: true, x: 47, y: 7 },
+  durga: { zh: "杜尔迦", en: "Durga", native: "दुर्गा", roleZh: "战斗、护佑与女神主权", roleEn: "Battle, protection & divine sovereignty", summaryZh: "以独立战士和护佑者形态出现的女神。《女神颂》中她由众神光辉汇聚而成，却以超越诸神总和的最高力量击败水牛魔。", summaryEn: "The Goddess as independent warrior and protector. In the Devi Mahatmya she arises from the gods' radiance yet acts as a supreme power greater than their sum.", source: "Devī Māhātmya · Chapters 2–4", group: "transformation", graph: true, x: 67, y: 31 },
+  kali: { zh: "迦梨", en: "Kali", native: "काली", roleZh: "时间、死亡与猛烈解放", roleEn: "Time, death & fierce liberation", summaryZh: "女神的猛烈形态，与时间、战场、死亡和超越恐惧相关。《女神颂》中迦梨从女神额头显现并击败旃陀、文陀。", summaryEn: "A fierce form of the Goddess associated with time, battlefield, death and liberation beyond fear. In the Devi Mahatmya she emerges from the Goddess's brow to defeat Chanda and Munda.", source: "Devī Māhātmya · Chapter 7", group: "transformation", graph: true, x: 67, y: 7 },
+  rama: { zh: "罗摩", en: "Rama", native: "राम", roleZh: "王子、国王与毗湿奴化身", roleEn: "Prince, king & Vishnu avatar", summaryZh: "《罗摩衍那》的中心人物，被放逐十四年后为营救悉多而远征楞伽。其形象围绕达摩、王权、承诺与理想行为展开。", summaryEn: "Central hero of the Ramayana, exiled for fourteen years and later marching on Lanka to recover Sita. His story explores dharma, kingship, promises and ideal conduct.", source: "Vālmīki Rāmāyaṇa · Books II–VI", group: "preservation", graph: true, x: 51, y: 49 },
+  sita: { zh: "悉多", en: "Sita", native: "सीता", roleZh: "史诗女主角与大地之女", roleEn: "Epic heroine & daughter of Earth", summaryZh: "遮那竭之女、罗摩之妻，名字与犁沟相关。她坚持随罗摩流亡，在楞伽拒绝罗波那，其故事承载忠贞、主体性与苦难等多重诠释。", summaryEn: "Daughter of Janaka and wife of Rama, her name linked to the furrow. She chooses exile with Rama and resists Ravana in Lanka, inviting many interpretations of fidelity, agency and suffering.", source: "Vālmīki Rāmāyaṇa · Books I–VI", group: "preservation", graph: true, x: 48, y: 79 },
+  hanuman: { zh: "哈奴曼", en: "Hanuman", native: "हनुमान", roleZh: "力量、机敏与奉献", roleEn: "Strength, ingenuity & devotion", summaryZh: "风神之子、罗摩最重要的盟友之一。他跃海进入楞伽、找到悉多并焚烧城池，是奉爱与无私服务的典范。", summaryEn: "Son of the wind god and one of Rama's decisive allies. He leaps to Lanka, finds Sita and burns the city, becoming an exemplar of devotion and selfless service.", source: "Vālmīki Rāmāyaṇa · Books IV–VI", group: "devotion", graph: true, x: 69, y: 72 },
+  indra: { zh: "因陀罗", en: "Indra", native: "इन्द्र", roleZh: "雷雨、战斗与天神之王", roleEn: "Storm, battle & king of devas", summaryZh: "吠陀赞歌中的重要战神与雷雨神，著名事迹包括击败弗栗多、释放被阻滞的水流。后世常以天神之王身份出现。", summaryEn: "A leading Vedic warrior and storm god, famed for defeating Vritra and releasing the obstructed waters. Later texts commonly present him as king of the devas.", source: "Ṛg Veda 1.32 · epic and Purāṇic traditions", group: "creation", graph: false, x: 6, y: 50 },
+  agni: { zh: "阿耆尼", en: "Agni", native: "अग्नि", roleZh: "火、祭祀与神人中介", roleEn: "Fire, sacrifice & mediation", summaryZh: "吠陀祭祀之火的神格化，也是把供物传递给诸神的中介。史诗与往世书又发展出其参与出生、净化与战争的叙事。", summaryEn: "The personified Vedic sacrificial fire and mediator carrying offerings to the gods. Epic and Puranic texts further involve him in stories of birth, purification and war.", source: "Ṛg Veda 1.1 and throughout", group: "creation", graph: false, x: 16, y: 90 },
+  surya: { zh: "苏利耶", en: "Surya", native: "सूर्य", roleZh: "太阳、见证与生命力", roleEn: "Sun, witness & vitality", summaryZh: "太阳神与可见的光明力量，乘七马车巡行天空。不同文本中与阎摩、摩奴、迦尔纳等人物存在家族关系。", summaryEn: "Solar deity and visible power of light, riding a seven-horsed chariot. Different texts connect him genealogically with Yama, Manu, Karna and others.", source: "Ṛg Veda · epic and Purāṇic traditions", group: "creation", graph: false, x: 25, y: 90 },
+  skanda: { zh: "室建陀", en: "Skanda", native: "स्कन्द", roleZh: "战争、青春与天军统帅", roleEn: "War, youth & commander of the gods", summaryZh: "又名迦絺吉夜、鸠摩罗，是湿婆与帕尔瓦蒂之子、象头神之兄弟。其出生目的常与击败多罗迦魔有关。", summaryEn: "Also Karttikeya or Kumara, son of Shiva and Parvati and sibling of Ganesha. His birth is often oriented toward defeating the demon Taraka.", source: "Mahābhārata · Śiva Purāṇa 2.4", group: "transformation", graph: false, x: 96, y: 70 },
+  ganga: { zh: "恒河女神", en: "Ganga", native: "गङ्गा", roleZh: "圣河、净化与天地通道", roleEn: "Sacred river, purification & cosmic passage", summaryZh: "恒河的神格化形态。跋吉罗陀为祖先苦修求其降世，湿婆以发髻承接水势，使天河得以进入人间。", summaryEn: "The river Ganges personified. Bhagiratha's austerities bring her from heaven, while Shiva receives her force in his matted hair before she reaches the earth.", source: "Vālmīki Rāmāyaṇa I.43–44", group: "transformation", graph: false, x: 94, y: 7 },
+  arjuna: { zh: "阿周那", en: "Arjuna", native: "अर्जुन", roleZh: "般度英雄、弓手与求道者", roleEn: "Pandava hero, archer & seeker", summaryZh: "般度五子之一、因陀罗之子，也是黑天的友人与战士。《薄伽梵歌》以他在战场上的道德危机开启哲学对话。", summaryEn: "One of the five Pandavas and son of Indra, as well as Krishna's friend and warrior. His moral crisis on the battlefield opens the Bhagavad Gita's philosophical dialogue.", source: "Mahābhārata · Bhagavad Gītā", group: "devotion", graph: false, x: 58, y: 90 },
+  yama: { zh: "阎摩", en: "Yama", native: "यम", roleZh: "死亡、祖灵与正义", roleEn: "Death, ancestors & justice", summaryZh: "吠陀中与第一位踏上死者之路的王相关，后世成为死亡与审判之神。《摩诃婆罗多》中他与娑维德利围绕生命和达摩展开对话。", summaryEn: "In Vedic poetry he is the king who first traverses the path of the dead; later he becomes lord of death and judgment. In the Mahabharata he debates life and dharma with Savitri.", source: "Ṛg Veda 10.14 · Mahābhārata 3.293–296", group: "creation", graph: false, x: 4, y: 90 },
 };
 
 const edges: { from: DeityKey; to: DeityKey; zh: string; en: string; kind: string }[] = [
@@ -141,8 +70,20 @@ const edges: { from: DeityKey; to: DeityKey; zh: string; en: string; kind: strin
   { from: "shiva", to: "parvati", zh: "配偶", en: "Consorts", kind: "family" },
   { from: "shiva", to: "ganesha", zh: "父子", en: "Parent · child", kind: "family" },
   { from: "parvati", to: "ganesha", zh: "母子", en: "Parent · child", kind: "family" },
+  { from: "shiva", to: "skanda", zh: "父子", en: "Parent · child", kind: "family" },
+  { from: "parvati", to: "skanda", zh: "母子", en: "Parent · child", kind: "family" },
   { from: "vishnu", to: "krishna", zh: "化身", en: "Avatar", kind: "avatar" },
+  { from: "vishnu", to: "rama", zh: "化身", en: "Avatar", kind: "avatar" },
   { from: "vishnu", to: "brahma", zh: "莲生叙事", en: "Lotus-birth account", kind: "origin" },
+  { from: "rama", to: "sita", zh: "配偶", en: "Consorts", kind: "family" },
+  { from: "rama", to: "hanuman", zh: "君臣与奉爱", en: "Ally & devotion", kind: "devotion" },
+  { from: "krishna", to: "arjuna", zh: "友人与导师", en: "Friend & guide", kind: "devotion" },
+  { from: "parvati", to: "durga", zh: "关联形态", en: "Related form", kind: "form" },
+  { from: "durga", to: "kali", zh: "猛烈显现", en: "Fierce manifestation", kind: "form" },
+  { from: "shiva", to: "ganga", zh: "承接降世", en: "Receives her descent", kind: "origin" },
+  { from: "surya", to: "yama", zh: "父子传统", en: "Father · son tradition", kind: "family" },
+  { from: "surya", to: "hanuman", zh: "师徒传统", en: "Teacher · student tradition", kind: "devotion" },
+  { from: "indra", to: "arjuna", zh: "父子传统", en: "Father · son tradition", kind: "family" },
 ];
 
 const stories = [
@@ -194,26 +135,87 @@ const stories = [
     href: "https://devimahatmya.com/book/chapter-2-the-slaughter-of-mahisasuras-armies/",
     tags: ["Durga", "Shakti", "Mahishasura"],
   },
+  {
+    number: "04",
+    titleZh: "恒河降世",
+    titleEn: "The Descent of the Ganges",
+    leadZh: "一条天界之河如何进入人间：故事把王族祖先的救赎、跋吉罗陀的苦修与湿婆承受宇宙洪流的力量连接起来。",
+    leadEn: "How a celestial river enters the human world: the story joins ancestral liberation, Bhagiratha's austerity and Shiva's power to receive a cosmic torrent.",
+    outline: [
+      { labelZh: "祖先受困", labelEn: "Ancestors await release", zh: "娑伽罗王的众子在寻找祭马时触怒迦毗罗仙人，被其力量化为灰烬；只有恒河之水能够完成净化，使他们获得解脱。", en: "The sons of King Sagara disturb the sage Kapila while seeking a sacrificial horse and are reduced to ashes. Only the waters of Ganga can purify them and secure their release." },
+      { labelZh: "跋吉罗陀苦修", labelEn: "Bhagiratha's austerity", zh: "数代之后，跋吉罗陀为祖先长期苦修，请求恒河从天界降下。恒河同意，却指出大地无法承受她的冲击。", en: "Generations later, Bhagiratha performs prolonged austerities for his ancestors and asks Ganga to descend. She agrees, but warns that the earth cannot withstand her force." },
+      { labelZh: "湿婆承流", labelEn: "Shiva receives the flood", zh: "跋吉罗陀转而祈求湿婆。湿婆以纠结的发髻接住天河，使其力量被分散，再让水流缓缓进入人间。", en: "Bhagiratha turns to Shiva, who catches the celestial river in his matted hair, dispersing its force before releasing it gently toward the earth." },
+      { labelZh: "通达三界", labelEn: "A river across worlds", zh: "恒河跟随跋吉罗陀抵达祖先遗灰，使亡者得到解脱，并继续流向大海。她因此成为连接天、地与祖灵世界的圣河。", en: "Ganga follows Bhagiratha to the ancestral ashes, liberates the dead and continues to the ocean. She becomes a sacred passage linking heaven, earth and the realm of ancestors." },
+    ],
+    source: "Vālmīki Rāmāyaṇa · Book I, Cantos 43–44",
+    href: "https://sacred-texts.com/hin/rama/ry044.htm",
+    tags: ["Ganga", "Shiva", "Bhagiratha"],
+  },
+  {
+    number: "05",
+    titleZh: "象头神的诞生",
+    titleEn: "The Birth of Ganesha",
+    leadZh: "象头神的出生没有唯一版本。这里依《湿婆往世书》的叙事，呈现一场围绕母亲命令、家门边界与身份承认的冲突。",
+    leadEn: "Ganesha has no single birth story. This Shiva Purana account turns on a conflict over maternal command, household boundaries and recognition of kinship.",
+    outline: [
+      { labelZh: "母亲创造守门者", labelEn: "A guardian is created", zh: "帕尔瓦蒂希望拥有只听命于自己的守卫，于是从自身创造一名少年，认其为子，并命令他在自己沐浴时守住门口。", en: "Wanting an attendant answerable to her alone, Parvati creates a boy from her own body, names him her son and orders him to guard the door while she bathes." },
+      { labelZh: "阻止湿婆", labelEn: "Shiva is denied entry", zh: "少年不认识归来的湿婆，坚持执行母亲的命令。湿婆的随从无法通过，冲突从口角升级为战斗。", en: "The boy does not recognize the returning Shiva and holds to his mother's command. Shiva's attendants cannot pass, and the confrontation escalates into battle." },
+      { labelZh: "斩首与震怒", labelEn: "Beheading and wrath", zh: "少年在混战中被斩首。帕尔瓦蒂得知后震怒，要求让儿子复生，否则其力量将威胁整个宇宙秩序。", en: "The boy is beheaded in the conflict. When Parvati learns what happened, her wrath threatens the cosmic order unless her son is restored." },
+      { labelZh: "象首复生", labelEn: "Restored with an elephant head", zh: "众神取得象首安在少年身上，湿婆使其复生，并承认其为群从之主与应在仪式开端首先受敬的神。", en: "An elephant head is placed upon the boy and Shiva restores him to life, acknowledging him as lord of the ganas and a deity to be honored at beginnings." },
+    ],
+    source: "Śiva Purāṇa · Rudra-saṃhitā 2.4, Chapters 13–18",
+    href: "https://www.wisdomlib.org/hinduism/book/shiva-purana-english/d/doc226133.html",
+    tags: ["Ganesha", "Parvati", "Shiva"],
+  },
+  {
+    number: "06",
+    titleZh: "罗摩的流亡与归还",
+    titleEn: "Rama's Exile and Return",
+    leadZh: "《罗摩衍那》的主线跨越宫廷承诺、森林流亡、悉多被劫与楞伽战争；它同时追问个人情感、达摩与王权责任如何发生冲突。",
+    leadEn: "The Ramayana moves from a palace promise to forest exile, Sita's abduction and the war for Lanka, while asking how personal bonds, dharma and royal duty collide.",
+    outline: [
+      { labelZh: "王位与放逐", labelEn: "Succession and exile", zh: "罗摩即将继位时，吉迦伊要求十车王兑现旧日恩诺：让其子婆罗多继位，并放逐罗摩十四年。罗摩接受命令，悉多与罗什曼那同行。", en: "As Rama is about to be crowned, Kaikeyi claims old boons from Dasharatha: Bharata must rule and Rama must be exiled for fourteen years. Rama accepts; Sita and Lakshmana accompany him." },
+      { labelZh: "悉多被劫", labelEn: "Sita is abducted", zh: "罗波那利用金鹿与兄弟分离之机劫走悉多。她被囚于楞伽的无忧园，坚持拒绝罗波那的威逼利诱。", en: "Ravana uses the golden-deer deception to separate the brothers and abduct Sita. Imprisoned in Lanka's Ashoka grove, she continues to reject his threats and offers." },
+      { labelZh: "盟友与渡海", labelEn: "Alliance and crossing", zh: "罗摩与猴王须羯哩婆结盟。哈奴曼跃过大海找到悉多、带回信物；猴军随后架桥渡海，向楞伽进军。", en: "Rama allies with the vanara king Sugriva. Hanuman leaps across the sea, finds Sita and returns with her token; the army then bridges the ocean and marches on Lanka." },
+      { labelZh: "战争与返回", labelEn: "War and return", zh: "罗摩击败罗波那，毗毗沙那成为楞伽之王。流亡期满后，罗摩与悉多返回阿逾陀并举行加冕；不同版本对后续命运有显著差异。", en: "Rama defeats Ravana and Vibhishana becomes king of Lanka. When the exile ends, Rama and Sita return to Ayodhya for the coronation; later events differ significantly across versions." },
+    ],
+    source: "Vālmīki Rāmāyaṇa · Books II–VI",
+    href: "https://sacred-texts.com/hin/rama/index.htm",
+    tags: ["Rama", "Sita", "Hanuman"],
+  },
+  {
+    number: "07",
+    titleZh: "娑维德利与阎摩",
+    titleEn: "Savitri and Yama",
+    leadZh: "这是一场不靠武力完成的救援：娑维德利以守誓、推理与语言一步步迫使死亡之神让自己的承诺成立。",
+    leadEn: "A rescue accomplished without force: through vows, reasoning and speech, Savitri leads the god of death into making his own promises restore her husband.",
+    outline: [
+      { labelZh: "选择短命者", labelEn: "Choosing the doomed", zh: "娑维德利选择流亡王子娑底梵为夫，尽管那罗陀预言他将在一年后死亡。她没有改变选择，而是计算日期并准备守誓。", en: "Savitri chooses the exiled prince Satyavan despite Narada's prediction that he will die within a year. She does not change her choice, but counts the days and prepares through vows." },
+      { labelZh: "死亡到来", labelEn: "Death arrives", zh: "预言之日，娑维德利随丈夫进入森林。娑底梵倒在她怀中，阎摩亲自出现并带走其生命；娑维德利拒绝停步，紧随其后。", en: "On the appointed day, Savitri follows Satyavan into the forest. He collapses in her lap; Yama comes in person for his life, and Savitri refuses to stop following him." },
+      { labelZh: "以言辞换取恩赐", labelEn: "Boons won through speech", zh: "她与阎摩谈论友谊、达摩与善行。阎摩不断被其言辞打动，先后赐予公公复明、王国复归、父亲得子等恩典，却排除娑底梵复生。", en: "She speaks with Yama about friendship, dharma and virtue. Moved by her reasoning, he grants sight and a kingdom to her father-in-law and sons to her father, while excluding Satyavan's life." },
+      { labelZh: "承诺中的转机", labelEn: "The logic of the final boon", zh: "娑维德利最终请求自己与娑底梵拥有后代。要使恩赐成立，丈夫必须活着；阎摩因此解除绳索，让娑底梵复生。", en: "Savitri finally asks for children born to herself and Satyavan. For the boon to be fulfilled, her husband must live; Yama releases him and restores his life." },
+    ],
+    source: "Mahābhārata · Vana Parva, Sections 293–296",
+    href: "https://sacred-texts.com/hin/m03/m03295.htm",
+    tags: ["Savitri", "Satyavan", "Yama"],
+  },
 ];
 
 const copy = {
   zh: {
     nav: ["神明", "典故", "文献"],
-    search: "搜索神明、故事或典籍…",
+    search: "搜索神明或史诗人物…",
     module: "神话体系",
     sections: ["关系图", "引经据典", "人物索引"],
     india: "印度神话",
     intro: "从吠陀、史诗到往世书，以关系、角色与文本出处梳理多层传统。",
-    countGods: "核心神祇",
-    countStories: "经典叙事",
-    countSources: "原典线索",
     graphTitle: "神明关系",
     graphHint: "选择节点查看简介与关联",
     all: "全部",
-    create: "创造与知识",
-    preserve: "维系与丰饶",
-    transform: "转化与神力",
-    devotion: "化身与奉爱",
+    create: "吠陀与宇宙",
+    preserve: "毗湿奴与化身",
+    transform: "湿婆与女神",
+    devotion: "史诗与奉爱",
     selected: "当前神明",
     related: "直接关联",
     stories: "引经据典",
@@ -235,21 +237,18 @@ const copy = {
   },
   en: {
     nav: ["Deities", "Stories", "Sources"],
-    search: "Search deities, stories or texts…",
+    search: "Search deities or epic figures…",
     module: "Mythologies",
     sections: ["Relationship map", "Stories & sources", "Deity index"],
     india: "Indian Mythology",
     intro: "A layered guide from the Vedas and epics to the Puranas—organized through relationships, roles and textual sources.",
-    countGods: "core deities",
-    countStories: "key narratives",
-    countSources: "source trails",
     graphTitle: "Divine relationships",
     graphHint: "Select a node to view context and links",
     all: "All",
-    create: "Creation & knowledge",
-    preserve: "Order & abundance",
-    transform: "Transformation & power",
-    devotion: "Avatars & devotion",
+    create: "Vedic & cosmic",
+    preserve: "Vishnu & avatars",
+    transform: "Shiva & Goddess",
+    devotion: "Epic & devotion",
     selected: "Selected deity",
     related: "Direct links",
     stories: "Stories in the texts",
@@ -280,6 +279,7 @@ export default function Home() {
   const [myth, setMyth] = useState<MythKey>("india");
   const [section, setSection] = useState<SectionKey>("relations");
   const [selected, setSelected] = useState<DeityKey>("vishnu");
+  const [profileVersion, setProfileVersion] = useState(0);
   const [selectedStory, setSelectedStory] = useState("01");
   const [filter, setFilter] = useState("all");
   const [query, setQuery] = useState("");
@@ -306,16 +306,35 @@ export default function Home() {
   const activeStory = stories.find((story) => story.number === selectedStory)!;
   const sectionKeys: SectionKey[] = ["relations", "stories", "index"];
 
+  function selectIndexPerson(key: DeityKey, resetDiscovery = false) {
+    if (resetDiscovery) {
+      setFilter("all");
+      setQuery("");
+    }
+    setSelected(key);
+    setProfileVersion((version) => version + 1);
+    window.setTimeout(() => {
+      document.getElementById("index-profile")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 60);
+  }
+
   return (
     <main>
       <header className="site-header">
-        <a className="brand" href="#top" aria-label="Mythos Atlas home">
-          <span className="brand-mark">M</span>
-          <span>
-            <strong>MYTHOS ATLAS</strong>
-            <small>神话图谱</small>
-          </span>
-        </a>
+        <div className="brand-search">
+          <a className="brand" href="#top" aria-label="Mythos Atlas home">
+            <span className="brand-mark">M</span>
+            <span>
+              <strong>MYTHOS ATLAS</strong>
+              <small>神话图谱</small>
+            </span>
+          </a>
+          <label className="header-search">
+            <span aria-hidden="true">⌕</span>
+            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t.search} aria-label={t.search} />
+            {query && <button type="button" onClick={() => setQuery("")} aria-label={lang === "zh" ? "清除搜索" : "Clear search"}>×</button>}
+          </label>
+        </div>
         <nav className="main-nav" aria-label="Primary navigation">
           {sectionKeys.map((key, index) => (
             <button key={key} onClick={() => setSection(key)} className={section === key ? "active" : ""}>
@@ -383,31 +402,6 @@ export default function Home() {
         </section>
       ) : (
         <>
-          <section className="intro-section">
-            <div>
-              <p className="eyebrow">भारत · INDIA</p>
-              <h1>{t.india}</h1>
-              <p className="intro-copy">{t.intro}</p>
-            </div>
-            <div className="intro-tools">
-              <label className="search-box">
-                <span aria-hidden="true">⌕</span>
-                <input
-                  value={query}
-                  onChange={(event) => setQuery(event.target.value)}
-                  placeholder={t.search}
-                  aria-label={t.search}
-                />
-                <kbd>⌘ K</kbd>
-              </label>
-              <div className="stats" aria-label="Collection overview">
-                <div><strong>08</strong><span>{t.countGods}</span></div>
-                <div><strong>03</strong><span>{t.countStories}</span></div>
-                <div><strong>06</strong><span>{t.countSources}</span></div>
-              </div>
-            </div>
-          </section>
-
           {section === "relations" && <section className="atlas-section content-panel" id="deities">
             <div className="section-heading">
               <div>
@@ -439,7 +433,7 @@ export default function Home() {
               <div className="network-card">
                 <div className="network-grid" aria-hidden="true" />
                 <svg className="connections" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                  {edges.map((edge) => {
+                  {edges.filter((edge) => deities[edge.from].graph && deities[edge.to].graph).map((edge) => {
                     const from = deities[edge.from];
                     const to = deities[edge.to];
                     const active = edge.from === selected || edge.to === selected;
@@ -457,7 +451,7 @@ export default function Home() {
                     );
                   })}
                 </svg>
-                {(Object.keys(deities) as DeityKey[]).map((key) => {
+                {(Object.keys(deities) as DeityKey[]).filter((key) => deities[key].graph).map((key) => {
                   const deity = deities[key];
                   const isVisible = visibleKeys.includes(key);
                   const related = directEdges.some((edge) => edge.from === key || edge.to === key);
@@ -513,7 +507,7 @@ export default function Home() {
                 </div>
                 <div className="panel-source">
                   <span>{t.sourceLabel}</span>
-                  <p>{selected === "krishna" ? "Bhagavad Gītā · Ch. 11" : "Purāṇic traditions · cross-text index"}</p>
+                  <p>{activeDeity.source}</p>
                 </div>
               </aside>
             </div>
@@ -617,7 +611,7 @@ export default function Home() {
                 {visibleKeys.map((key) => {
                   const deity = deities[key];
                   return (
-                    <button key={key} className={selected === key ? "active" : ""} onClick={() => setSelected(key)}>
+                    <button id={`person-${key}`} key={key} className={selected === key ? "active" : ""} onClick={() => selectIndexPerson(key)}>
                       <span className="index-native">{deity.native}</span>
                       <div><strong>{deity.zh}</strong><small>{deity.en}</small></div>
                       <p>{lang === "zh" ? deity.roleZh : deity.roleEn}</p>
@@ -627,7 +621,7 @@ export default function Home() {
                 })}
               </div>
 
-              <aside className="index-profile" aria-live="polite">
+              <aside key={`${selected}-${profileVersion}`} id="index-profile" className="index-profile profile-reveal" aria-live="polite">
                 <p className="panel-label">{t.selected}</p>
                 <div className="profile-heading">
                   <span>{activeDeity.native}</span>
@@ -637,13 +631,14 @@ export default function Home() {
                   <div><span>中文</span><p>{activeDeity.summaryZh}</p></div>
                   <div lang="en"><span>English</span><p>{activeDeity.summaryEn}</p></div>
                 </div>
+                <div className="profile-source"><span>{t.sourceLabel}</span><p>{activeDeity.source}</p></div>
                 <div className="relation-list profile-relations">
                   <p>{t.related}</p>
                   {directEdges.map((edge) => {
                     const otherKey = edge.from === selected ? edge.to : edge.from;
                     const other = deities[otherKey];
                     return (
-                      <button key={`${edge.from}-${edge.to}`} onClick={() => setSelected(otherKey)}>
+                      <button key={`${edge.from}-${edge.to}`} onClick={() => selectIndexPerson(otherKey, true)}>
                         <span>{other.zh} · {other.en}</span>
                         <small>{edge.zh} · {edge.en}</small>
                         <b>↗</b>
