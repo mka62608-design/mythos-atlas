@@ -1,18 +1,19 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { externalMythData, type MythDataset } from "./myth-data";
 
 type Lang = "zh" | "en";
 type MythKey = "india" | "greece" | "rome" | "norse";
 type SectionKey = "relations" | "stories" | "index" | "concepts";
 type DeityKey = string;
-type GraphLensKey = "cosmic" | "vaishnava" | "shaiva" | "shakta" | "ramayana" | "mahabharata";
+type GraphLensKey = string;
 
 const myths: { key: MythKey; zh: string; en: string; native: string; ready: boolean }[] = [
   { key: "india", zh: "印度神话", en: "Indian", native: "भारत", ready: true },
-  { key: "greece", zh: "希腊神话", en: "Greek", native: "Ελλάδα", ready: false },
-  { key: "rome", zh: "罗马神话", en: "Roman", native: "Roma", ready: false },
-  { key: "norse", zh: "北欧神话", en: "Norse", native: "Norrœnn", ready: false },
+  { key: "greece", zh: "希腊神话", en: "Greek", native: "Ελλάδα", ready: true },
+  { key: "rome", zh: "罗马神话", en: "Roman", native: "Roma", ready: true },
+  { key: "norse", zh: "北欧神话", en: "Norse", native: "Norrœnn", ready: true },
 ];
 
 type DeityRecord = {
@@ -95,14 +96,14 @@ const figureSeeds: FigureSeed[] = [
   ["vyasa", "广博仙人", "Vyasa", "व्यास", "史诗编纂者与王朝祖先", "Epic compiler and dynastic ancestor", "传统上被视为《摩诃婆罗多》编纂者，同时作为人物参与俱卢王朝的延续与叙事。", "Traditionally the Mahabharata's compiler and also a character within it, sustaining the Kuru lineage and its story.", "Mahābhārata 1", "devotion"],
 ];
 
-const deities: Record<DeityKey, DeityRecord> = {
+const indianDeities: Record<DeityKey, DeityRecord> = {
   ...coreDeities,
   ...Object.fromEntries(figureSeeds.map(([key, zh, en, native, roleZh, roleEn, summaryZh, summaryEn, source, group]) => [key, {
     zh, en, native, roleZh, roleEn, summaryZh, summaryEn, source, group, graph: false, x: 0, y: 0,
   }])) as Record<DeityKey, DeityRecord>,
 };
 
-const edges: { from: DeityKey; to: DeityKey; zh: string; en: string; kind: string }[] = [
+const indianEdges: { from: DeityKey; to: DeityKey; zh: string; en: string; kind: string }[] = [
   { from: "brahma", to: "saraswati", zh: "配偶", en: "Consorts", kind: "family" },
   { from: "vishnu", to: "lakshmi", zh: "配偶", en: "Consorts", kind: "family" },
   { from: "shiva", to: "parvati", zh: "配偶", en: "Consorts", kind: "family" },
@@ -124,7 +125,7 @@ const edges: { from: DeityKey; to: DeityKey; zh: string; en: string; kind: strin
   { from: "indra", to: "arjuna", zh: "父子传统", en: "Father · son tradition", kind: "family" },
 ];
 
-edges.push(
+indianEdges.push(
   { from: "vayu", to: "hanuman", zh: "父子传统", en: "Father · son tradition", kind: "family" },
   { from: "vayu", to: "bhima", zh: "父子传统", en: "Father · son tradition", kind: "family" },
   { from: "soma", to: "surya", zh: "日月并列", en: "Solar · lunar pair", kind: "cosmic" },
@@ -177,7 +178,7 @@ edges.push(
   { from: "vyasa", to: "bhishma", zh: "王朝叙事纽带", en: "Dynastic link", kind: "source" },
 );
 
-const graphLenses: Record<GraphLensKey, { zh: string; en: string; keys: DeityKey[] }> = {
+const indianGraphLenses: Record<GraphLensKey, { zh: string; en: string; keys: DeityKey[] }> = {
   cosmic: { zh: "吠陀与宇宙神系", en: "Vedic & cosmic", keys: ["brahma", "saraswati", "vishnu", "lakshmi", "shiva", "parvati", "indra", "agni", "surya", "soma", "varuna", "vayu"] },
   vaishnava: { zh: "毗湿奴十化身", en: "Vishnu's avatars", keys: ["vishnu", "lakshmi", "matsya", "kurma", "varaha", "narasimha", "vamana", "parashurama", "rama", "krishna", "balarama", "kalki"] },
   shaiva: { zh: "湿婆家族与信众", en: "Shiva family & devotees", keys: ["shiva", "parvati", "sati", "ganesha", "skanda", "nandi", "ganga", "daksha", "virabhadra", "bhairava", "markandeya", "ravana"] },
@@ -186,7 +187,7 @@ const graphLenses: Record<GraphLensKey, { zh: string; en: string; keys: DeityKey
   mahabharata: { zh: "《摩诃婆罗多》人物", en: "Mahabharata", keys: ["krishna", "arjuna", "yudhishthira", "bhima", "nakula", "sahadeva", "draupadi", "karna", "bhishma", "drona", "duryodhana", "vyasa"] },
 };
 
-const stories = [
+const indianStories = [
   {
     number: "01",
     titleZh: "搅拌乳海",
@@ -388,12 +389,40 @@ const storySeeds: StorySeed[] = [
   ]},
 ];
 
-stories.push(...storySeeds.map(({ steps, ...story }) => ({
+indianStories.push(...storySeeds.map(({ steps, ...story }) => ({
   ...story,
   outline: steps.map(([labelZh, labelEn, zh, en]) => ({ labelZh, labelEn, zh, en })),
 })));
 
-const concepts = [
+const indianStoryCoda: Record<string, [string, string, string, string]> = {
+  "01": ["合作后的分裂", "Alliance dissolves", "甘露分配完成后，天神与阿修罗的临时合作立即瓦解；罗睺偷饮甘露被斩首，又形成日月食的后续叙事。", "Once the nectar is divided, the alliance collapses. Rahu's stolen sip and beheading also generate later eclipse mythology."],
+  "02": ["显现改变行动", "Vision changes action", "宇宙形相没有替阿周那取消责任，而是把个人选择放进更大的时间与达摩框架；对话随后回到奉爱与判断。", "The vision does not cancel Arjuna's responsibility; it places choice within a wider frame of time and dharma before returning to devotion and judgment."],
+  "03": ["女神保持独立", "The Goddess remains sovereign", "胜利后的赞歌强调女神既可由众神光辉显现，又不从属于任何单一男神；后续危机仍会以不同形态回归。", "The closing praise makes the Goddess both manifest through divine radiance and irreducible to any male god; later crises call forth further forms."],
+  "04": ["河流成为仪式通道", "River becomes ritual passage", "恒河从祖先救赎扩展为沐浴、丧葬与朝圣的神圣媒介，地理水流因此同时具有宇宙和仪式意义。", "Ganga expands from ancestral rescue into a medium for bathing, funerary rites and pilgrimage, making geography simultaneously cosmic and ritual."],
+  "05": ["版本继续分化", "Versions continue", "象首来源、斩首者和出生材料在不同往世书中并不一致，但“守门—冲突—复生—先受敬”的结构影响最广。", "Texts vary over the elephant, killer and birth substance, while the sequence of guardianship, conflict, restoration and first worship becomes especially influential."],
+  "06": ["理想王权的代价", "The cost of ideal kingship", "加冕并未终止伦理难题；《后篇》及地方版本继续讨论悉多、舆论与国王责任，结局差异尤其显著。", "Coronation does not end the ethical problem: later books and regional versions continue with Sita, public judgment and royal duty, producing sharply different endings."],
+  "07": ["语言胜过死亡边界", "Speech reshapes death", "娑维德利的胜利不否认死亡权威，而是通过严格守誓让阎摩自己的恩赐逻辑恢复家庭与王国。", "Savitri does not defeat death by force; disciplined speech makes Yama's own boons restore family and kingdom."],
+  "08": ["洪水版本的演变", "The flood myth evolves", "早期文本中的鱼未必直接称为毗湿奴；往世书逐渐把救援者、方舟内容与宇宙周期整合进化身体系。", "The earliest fish is not always explicitly Vishnu; Puranic retellings integrate rescuer, cargo and cosmic cycle into avatar theology."],
+  "09": ["条件逻辑被超越", "Conditional logic exceeded", "黄昏、门槛、膝上与人狮形态逐项绕过赐福条件，使神圣保护呈现为超越语言漏洞的秩序恢复。", "Twilight, threshold, lap and man-lion form bypass each condition, presenting protection as an order beyond legal loopholes."],
+  "10": ["钵利的结局并非单一", "Bali's ending varies", "部分传统强调钵利被压入地下，另一些则突出其奉献、获准统治和未来因陀罗地位；胜负因此带有恩典色彩。", "Some traditions stress Bali's descent, others his devotion, continued rule and future Indra status, giving defeat the character of grace."],
+  "11": ["毒与甘露相互依存", "Poison precedes nectar", "湿婆承受灾难使乳海搅拌得以继续；青颈形象因此把毁灭神重新解释为保护宇宙的承载者。", "Shiva's containment lets the churning continue, so the blue throat recasts the destroyer as bearer of cosmic protection."],
+  "12": ["死亡转化为再生", "Death becomes rebirth", "娑提之死既中断达刹秩序，也为帕尔瓦蒂转生与湿婆家庭的后续建立提供叙事桥梁。", "Sati's death breaks Daksha's order while creating the narrative bridge to Parvati's rebirth and Shiva's later household."],
+  "13": ["苦行建立互认", "Austerity creates recognition", "帕尔瓦蒂不仅通过苦行赢得婚姻，也迫使湿婆承认家主生活、欲望与宇宙延续并非苦行的简单对立面。", "Parvati wins more than marriage: Shiva must recognize household life, desire and cosmic continuity as more than the opposite of asceticism."],
+  "14": ["战争神的多重出生", "Many births of the war god", "室建陀的母体、承载者与养育者在《摩诃婆罗多》、往世书和泰米尔传统中变化很大，体现地区神学的整合。", "Skanda's mother, carriers and fosterers vary widely across epic, Purana and Tamil tradition, revealing regional theological integration."],
+  "15": ["多形归于一体", "Many forms return to one", "女神收回众多显现后独自战胜巽婆，回应对“依赖他者”的指控，也确立一与多可同时成立。", "By reabsorbing her manifestations and winning alone, the Goddess answers the charge of dependence and affirms unity through plurality."],
+  "16": ["祭祀权威被重排", "Ritual authority rearranged", "因陀罗停止暴雨后向黑天致歉；故事把天界权威置于地方山林、牛群和至高神保护之下。", "Indra apologizes after the storm, subordinating celestial authority to local land, cattle and Krishna's supreme protection."],
+  "17": ["问题仍未被回答", "The question remains", "大厅无人明确回答黑公主是否被合法押上；这种悬置把制度沉默本身变成战争道德责任的一部分。", "No one conclusively answers whether Draupadi was legally staked; institutional silence itself becomes part of responsibility for war."],
+  "18": ["试炼揭示王者标准", "The test defines kingship", "药叉最终显明为达摩神；坚战因兼顾两位母亲的公平而通过考验，王者智慧被置于亲疏偏爱之上。", "The Yaksha reveals himself as Dharma; Yudhishthira passes by balancing the claims of two mothers, placing royal judgment above partial affection."],
+  "19": ["真相不能重写忠诚", "Truth cannot rewrite loyalty", "贡蒂的揭露改变血缘认知，却来得太晚，无法抹去迦尔纳一生受到的羞辱、恩义和对难敌的承诺。", "Kunti's revelation changes genealogy but arrives too late to erase Karna's humiliation, gratitude and pledged loyalty to Duryodhana."],
+  "20": ["誓言成为王朝结构", "The vow becomes dynastic structure", "毗湿摩的个人牺牲解决一代婚姻，却让继承依赖脆弱支系；善意誓言由此成为大战的制度远因。", "Bhishma's sacrifice solves one marriage while making succession depend on fragile branches; a noble vow becomes a structural cause of war."],
+};
+
+indianStories.forEach((story) => {
+  const coda = indianStoryCoda[story.number];
+  if (coda) story.outline.push({ labelZh: coda[0], labelEn: coda[1], zh: coda[2], en: coda[3] });
+});
+
+const indianConcepts = [
   { zh: "梵 · 我", en: "Brahman · Atman", native: "ब्रह्मन् · आत्मन्", summaryZh: "奥义书哲学围绕终极实在梵与个体自我阿特曼的关系展开，不同学派对二者同一、差异或依存提出不同解释。", summaryEn: "Upanishadic thought explores the relation between ultimate reality and the self; later schools interpret them as identical, distinct or dependent in different ways.", source: "Chāndogya Upaniṣad 6 · Bṛhadāraṇyaka Upaniṣad" },
   { zh: "达摩", en: "Dharma", native: "धर्म", summaryZh: "既可指宇宙和社会秩序，也指角色、处境和生命阶段中的责任；史诗常通过彼此冲突的达摩制造伦理难题。", summaryEn: "Dharma can mean cosmic-social order or situated duty; the epics often create ethical dilemmas by bringing valid obligations into conflict.", source: "Mahābhārata · Rāmāyaṇa · Dharmaśāstra" },
   { zh: "业与轮回", en: "Karma · Samsara", native: "कर्म · संसार", summaryZh: "行动及其结果塑造生死流转；解脱传统讨论如何通过知识、奉爱、无执行动或瑜伽超越循环。", summaryEn: "Actions and consequences shape rebirth; traditions propose knowledge, devotion, detached action or yoga as paths beyond the cycle.", source: "Bṛhadāraṇyaka Upaniṣad 4.4 · Bhagavad Gītā" },
@@ -407,6 +436,25 @@ const concepts = [
   { zh: "祭祀与供养", en: "Yajna · Puja", native: "यज्ञ · पूजा", summaryZh: "吠陀火祭强调咒语、供物与神人交换；后世庙宇和家庭供养更突出神像、献花、灯火和亲密临在。", summaryEn: "Vedic fire sacrifice emphasizes mantra, offering and exchange; later temple and household worship foreground image, flowers, lamps and intimate presence.", source: "Vedic Saṃhitās and Brāhmaṇas · Āgama traditions" },
   { zh: "文本层次与版本", en: "Textual Layers & Variants", native: "श्रुति · स्मृति", summaryZh: "吠陀、奥义书、史诗、往世书、坦特罗与地方口述形成跨越数千年的网络；同一人物和事件出现差异是常态。", summaryEn: "Vedas, Upanishads, epics, Puranas, Tantras and oral traditions form a millennia-long network in which variant accounts are normal.", source: "Cross-textual reading principle" },
 ];
+
+const indianData: MythDataset = {
+  figures: indianDeities,
+  edges: indianEdges,
+  lenses: indianGraphLenses,
+  stories: indianStories,
+  concepts: indianConcepts,
+  ui: {
+    graphTitleZh: "印度神明与史诗关系", graphTitleEn: "Indian divine and epic relationships",
+    graphHintZh: "切换吠陀、教派、两大史诗关系图", graphHintEn: "Move across Vedic, sectarian and epic networks",
+    storiesIntroZh: "同一个故事常在不同文本中存在版本差异。现以背景、五段剧情脉络、余波与主要出处呈现，便于继续阅读与交叉核对。", storiesIntroEn: "A myth often has several textual versions. Each entry now presents context, a five-part arc, aftermath and primary trails for comparison.",
+    indexIntroZh: "按职能与传统快速浏览神祇和史诗人物；选择人物可查看双语简介、直接关系与文本线索。", indexIntroEn: "Browse gods and epic figures by role and tradition, then open bilingual profiles, direct links and textual trails.",
+    conceptsIntroZh: "从哲学术语、时间循环到礼仪实践，建立理解人物、神学传统与故事所需的共同语境。", conceptsIntroEn: "Shared context for figures, theology and narrative—from philosophical terms and cyclical time to ritual practice.",
+    noteZh: "印度神话不存在一张适用于所有传统的唯一谱系图。关系会随时代、地域与毗湿奴派、湿婆派、性力派等传统而变化；本图是跨文本索引，并非宗教定论。", noteEn: "Indian mythology has no single genealogy shared by every tradition. Relationships vary across periods, regions and Vaishnava, Shaiva, Shakta and other traditions; this is a cross-textual index, not a doctrinal verdict.",
+    filtersZh: ["吠陀与宇宙", "毗湿奴与化身", "湿婆与女神", "史诗与奉爱"], filtersEn: ["Vedic & cosmic", "Vishnu & avatars", "Shiva & Goddess", "Epic & devotion"],
+  },
+};
+
+const mythologyData: Record<MythKey, MythDataset> = { india: indianData, ...externalMythData };
 
 const copy = {
   zh: {
@@ -497,11 +545,13 @@ export default function Home() {
   const [filter, setFilter] = useState("all");
   const [query, setQuery] = useState("");
   const t = copy[lang];
+  const data = mythologyData[myth];
+  const activeLensKey = data.lenses[lens] ? lens : Object.keys(data.lenses)[0];
 
   const visibleKeys = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return (Object.keys(deities) as DeityKey[]).filter((key) => {
-      const deity = deities[key];
+    return (Object.keys(data.figures) as DeityKey[]).filter((key) => {
+      const deity = data.figures[key];
       const matchesFilter = filter === "all" || deity.group === filter;
       const matchesQuery =
         !q ||
@@ -511,17 +561,16 @@ export default function Home() {
           .includes(q);
       return matchesFilter && matchesQuery;
     });
-  }, [filter, query]);
+  }, [data, filter, query]);
 
-  const directEdges = edges.filter((edge) => edge.from === selected || edge.to === selected);
-  const activeDeity = deities[selected];
-  const mythMeta = myths.find((item) => item.key === myth)!;
-  const activeStory = stories.find((story) => story.number === selectedStory)!;
+  const directEdges = data.edges.filter((edge) => edge.from === selected || edge.to === selected);
+  const activeDeity = data.figures[selected] ?? data.figures[Object.keys(data.figures)[0]];
+  const activeStory = data.stories.find((story) => story.number === selectedStory) ?? data.stories[0];
   const sectionKeys: SectionKey[] = ["relations", "stories", "index", "concepts"];
-  const graphKeys = graphLenses[lens].keys;
+  const graphKeys = data.lenses[activeLensKey].keys;
   const graphVisibleKeys = graphKeys.filter((key) => {
     const q = query.trim().toLowerCase();
-    const deity = deities[key];
+    const deity = data.figures[key];
     return !q || [deity.zh, deity.en, deity.native, deity.roleZh, deity.roleEn].join(" ").toLowerCase().includes(q);
   });
 
@@ -584,12 +633,22 @@ export default function Home() {
             <button
               key={item.key}
               className={cn("myth-tab", myth === item.key && "active")}
-              onClick={() => { setMyth(item.key); setSection("relations"); }}
+              onClick={() => {
+                const nextData = mythologyData[item.key];
+                const nextLens = Object.keys(nextData.lenses)[0];
+                setMyth(item.key);
+                setSection("relations");
+                setLens(nextLens);
+                setSelected(nextData.lenses[nextLens].keys[0]);
+                setSelectedStory(nextData.stories[0].number);
+                setSelectedConcept(0);
+                setFilter("all");
+                setQuery("");
+              }}
               role="tab"
               aria-selected={myth === item.key}
             >
               <span>{lang === "zh" ? item.zh : item.en}</span>
-              {!item.ready && <small>{lang === "zh" ? "筹备中" : "Soon"}</small>}
             </button>
           ))}
         </div>
@@ -612,40 +671,27 @@ export default function Home() {
         </div>
       </div>
 
-      {myth !== "india" ? (
-        <section className="coming-panel" aria-live="polite">
-          <p className="eyebrow">{mythMeta.native} · {mythMeta.en.toUpperCase()}</p>
-          <h1>{lang === "zh" ? mythMeta.zh : `${mythMeta.en} Mythology`}</h1>
-          <p>{t.comingText}</p>
-          <div className="future-schema">
-            {sectionKeys.map((key, index) => (
-              <span key={key} className={section === key ? "active" : ""}>0{index + 1} · {t.sections[index]}</span>
-            ))}
-          </div>
-          <button onClick={() => { setMyth("india"); setSection(section); }}>{t.back} <span>→</span></button>
-        </section>
-      ) : (
-        <>
+      <>
           {section === "relations" && <section className="atlas-section content-panel" id="deities">
             <div className="section-heading">
               <div>
                 <span>01</span>
-                <h2>{t.graphTitle}</h2>
+                <h2>{lang === "zh" ? data.ui.graphTitleZh : data.ui.graphTitleEn}</h2>
               </div>
-              <p>{t.graphHint}</p>
+              <p>{lang === "zh" ? data.ui.graphHintZh : data.ui.graphHintEn}</p>
             </div>
 
             <div className="filter-row lens-row" aria-label={lang === "zh" ? "关系图主题" : "Relationship lenses"}>
-              {(Object.keys(graphLenses) as GraphLensKey[]).map((key) => (
+              {(Object.keys(data.lenses) as GraphLensKey[]).map((key) => (
                 <button
                   key={key}
-                  className={lens === key ? "active" : ""}
+                  className={activeLensKey === key ? "active" : ""}
                   onClick={() => {
                     setLens(key);
-                    if (!graphLenses[key].keys.includes(selected)) setSelected(graphLenses[key].keys[0]);
+                    if (!data.lenses[key].keys.includes(selected)) setSelected(data.lenses[key].keys[0]);
                   }}
                 >
-                  {lang === "zh" ? graphLenses[key].zh : graphLenses[key].en}
+                  {lang === "zh" ? data.lenses[key].zh : data.lenses[key].en}
                 </button>
               ))}
             </div>
@@ -654,7 +700,7 @@ export default function Home() {
               <div className="network-card">
                 <div className="network-grid" aria-hidden="true" />
                 <svg className="connections" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                  {edges.filter((edge) => graphKeys.includes(edge.from) && graphKeys.includes(edge.to)).map((edge) => {
+                  {data.edges.filter((edge) => graphKeys.includes(edge.from) && graphKeys.includes(edge.to)).map((edge) => {
                     const from = graphPosition(edge.from);
                     const to = graphPosition(edge.to);
                     const active = edge.from === selected || edge.to === selected;
@@ -673,7 +719,7 @@ export default function Home() {
                   })}
                 </svg>
                 {graphKeys.map((key) => {
-                  const deity = deities[key];
+                  const deity = data.figures[key];
                   const position = graphPosition(key);
                   const isVisible = graphVisibleKeys.includes(key);
                   const related = directEdges.some((edge) => edge.from === key || edge.to === key);
@@ -717,7 +763,7 @@ export default function Home() {
                   <p>{t.related}</p>
                   {directEdges.map((edge) => {
                     const otherKey = edge.from === selected ? edge.to : edge.from;
-                    const other = deities[otherKey];
+                    const other = data.figures[otherKey];
                     return (
                       <button key={`${edge.from}-${edge.to}`} onClick={() => setSelected(otherKey)}>
                         <span>{lang === "zh" ? other.zh : other.en}</span>
@@ -740,11 +786,11 @@ export default function Home() {
               <div className="section-heading vertical">
                 <div><span>02</span><h2>{t.stories}</h2></div>
               </div>
-              <p>{t.storiesIntro}</p>
+              <p>{lang === "zh" ? data.ui.storiesIntroZh : data.ui.storiesIntroEn}</p>
             </div>
             <div className="story-browser">
               <div className="story-selector" role="tablist" aria-label={t.stories}>
-              {stories.map((story) => (
+              {data.stories.map((story) => (
                 <button
                   key={story.number}
                   role="tab"
@@ -804,7 +850,7 @@ export default function Home() {
               <p className="eyebrow">CONTEXT BEFORE CERTAINTY</p>
               <h2>{t.noteTitle}</h2>
             </div>
-            <p>{t.note}</p>
+            <p>{lang === "zh" ? data.ui.noteZh : data.ui.noteEn}</p>
           </section>}
 
           {section === "index" && <section className="index-section content-panel" id="index">
@@ -812,16 +858,16 @@ export default function Home() {
               <div className="section-heading vertical">
                 <div><span>03</span><h2>{t.indexTitle}</h2></div>
               </div>
-              <p>{t.indexIntro}</p>
+              <p>{lang === "zh" ? data.ui.indexIntroZh : data.ui.indexIntroEn}</p>
             </div>
 
             <div className="filter-row index-filters" aria-label="Index filters">
               {[
                 ["all", t.all],
-                ["creation", t.create],
-                ["preservation", t.preserve],
-                ["transformation", t.transform],
-                ["devotion", t.devotion],
+                ["creation", lang === "zh" ? data.ui.filtersZh[0] : data.ui.filtersEn[0]],
+                ["preservation", lang === "zh" ? data.ui.filtersZh[1] : data.ui.filtersEn[1]],
+                ["transformation", lang === "zh" ? data.ui.filtersZh[2] : data.ui.filtersEn[2]],
+                ["devotion", lang === "zh" ? data.ui.filtersZh[3] : data.ui.filtersEn[3]],
               ].map(([key, label]) => (
                 <button key={key} className={filter === key ? "active" : ""} onClick={() => setFilter(key)}>{label}</button>
               ))}
@@ -831,7 +877,7 @@ export default function Home() {
             <div className="index-layout">
               <div className="deity-index-grid">
                 {visibleKeys.map((key) => {
-                  const deity = deities[key];
+                  const deity = data.figures[key];
                   return (
                     <button id={`person-${key}`} key={key} className={selected === key ? "active" : ""} onClick={() => selectIndexPerson(key)}>
                       <span className="index-native">{deity.native}</span>
@@ -858,7 +904,7 @@ export default function Home() {
                   <p>{t.related}</p>
                   {directEdges.map((edge) => {
                     const otherKey = edge.from === selected ? edge.to : edge.from;
-                    const other = deities[otherKey];
+                    const other = data.figures[otherKey];
                     return (
                       <button key={`${edge.from}-${edge.to}`} onClick={() => selectIndexPerson(otherKey, true)}>
                         <span>{other.zh} · {other.en}</span>
@@ -877,11 +923,11 @@ export default function Home() {
               <div className="section-heading vertical">
                 <div><span>04</span><h2>{t.conceptsTitle}</h2></div>
               </div>
-              <p>{t.conceptsIntro}</p>
+              <p>{lang === "zh" ? data.ui.conceptsIntroZh : data.ui.conceptsIntroEn}</p>
             </div>
             <div className="concepts-layout">
               <div className="concept-list" role="tablist" aria-label={t.conceptsTitle}>
-                {concepts.map((concept, index) => (
+                {data.concepts.map((concept, index) => (
                   <button key={concept.en} role="tab" aria-selected={selectedConcept === index} className={selectedConcept === index ? "active" : ""} onClick={() => setSelectedConcept(index)}>
                     <span>{String(index + 1).padStart(2, "0")}</span>
                     <div><strong>{concept.zh}</strong><small>{concept.en}</small></div>
@@ -891,19 +937,18 @@ export default function Home() {
               </div>
               <article key={selectedConcept} className="concept-detail profile-reveal" aria-live="polite">
                 <p className="panel-label">{lang === "zh" ? "核心概念" : "Core concept"}</p>
-                <span className="concept-native">{concepts[selectedConcept].native}</span>
-                <h3>{lang === "zh" ? concepts[selectedConcept].zh : concepts[selectedConcept].en}</h3>
-                <p className="concept-alt">{lang === "zh" ? concepts[selectedConcept].en : concepts[selectedConcept].zh}</p>
+                <span className="concept-native">{data.concepts[selectedConcept].native}</span>
+                <h3>{lang === "zh" ? data.concepts[selectedConcept].zh : data.concepts[selectedConcept].en}</h3>
+                <p className="concept-alt">{lang === "zh" ? data.concepts[selectedConcept].en : data.concepts[selectedConcept].zh}</p>
                 <div className="profile-bilingual">
-                  <div><span>中文</span><p>{concepts[selectedConcept].summaryZh}</p></div>
-                  <div lang="en"><span>English</span><p>{concepts[selectedConcept].summaryEn}</p></div>
+                  <div><span>中文</span><p>{data.concepts[selectedConcept].summaryZh}</p></div>
+                  <div lang="en"><span>English</span><p>{data.concepts[selectedConcept].summaryEn}</p></div>
                 </div>
-                <div className="profile-source"><span>{t.sourceLabel}</span><p>{concepts[selectedConcept].source}</p></div>
+                <div className="profile-source"><span>{t.sourceLabel}</span><p>{data.concepts[selectedConcept].source}</p></div>
               </article>
             </div>
           </section>}
-        </>
-      )}
+      </>
 
       <footer>
         <div className="brand compact"><span className="brand-mark">M</span><strong>MYTHOS ATLAS</strong></div>
