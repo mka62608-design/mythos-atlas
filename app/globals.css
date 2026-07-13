@@ -82,7 +82,7 @@ body::before {
 .header-search input { min-width: 0; flex: 1; border: 0; outline: 0; background: transparent; font-size: 11px; }
 .header-search input::placeholder { color: #9a9891; }
 .header-search button { width: 20px; height: 20px; padding: 0; border: 0; border-radius: 50%; background: var(--wash); color: var(--muted); cursor: pointer; line-height: 1; }
-.main-nav { display: flex; align-items: center; gap: 30px; }
+.main-nav { display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); }
 .main-nav button { border: 0; padding: 7px 0; background: transparent; font-size: 12px; color: var(--muted); transition: color .18s; cursor: pointer; }
 .main-nav button:hover, .main-nav button.active { color: var(--vermilion); }
 .lang-toggle {
@@ -163,7 +163,7 @@ body::before {
 }
 
 .section-tabs-shell { padding: 0 clamp(24px, 5vw, 76px); border-bottom: 1px solid var(--rule); background: rgba(250,248,242,.34); }
-.section-tabs { max-width: 1290px; margin: 0 auto; height: 58px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.section-tabs { max-width: 1290px; margin: 0 auto; height: 58px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .section-tabs button {
   border: 0;
   border-left: 1px solid var(--rule);
@@ -225,7 +225,7 @@ body::before {
 .stats strong { font: 500 25px/1 Georgia, serif; color: var(--indigo); }
 .stats span { color: var(--muted); font-size: 10px; letter-spacing: .08em; }
 
-.atlas-section, .stories-section { max-width: 1440px; margin: 0 auto; padding: 48px clamp(24px, 6vw, 90px) 84px; }
+.atlas-section, .stories-section, .concepts-section { max-width: 1440px; margin: 0 auto; padding: 48px clamp(24px, 6vw, 90px) 84px; }
 .section-heading { display: flex; align-items: flex-end; justify-content: space-between; border-bottom: 1px solid var(--rule); padding-bottom: 18px; }
 .section-heading > div { display: flex; align-items: baseline; gap: 19px; }
 .section-heading span { color: var(--vermilion); font: 500 12px Georgia, serif; }
@@ -325,7 +325,7 @@ body::before {
 .story-source a b { font-weight: 400; }
 
 .story-browser { display: grid; grid-template-columns: 280px minmax(0, 1fr); border: 1px solid var(--rule); background: rgba(250,248,242,.5); }
-.story-selector { border-right: 1px solid var(--rule); }
+.story-selector { max-height: 780px; overflow-y: auto; border-right: 1px solid var(--rule); scrollbar-color: var(--rule) transparent; }
 .story-selector button {
   width: 100%;
   min-height: 116px;
@@ -373,6 +373,23 @@ body::before {
 .story-citation span { color: var(--muted); font-size: 8px; letter-spacing: .15em; text-transform: uppercase; }
 .story-citation p { margin: 8px 0 0; color: var(--indigo); font: italic 14px Georgia, serif; }
 .story-citation a { color: var(--vermilion); font-size: 10px; padding-bottom: 4px; border-bottom: 1px solid currentColor; }
+
+.concepts-section { padding-top: 42px; }
+.concepts-intro { margin-bottom: 28px; }
+.concepts-layout { display: grid; grid-template-columns: minmax(0, 1fr) 430px; border: 1px solid var(--rule); background: rgba(250,248,242,.45); min-height: 620px; }
+.concept-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; }
+.concept-list button { min-height: 104px; padding: 18px 20px; border: 0; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); background: transparent; display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 12px; text-align: left; cursor: pointer; transition: .2s; }
+.concept-list button:nth-child(2n) { border-right: 0; }
+.concept-list button:hover, .concept-list button.active { background: linear-gradient(120deg, rgba(181,75,56,.12), rgba(35,57,89,.08)); }
+.concept-list button.active { box-shadow: inset 3px 0 var(--vermilion); }
+.concept-list button > span { color: var(--vermilion); font: 500 10px Georgia, serif; }
+.concept-list strong { display: block; font: 500 15px "Noto Serif SC", "Songti SC", Georgia, serif; }
+.concept-list small { display: block; margin-top: 5px; color: var(--muted); font: italic 11px Georgia, serif; }
+.concept-list b { color: var(--vermilion); font-weight: 400; }
+.concept-detail { position: sticky; top: 150px; align-self: start; min-height: 620px; padding: 38px; border-left: 1px solid var(--rule); background: rgba(250,248,242,.92); overflow: hidden; }
+.concept-native { display: block; margin: 28px 0 15px; color: var(--vermilion); font: 500 25px Georgia, serif; }
+.concept-detail h3 { margin: 0; font: 500 33px/1.15 "Noto Serif SC", "Songti SC", Georgia, serif; }
+.concept-alt { margin: 8px 0 0; color: var(--muted); font: italic 14px Georgia, serif; }
 
 .index-section { max-width: 1440px; margin: 0 auto; padding: 48px clamp(24px, 6vw, 90px) 90px; }
 .index-intro { margin-bottom: 23px; }
@@ -452,12 +469,15 @@ footer > a { justify-self: end; color: var(--vermilion); }
   .source-note { margin-left: 24px; margin-right: 24px; grid-template-columns: 50px 1fr; }
   .source-note > p { grid-column: 2; }
   .story-browser { grid-template-columns: 1fr; }
-  .story-selector { border-right: 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: repeat(3, 1fr); }
-  .story-selector button { min-height: 105px; border-bottom: 0; border-right: 1px solid var(--rule); }
-  .story-selector button:last-child { border-right: 0; }
+  .story-selector { max-height: none; border-right: 0; border-bottom: 1px solid var(--rule); display: flex; overflow-x: auto; overflow-y: hidden; }
+  .story-selector button { min-width: 250px; min-height: 105px; border-bottom: 0; border-right: 1px solid var(--rule); }
   .story-outline li { grid-template-columns: 30px 105px 1fr 1fr; gap: 13px; }
   .index-layout { grid-template-columns: 1fr; }
-  .index-profile { position: relative; top: auto; border-left: 0; border-top: 1px solid var(--rule); }
+  .index-profile { position: relative; top: auto; grid-row: 1; border-left: 0; border-bottom: 1px solid var(--rule); }
+  .deity-index-grid { grid-row: 2; }
+  .concepts-layout { grid-template-columns: 1fr; }
+  .concept-detail { position: relative; top: auto; grid-row: 1; min-height: 480px; border-left: 0; border-bottom: 1px solid var(--rule); }
+  .concept-list { grid-row: 2; }
 }
 
 @media (max-width: 680px) {
@@ -480,7 +500,7 @@ footer > a { justify-self: end; color: var(--vermilion); }
   .intro-section { padding: 44px 20px 28px; }
   .intro-section h1 { font-size: 49px; }
   .stats span { font-size: 8px; }
-  .atlas-section, .stories-section { padding-left: 18px; padding-right: 18px; }
+  .atlas-section, .stories-section, .concepts-section { padding-left: 18px; padding-right: 18px; }
   .section-heading { align-items: flex-start; }
   .section-heading > p { display: none; }
   .atlas-grid, .network-card { min-height: 520px; }
@@ -493,8 +513,7 @@ footer > a { justify-self: end; color: var(--vermilion); }
   .story-card { grid-template-columns: 35px 1fr; gap: 10px; }
   .story-source { grid-column: 2; border-left: 0; padding: 19px 0 0; border-top: 1px solid var(--rule); }
   .story-source p { margin-bottom: 17px; }
-  .story-selector { grid-template-columns: 1fr; }
-  .story-selector button { min-height: 80px; border-right: 0; border-bottom: 1px solid var(--rule); }
+  .story-selector button { min-width: 228px; min-height: 82px; }
   .story-detail { padding: 26px 20px; }
   .story-detail > header { display: block; }
   .story-detail .story-tags { justify-content: flex-start; margin-top: 18px; }
@@ -508,6 +527,9 @@ footer > a { justify-self: end; color: var(--vermilion); }
   .deity-index-grid { grid-template-columns: 1fr; }
   .deity-index-grid > button { border-right: 0; }
   .index-profile { padding: 25px 20px; }
+  .concept-list { grid-template-columns: 1fr; }
+  .concept-list button { border-right: 0; }
+  .concept-detail { min-height: 430px; padding: 28px 22px; }
   .source-note { margin: 0 18px 60px; padding: 25px 22px; grid-template-columns: 38px 1fr; gap: 15px; }
   .note-mark { width: 36px; height: 36px; }
   .future-schema { grid-template-columns: 1fr; }
