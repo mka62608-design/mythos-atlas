@@ -161,13 +161,80 @@ const sentences = (value: string, language: "zh" | "en") => {
   return parts.map((item) => item.trim()).filter(Boolean).slice(0, 5);
 };
 
+const chapterTitleZh = (sentence: string) => {
+  const clean = sentence.replace(/[。！？]+$/u, "").trim();
+  const clause = clean.split(/[，；：]/u)[0]?.trim() || clean;
+  return clause.length > 20 ? clause.slice(0, 20) : clause;
+};
+
+const chapterTitleEn = (sentence: string) => {
+  const clean = sentence.replace(/[.!?]+$/u, "").trim();
+  const primaryClause = clean.split(/[;:—]/u)[0]?.trim() || clean;
+  const commaClause = primaryClause.split(/,/u)[0]?.trim() || primaryClause;
+  let clause = commaClause.split(/\s+/u).length >= 4 ? commaClause : primaryClause;
+  if (clause.length > 48) {
+    const marker = /\s+(?:and|but|while|whereas|rather than|which|who|because)\s+/giu;
+    for (const match of clause.matchAll(marker)) {
+      const prefix = clause.slice(0, match.index).trim();
+      if (prefix.length >= 20 && prefix.split(/\s+/u).length >= 4) {
+        clause = prefix;
+        break;
+      }
+    }
+  }
+  clause = clause
+    .replace(/^(?:and|but|while|whereas|rather than)\s+/iu, "")
+    .replace(/[,;:—]+$/u, "")
+    .trim();
+  const words = clause.split(/\s+/u);
+  return words.length > 12 ? words.slice(0, 12).join(" ") : clause;
+};
+
+const splitNarrativePart = (value: string, language: "zh" | "en") => {
+  if (language === "zh") {
+    const matches = Array.from(value.matchAll(/[，；：]/gu));
+    const split = matches.find((match) => (match.index ?? 0) >= 12 && value.length - (match.index ?? 0) >= 12);
+    if (!split?.index) return undefined;
+    return [value.slice(0, split.index + 1).trim(), value.slice(split.index + 1).trim()] as const;
+  }
+  const marker = /\s+(?:and|but|while|whereas|rather than|which|who|because)\s+/giu;
+  for (const match of value.matchAll(marker)) {
+    const index = match.index ?? 0;
+    if (index >= 24 && value.length - index >= 24) {
+      return [value.slice(0, index).trim(), value.slice(index).trim()] as const;
+    }
+  }
+  const semicolon = value.indexOf(";");
+  if (semicolon >= 20 && value.length - semicolon >= 20) {
+    return [value.slice(0, semicolon + 1).trim(), value.slice(semicolon + 1).trim()] as const;
+  }
+  return undefined;
+};
+
+const expandNarrativeParts = (parts: string[], target: number, language: "zh" | "en") => {
+  const expanded = [...parts];
+  while (expanded.length < target) {
+    const candidateIndex = expanded
+      .map((part, index) => ({ index, length: part.length }))
+      .sort((a, b) => b.length - a.length)[0]?.index;
+    if (candidateIndex === undefined) break;
+    const candidate = expanded[candidateIndex];
+    const split = splitNarrativePart(candidate, language);
+    if (!split) break;
+    expanded.splice(candidateIndex, 1, ...split);
+  }
+  return expanded;
+};
+
 const outlineFrom = (zh: string, en: string): StoryStep[] => {
-  const zhParts = sentences(zh, "zh");
-  const enParts = sentences(en, "en");
-  const length = Math.max(zhParts.length, enParts.length, 1);
+  const initialZhParts = sentences(zh, "zh");
+  const initialEnParts = sentences(en, "en");
+  const length = Math.max(initialZhParts.length, initialEnParts.length, 1);
+  const zhParts = expandNarrativeParts(initialZhParts, length, "zh");
+  const enParts = expandNarrativeParts(initialEnParts, length, "en");
   return Array.from({ length }, (_, index) => ({
-    labelZh: `脉络 ${String(index + 1).padStart(2, "0")}`,
-    labelEn: `Narrative ${String(index + 1).padStart(2, "0")}`,
+    labelZh: chapterTitleZh(zhParts[index] ?? zhParts.at(-1) ?? zh),
+    labelEn: chapterTitleEn(enParts[index] ?? enParts.at(-1) ?? en),
     zh: zhParts[index] ?? zhParts.at(-1) ?? zh,
     en: enParts[index] ?? enParts.at(-1) ?? en,
   }));
