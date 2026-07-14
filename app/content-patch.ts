@@ -4,6 +4,8 @@ import type {
   MythDataset,
   RawRelation,
   RelationEdge,
+  StoryCategoryKey,
+  StoryRecord,
   StoryStep,
   SupplementalRelation,
 } from "./myth-data";
@@ -86,6 +88,54 @@ const traditionKeys: Record<string, MythKey> = {
   北欧: "norse",
 };
 
+const layerEnglish: Record<string, string> = {
+  "吠陀": "Vedic",
+  "吠陀—后吠陀": "Vedic to post-Vedic",
+  "梵书—奥义书": "Brahmana–Upanishadic",
+  "梵书—史诗—往世书": "Brahmana–Epic–Puranic",
+  "吠陀—史诗—往世书": "Vedic–Epic–Puranic",
+  "史诗—往世书": "Epic–Puranic",
+  "《摩诃婆罗多》": "Mahabharata",
+  "《摩诃婆罗多》—往世书": "Mahabharata–Puranic",
+  "往世书": "Puranic",
+  "赫西俄德传统": "Hesiodic",
+  "赫西俄德—古典时期": "Hesiodic–Classical",
+  "古风—古典时期": "Archaic–Classical",
+  "古典时期": "Classical",
+  "英雄时代—古典时期": "Heroic–Classical",
+  "特洛伊战争传统": "Trojan War tradition",
+  "罗马本土宗教": "Indigenous Roman religion",
+  "罗马宗教": "Roman religion",
+  "罗马国家宗教": "Roman state religion",
+  "家庭与公共祭祀": "Household and public cult",
+  "家庭与国家祭祀": "Household and state cult",
+  "葬仪与祖先祭祀": "Funerary and ancestral cult",
+  "罗马建城传统": "Roman foundation tradition",
+  "拉丁建国传统": "Latin foundation tradition",
+  "特洛伊—罗马建国传统": "Trojan–Roman foundation tradition",
+  "罗马王政传统": "Roman regal tradition",
+  "共和国起源传统": "Republican foundation tradition",
+  "埃达传统": "Eddic tradition",
+  "埃达宇宙论": "Eddic cosmology",
+  "斯诺里传统": "Snorri's tradition",
+  "神族战争后传统": "Post divine-war tradition",
+};
+
+const groupEnglish: Record<FigureGroup, string> = {
+  creation: "primordial, genealogical, or cosmological figure",
+  preservation: "divine order, protection, or cult figure",
+  transformation: "liminal, underworld, giant, or conflict figure",
+  devotion: "heroic, royal, prophetic, or devotional figure",
+};
+
+const storyCategories: Record<StoryCategoryKey, { zh: string; en: string }> = {
+  origins: { zh: "起源与宇宙", en: "Origins & cosmos" },
+  divine: { zh: "神祇与王权", en: "Gods & sovereignty" },
+  heroic: { zh: "英雄与远征", en: "Heroes & quests" },
+  underworld: { zh: "死亡、命运与再生", en: "Death, fate & renewal" },
+  ritual: { zh: "仪式、城邦与社会", en: "Ritual, city & society" },
+};
+
 const relationEnglish: Record<string, string> = {
   父亲: "father of", 母亲: "mother of", 父子: "father and son", 母子: "mother and son",
   父女: "father and daughter", 母女: "mother and daughter", 配偶: "consort of", 兄弟: "brother of",
@@ -102,6 +152,37 @@ const groupFor = (entity: PatchEntity): FigureGroup => {
   if (/怪物|巨人|冥界|亡者|复仇|火巨人|边界|猛烈|阿修罗/.test(text)) return "transformation";
   if (/英雄|王|导师|先知|人物|贞女|虔信|叙事者/.test(text)) return "devotion";
   return "preservation";
+};
+
+const storyCategoryFor = (story: Pick<StoryRecord, "titleZh" | "titleEn" | "leadZh" | "leadEn" | "tags">): StoryCategoryKey => {
+  const text = `${story.titleZh} ${story.titleEn} ${story.leadZh} ${story.leadEn} ${story.tags.join(" ")}`;
+  if (/创世|起源|宇宙|洪水|原人|乳海|混沌|开辟|creation|cosmic|cosmos|flood|churning|primordial/i.test(text)) return "origins";
+  if (/死亡|冥界|黄昏|末日|亡者|命运|再生|death|underworld|ragnarok|doom|fate|renewal|baldr/i.test(text)) return "underworld";
+  if (/英雄|远征|归乡|特洛伊|奥德修斯|埃涅阿斯|罗慕路斯|西格鲁德|金羊毛|hero|quest|voyage|trojan|odysse|aeneas|romulus|sigurd/i.test(text)) return "heroic";
+  if (/祭祀|仪式|建城|共和国|王政|城邦|维斯塔|家神|节日|sacrifice|ritual|city|republic|vesta|festival|cult/i.test(text)) return "ritual";
+  return "divine";
+};
+
+const figureDetailFor = (entity: PatchEntity, group: FigureGroup) => {
+  const relationCount = entity.relations.length;
+  const layerEn = layerEnglish[entity.tradition_layer] ?? entity.tradition_layer;
+  const relationTrail = entity.relations.slice(0, 5).join("；");
+  const sourceTrail = sourceText(entity.primary_sources);
+  return {
+    zh: `身份定位上，${entity.name_cn}属于“${entity.category}”，应放在“${entity.tradition_layer}”这一传统层级中理解，而不是与其他时代的同名或近似形象直接合并。关系网记录了${relationCount}条明确联系${relationTrail ? `，核心包括：${relationTrail}` : ""}。人物条目以${sourceTrail || "补丁所列原典"}为主要文本线索，并保留不同文本、教派或地区传统之间的差异。`,
+    en: `This expanded entry treats ${entity.name_en} as a ${groupEnglish[group]} situated in the ${layerEn} layer, rather than collapsing similarly named figures from different periods into one timeless form. The relationship record preserves ${relationCount} explicit links across kinship, conflict, cult, or narrative association. Its primary textual trail is ${sourceTrail || "the sources registered in the content patch"}, with textual and regional variation kept visible.`,
+  };
+};
+
+const storyDetailFor = (story: PatchStory, outline: StoryStep[], category: { zh: string; en: string }) => {
+  const zhTransitions = ["故事开端", "随后", "冲突推进时", "转折之后", "最终余波中"];
+  const enTransitions = ["The story opens as", "It then moves to", "As the conflict develops", "After the turning point", "In the resulting aftermath"];
+  const expandedZh = outline.map((step, index) => `${zhTransitions[index] ?? "继而"}，${step.zh.replace(/[。！？]+$/u, "")}。`).join("");
+  const expandedEn = outline.map((step, index) => `${enTransitions[index] ?? "The sequence continues as"} ${step.en.replace(/[.!?]+$/u, "")}.`).join(" ");
+  return {
+    zh: `本条目归入“${category.zh}”，主要人物包括${story.participants.join("、") || "补丁所列叙事角色"}。${expandedZh}本概要只陈述补丁与原典线索能够支持的行动、冲突和结果，不把后世综合版本倒推为唯一早期形态。`,
+    en: `This entry is classified under “${category.en}” and centers on ${story.participants.join(", ") || "the participants registered in the patch"}. ${expandedEn} This synopsis stays within the supplied textual trail and does not retroject a later composite version as the only early form.`,
+  };
 };
 
 const normalize = (value: string) => value
@@ -208,6 +289,11 @@ const splitNarrativePart = (value: string, language: "zh" | "en") => {
   if (semicolon >= 20 && value.length - semicolon >= 20) {
     return [value.slice(0, semicolon + 1).trim(), value.slice(semicolon + 1).trim()] as const;
   }
+  const commas = Array.from(value.matchAll(/,/gu));
+  const comma = commas.find((match) => (match.index ?? 0) >= 24 && value.length - (match.index ?? 0) >= 24);
+  if (comma?.index) {
+    return [value.slice(0, comma.index + 1).trim(), value.slice(comma.index + 1).trim()] as const;
+  }
   return undefined;
 };
 
@@ -229,15 +315,28 @@ const expandNarrativeParts = (parts: string[], target: number, language: "zh" | 
 const outlineFrom = (zh: string, en: string): StoryStep[] => {
   const initialZhParts = sentences(zh, "zh");
   const initialEnParts = sentences(en, "en");
-  const length = Math.max(initialZhParts.length, initialEnParts.length, 1);
+  const length = Math.min(5, Math.max(initialZhParts.length, initialEnParts.length, 4));
   const zhParts = expandNarrativeParts(initialZhParts, length, "zh");
   const enParts = expandNarrativeParts(initialEnParts, length, "en");
-  return Array.from({ length }, (_, index) => ({
+  const draft = Array.from({ length }, (_, index) => ({
     labelZh: chapterTitleZh(zhParts[index] ?? zhParts.at(-1) ?? zh),
     labelEn: chapterTitleEn(enParts[index] ?? enParts.at(-1) ?? en),
     zh: zhParts[index] ?? zhParts.at(-1) ?? zh,
     en: enParts[index] ?? enParts.at(-1) ?? en,
   }));
+  const phasesZh = ["缘起", "局势展开", "冲突转折", "结果显现", "故事余波"];
+  const phasesEn = ["Opening cause", "Rising action", "Turning point", "Immediate outcome", "Story aftermath"];
+  const seenZh = new Set<string>();
+  const seenEn = new Set<string>();
+  return draft.map((step, index) => {
+    const labelZh = seenZh.has(step.labelZh) ? `${step.labelZh}·${phasesZh[index]}` : step.labelZh;
+    const labelEn = seenEn.has(step.labelEn) || step.labelEn.split(/\s+/u).length < 3
+      ? `${step.labelEn} — ${phasesEn[index]}`
+      : step.labelEn;
+    seenZh.add(labelZh);
+    seenEn.add(labelEn);
+    return { ...step, labelZh, labelEn };
+  });
 };
 
 const addLookup = (lookup: Map<string, string>, value: string, key: string) => {
@@ -281,6 +380,8 @@ export function applyContentPatch(base: Record<MythKey, MythDataset>): {
     const existingByName = aliasesFor(entity.name_en).map((name) => lookup.get(name)).find(Boolean)
       ?? aliasesFor(entity.name_cn).map((name) => lookup.get(name)).find(Boolean);
     const existingKey = existingById ?? existingByName;
+    const entityGroup = groupFor(entity);
+    const entityDetail = figureDetailFor(entity, entityGroup);
 
     if (entity.action === "ENRICH" && !existingKey) {
       stats.enrichSkipped.push(entity.id);
@@ -295,11 +396,11 @@ export function applyContentPatch(base: Record<MythKey, MythDataset>): {
         en: entity.name_en,
         native: entity.original_name || entity.name_en,
         roleZh: entity.category,
-        roleEn: `${entity.name_en} · ${entity.tradition_layer}`,
+        roleEn: `${entity.name_en} · ${layerEnglish[entity.tradition_layer] ?? entity.tradition_layer}`,
         summaryZh: entity.summary_cn,
         summaryEn: entity.summary_en,
         source: sourceText(entity.primary_sources),
-        group: groupFor(entity),
+        group: entityGroup,
         graph: false,
         x: 0,
         y: 0,
@@ -310,6 +411,8 @@ export function applyContentPatch(base: Record<MythKey, MythDataset>): {
         aliases: unique([entity.name_cn, entity.name_en, entity.original_name]),
         primarySources: unique(entity.primary_sources),
         supplementalRelations: [],
+        detailZh: entityDetail.zh,
+        detailEn: entityDetail.en,
       };
       addedKeys[myth].push(key);
       stats.entitiesAdded += 1;
@@ -324,6 +427,8 @@ export function applyContentPatch(base: Record<MythKey, MythDataset>): {
       current.category ??= entity.category;
       current.traditionLayer ??= entity.tradition_layer;
       current.variantNotes = mergeText(current.variantNotes ?? "", entity.variant_notes);
+      current.detailZh = entityDetail.zh;
+      current.detailEn = entityDetail.en;
       if (entity.action === "ADD") stats.addMatchedExisting += 1;
       else stats.entitiesEnriched += 1;
     }
@@ -440,17 +545,35 @@ export function applyContentPatch(base: Record<MythKey, MythDataset>): {
       existing.participants = unique([...(existing.participants ?? existing.tags), ...story.participants]);
       existing.tags = unique([...existing.tags, ...story.participants]);
       existing.editorialNote = mergeText(existing.editorialNote ?? "", story.editorial_notes);
+      const categoryKey = storyCategoryFor(existing);
+      const category = storyCategories[categoryKey];
+      const detail = storyDetailFor(story, existing.outline, category);
+      existing.categoryKey = categoryKey;
+      existing.categoryZh = category.zh;
+      existing.categoryEn = category.en;
+      existing.detailZh = detail.zh;
+      existing.detailEn = detail.en;
       stats.storiesEnriched += 1;
       return;
     }
     const next = Math.max(0, ...data[myth].stories.map((item) => Number.parseInt(item.number, 10) || 0)) + 1;
+    const outline = outlineFrom(story.summary_cn, story.summary_en);
+    const categoryKey = storyCategoryFor({
+      titleZh: story.title_cn,
+      titleEn: story.title_en,
+      leadZh: story.summary_cn,
+      leadEn: story.summary_en,
+      tags: story.participants,
+    });
+    const category = storyCategories[categoryKey];
+    const detail = storyDetailFor(story, outline, category);
     data[myth].stories.push({
       number: String(next).padStart(2, "0"),
       titleZh: story.title_cn,
       titleEn: story.title_en,
       leadZh: story.summary_cn,
       leadEn: story.summary_en,
-      outline: outlineFrom(story.summary_cn, story.summary_en),
+      outline,
       source: sourceText(story.primary_sources),
       href: "",
       tags: unique(story.participants),
@@ -458,8 +581,22 @@ export function applyContentPatch(base: Record<MythKey, MythDataset>): {
       participants: unique(story.participants),
       editorialNote: story.editorial_notes,
       primarySources: unique(story.primary_sources),
+      categoryKey,
+      categoryZh: category.zh,
+      categoryEn: category.en,
+      detailZh: detail.zh,
+      detailEn: detail.en,
     });
     stats.storiesAdded += 1;
+  });
+
+  (Object.keys(data) as MythKey[]).forEach((myth) => {
+    data[myth].stories.forEach((story) => {
+      const categoryKey = story.categoryKey ?? storyCategoryFor(story);
+      story.categoryKey = categoryKey;
+      story.categoryZh ??= storyCategories[categoryKey].zh;
+      story.categoryEn ??= storyCategories[categoryKey].en;
+    });
   });
 
   patch.concepts.forEach((concept) => {

@@ -7,6 +7,7 @@ export type FigureRecord = {
   contentId?: string; category?: string; traditionLayer?: string;
   variantNotes?: string; aliases?: string[]; primarySources?: string[];
   supplementalRelations?: SupplementalRelation[];
+  detailZh?: string; detailEn?: string;
 };
 
 export type RelationEdge = { from: string; to: string; zh: string; en: string; kind: string };
@@ -24,7 +25,10 @@ export type StoryRecord = {
   number: string; titleZh: string; titleEn: string; leadZh: string; leadEn: string;
   outline: StoryStep[]; source: string; href: string; tags: string[];
   contentId?: string; participants?: string[]; editorialNote?: string; primarySources?: string[];
+  categoryKey?: StoryCategoryKey; categoryZh?: string; categoryEn?: string;
+  detailZh?: string; detailEn?: string;
 };
+export type StoryCategoryKey = "origins" | "divine" | "heroic" | "underworld" | "ritual";
 export type ConceptRecord = {
   zh: string; en: string; native: string; summaryZh: string; summaryEn: string; source: string;
   contentId?: string; editorialNote?: string; primarySources?: string[];

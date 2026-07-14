@@ -546,6 +546,8 @@ export default function Home() {
   const [selectedConcept, setSelectedConcept] = useState(0);
   const [lens, setLens] = useState<GraphLensKey>("cosmic");
   const [filter, setFilter] = useState("all");
+  const [layerFilter, setLayerFilter] = useState("all");
+  const [storyFilter, setStoryFilter] = useState("all");
   const [query, setQuery] = useState("");
   const t = copy[lang];
   const data = mythologyData[myth];
@@ -556,20 +558,33 @@ export default function Home() {
     return (Object.keys(data.figures) as DeityKey[]).filter((key) => {
       const deity = data.figures[key];
       const matchesFilter = filter === "all" || deity.group === filter;
+      const matchesLayer = layerFilter === "all" || deity.traditionLayer === layerFilter;
       const matchesQuery =
         !q ||
         [deity.zh, deity.en, deity.native, deity.roleZh, deity.roleEn, deity.category, deity.traditionLayer, ...(deity.aliases ?? [])]
           .join(" ")
           .toLowerCase()
           .includes(q);
-      return matchesFilter && matchesQuery;
+      return matchesFilter && matchesLayer && matchesQuery;
     });
-  }, [data, filter, query]);
+  }, [data, filter, layerFilter, query]);
+
+  const availableLayers = useMemo(() => Array.from(new Set(
+    Object.values(data.figures).map((figure) => figure.traditionLayer).filter((value): value is string => Boolean(value)),
+  )), [data]);
+  const storyCategories = useMemo(() => Array.from(new Map(
+    data.stories
+      .filter((story) => story.categoryKey)
+      .map((story) => [story.categoryKey, { key: story.categoryKey!, zh: story.categoryZh!, en: story.categoryEn! }]),
+  ).values()), [data]);
+  const visibleStories = storyFilter === "all"
+    ? data.stories
+    : data.stories.filter((story) => story.categoryKey === storyFilter);
 
   const directEdges = data.edges.filter((edge) => edge.from === selected || edge.to === selected);
   const activeDeity = data.figures[selected] ?? data.figures[Object.keys(data.figures)[0]];
   const supplementalRelations = activeDeity.supplementalRelations ?? [];
-  const activeStory = data.stories.find((story) => story.number === selectedStory) ?? data.stories[0];
+  const activeStory = visibleStories.find((story) => story.number === selectedStory) ?? visibleStories[0] ?? data.stories[0];
   const sectionKeys: SectionKey[] = ["relations", "stories", "index", "concepts"];
   const graphKeys = data.lenses[activeLensKey].keys;
   const graphVisibleKeys = graphKeys.filter((key) => {
@@ -647,6 +662,8 @@ export default function Home() {
                 setSelectedStory(nextData.stories[0].number);
                 setSelectedConcept(0);
                 setFilter("all");
+                setLayerFilter("all");
+                setStoryFilter("all");
                 setQuery("");
               }}
               role="tab"
@@ -768,6 +785,10 @@ export default function Home() {
                   {activeDeity.contentId && <span>{activeDeity.contentId}</span>}
                 </div>}
                 <p className="deity-summary">{lang === "zh" ? activeDeity.summaryZh : activeDeity.summaryEn}</p>
+                {(activeDeity.detailZh || activeDeity.detailEn) && <details className="deity-expanded">
+                  <summary>{lang === "zh" ? "展开详细介绍" : "Expanded profile"}</summary>
+                  <p>{lang === "zh" ? activeDeity.detailZh : activeDeity.detailEn}</p>
+                </details>}
                 {activeDeity.variantNotes && <div className="variant-note"><span>{lang === "zh" ? "异说提示" : "Variant note"}</span><p>{activeDeity.variantNotes}</p></div>}
                 <div className="relation-list">
                   <p>{t.related}</p>
@@ -805,9 +826,23 @@ export default function Home() {
               </div>
               <p>{lang === "zh" ? data.ui.storiesIntroZh : data.ui.storiesIntroEn}</p>
             </div>
+            <div className="filter-row story-category-filters" aria-label={lang === "zh" ? "故事主题分类" : "Story categories"}>
+              <button className={storyFilter === "all" ? "active" : ""} onClick={() => setStoryFilter("all")}>{t.all}</button>
+              {storyCategories.map((category) => (
+                <button
+                  key={category.key}
+                  className={storyFilter === category.key ? "active" : ""}
+                  onClick={() => {
+                    setStoryFilter(category.key);
+                    const first = data.stories.find((story) => story.categoryKey === category.key);
+                    if (first) setSelectedStory(first.number);
+                  }}
+                >{lang === "zh" ? category.zh : category.en}</button>
+              ))}
+            </div>
             <div className="story-browser">
               <div className="story-selector" role="tablist" aria-label={t.stories}>
-              {data.stories.map((story) => (
+              {visibleStories.map((story) => (
                 <button
                   key={story.number}
                   role="tab"
@@ -818,6 +853,7 @@ export default function Home() {
                   <span>{story.number}</span>
                   <strong>{story.titleZh}</strong>
                   <small>{story.titleEn}</small>
+                  <em>{lang === "zh" ? story.categoryZh : story.categoryEn}</em>
                   <b>→</b>
                 </button>
               ))}
@@ -827,6 +863,7 @@ export default function Home() {
                 <header>
                   <div>
                     <p className="story-kicker">EPISODE {activeStory.number} · TEXTUAL TRAIL</p>
+                    {activeStory.categoryKey && <span className="story-category-chip">{lang === "zh" ? activeStory.categoryZh : activeStory.categoryEn}</span>}
                     <h3>{activeStory.titleZh}</h3>
                     <p className="story-alt">{activeStory.titleEn}</p>
                   </div>
@@ -837,6 +874,21 @@ export default function Home() {
                   <div><span>中文概述</span><p>{activeStory.leadZh}</p></div>
                   <div lang="en"><span>English overview</span><p>{activeStory.leadEn}</p></div>
                 </div>
+
+                {(activeStory.detailZh || activeStory.detailEn || activeStory.participants?.length) && <div className="story-context-grid">
+                  <div>
+                    <span>{lang === "zh" ? "主题分类" : "Category"}</span>
+                    <strong>{lang === "zh" ? activeStory.categoryZh : activeStory.categoryEn}</strong>
+                  </div>
+                  <div>
+                    <span>{lang === "zh" ? "主要人物" : "Participants"}</span>
+                    <p>{activeStory.participants?.join(" · ") || activeStory.tags.join(" · ")}</p>
+                  </div>
+                  <div className="wide">
+                    <span>{lang === "zh" ? "详细导读" : "Expanded reading"}</span>
+                    <p>{lang === "zh" ? activeStory.detailZh : activeStory.detailEn}</p>
+                  </div>
+                </div>}
 
                 <div className="outline-heading">
                   <span>{t.storyOutline}</span>
@@ -893,6 +945,13 @@ export default function Home() {
               ].map(([key, label]) => (
                 <button key={key} className={filter === key ? "active" : ""} onClick={() => setFilter(key)}>{label}</button>
               ))}
+              <label className="layer-select">
+                <span>{lang === "zh" ? "传统层级" : "Tradition layer"}</span>
+                <select value={layerFilter} onChange={(event) => setLayerFilter(event.target.value)}>
+                  <option value="all">{lang === "zh" ? "全部层级" : "All layers"}</option>
+                  {availableLayers.map((layer) => <option value={layer} key={layer}>{layer}</option>)}
+                </select>
+              </label>
               <span className="result-count">{visibleKeys.length} {t.indexResults}</span>
             </div>
 
@@ -905,6 +964,7 @@ export default function Home() {
                       <span className="index-native">{deity.native}</span>
                       <div><strong>{deity.zh}</strong><small>{deity.en}</small></div>
                       <p>{lang === "zh" ? deity.roleZh : deity.roleEn}</p>
+                      {(deity.category || deity.traditionLayer) && <span className="index-taxonomy">{[deity.category, deity.traditionLayer].filter(Boolean).join(" · ")}</span>}
                       <b>↗</b>
                     </button>
                   );
@@ -923,8 +983,8 @@ export default function Home() {
                   {activeDeity.contentId && <span>{activeDeity.contentId}</span>}
                 </div>}
                 <div className="profile-bilingual">
-                  <div><span>中文</span><p>{activeDeity.summaryZh}</p></div>
-                  <div lang="en"><span>English</span><p>{activeDeity.summaryEn}</p></div>
+                  <div><span>中文</span><p>{activeDeity.summaryZh}</p>{activeDeity.detailZh && <p className="profile-expanded">{activeDeity.detailZh}</p>}</div>
+                  <div lang="en"><span>English</span><p>{activeDeity.summaryEn}</p>{activeDeity.detailEn && <p className="profile-expanded">{activeDeity.detailEn}</p>}</div>
                 </div>
                 {activeDeity.variantNotes && <div className="variant-note"><span>{lang === "zh" ? "异说提示" : "Variant note"}</span><p>{activeDeity.variantNotes}</p></div>}
                 <div className="profile-source"><span>{t.sourceLabel}</span><p>{activeDeity.source}</p></div>
