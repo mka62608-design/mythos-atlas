@@ -4,22 +4,39 @@ export type FigureRecord = {
   zh: string; en: string; native: string; roleZh: string; roleEn: string;
   summaryZh: string; summaryEn: string; source: string; group: FigureGroup;
   graph: boolean; x: number; y: number;
+  contentId?: string; category?: string; traditionLayer?: string;
+  variantNotes?: string; aliases?: string[]; primarySources?: string[];
+  supplementalRelations?: SupplementalRelation[];
 };
 
 export type RelationEdge = { from: string; to: string; zh: string; en: string; kind: string };
+export type SupplementalRelation = {
+  relationType: string; targetZh: string; targetEn?: string; tradition: string;
+  sourceId: string; resolvedKey?: string;
+};
+export type RawRelation = {
+  sourceId: string; sourceNameZh: string; relationType: string;
+  targetNameZh: string; tradition: string; resolvedSourceKey?: string; resolvedTargetKey?: string;
+};
 export type GraphLens = { zh: string; en: string; keys: string[] };
 export type StoryStep = { labelZh: string; labelEn: string; zh: string; en: string };
 export type StoryRecord = {
   number: string; titleZh: string; titleEn: string; leadZh: string; leadEn: string;
   outline: StoryStep[]; source: string; href: string; tags: string[];
+  contentId?: string; participants?: string[]; editorialNote?: string; primarySources?: string[];
 };
-export type ConceptRecord = { zh: string; en: string; native: string; summaryZh: string; summaryEn: string; source: string };
+export type ConceptRecord = {
+  zh: string; en: string; native: string; summaryZh: string; summaryEn: string; source: string;
+  contentId?: string; editorialNote?: string; primarySources?: string[];
+};
 export type MythDataset = {
   figures: Record<string, FigureRecord>;
   edges: RelationEdge[];
   lenses: Record<string, GraphLens>;
   stories: StoryRecord[];
   concepts: ConceptRecord[];
+  rawRelations?: RawRelation[];
+  sourceRegistry?: string[];
   ui: {
     graphTitleZh: string; graphTitleEn: string; graphHintZh: string; graphHintEn: string;
     storiesIntroZh: string; storiesIntroEn: string; indexIntroZh: string; indexIntroEn: string;

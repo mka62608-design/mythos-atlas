@@ -293,7 +293,13 @@ body::before {
 .deity-title h3 { margin: 0; font: 500 26px/1.15 "Noto Serif SC", "Songti SC", Georgia, serif; }
 .deity-title p { margin: 5px 0 0; font: italic 13px Georgia, serif; color: var(--muted); }
 .role { margin: 22px 0 10px; color: var(--vermilion); font-size: 10px; letter-spacing: .08em; }
+.record-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+.record-meta span { border: 1px solid var(--rule); background: rgba(255,255,255,.32); padding: 4px 7px; color: var(--teal); font-size: 8px; line-height: 1.2; }
+.profile-meta { margin-top: 18px; margin-bottom: 0; }
 .deity-summary { margin: 0; color: #5d605b; font-size: 12px; line-height: 1.85; }
+.variant-note, .editorial-note { margin-top: 18px; padding: 13px 15px; border-left: 2px solid var(--vermilion); background: rgba(181,75,56,.06); }
+.variant-note span, .editorial-note span { color: var(--vermilion); font-size: 8px; letter-spacing: .13em; text-transform: uppercase; }
+.variant-note p, .editorial-note p { margin: 7px 0 0; color: #5b5f5a; font-size: 10px; line-height: 1.75; }
 .relation-list { margin-top: 27px; }
 .relation-list > p { margin-bottom: 9px; }
 .relation-list button { width: 100%; border: 0; border-top: 1px solid var(--rule); background: transparent; padding: 11px 0; display: grid; grid-template-columns: 1fr 1fr auto; text-align: left; align-items: center; cursor: pointer; }
@@ -301,6 +307,10 @@ body::before {
 .relation-list button small { color: var(--muted); font-size: 9px; }
 .relation-list button b { color: var(--vermilion); font-weight: 400; transition: transform .18s; }
 .relation-list button:hover b { transform: translate(2px, -2px); }
+.supplemental-relation { width: 100%; border-top: 1px solid var(--rule); padding: 11px 0; display: grid; grid-template-columns: 1fr 1fr auto; align-items: center; }
+.supplemental-relation span { font-size: 11px; }
+.supplemental-relation small { color: var(--muted); font-size: 9px; }
+.supplemental-relation b { color: var(--muted); font-weight: 400; }
 .panel-source { margin-top: auto; border-top: 1px solid var(--rule); padding-top: 17px; }
 .panel-source span, .story-source > span { font-size: 8px; color: var(--muted); letter-spacing: .15em; text-transform: uppercase; }
 .panel-source p { font: italic 11px/1.5 Georgia, serif; color: var(--indigo); margin: 7px 0 0; }
@@ -373,6 +383,7 @@ body::before {
 .story-citation span { color: var(--muted); font-size: 8px; letter-spacing: .15em; text-transform: uppercase; }
 .story-citation p { margin: 8px 0 0; color: var(--indigo); font: italic 14px Georgia, serif; }
 .story-citation a { color: var(--vermilion); font-size: 10px; padding-bottom: 4px; border-bottom: 1px solid currentColor; }
+.story-detail > .editorial-note { margin-top: 22px; }
 
 .concepts-section { padding-top: 42px; }
 .concepts-intro { margin-bottom: 28px; }
@@ -440,6 +451,10 @@ body::before {
 .source-note .eyebrow { margin-bottom: 8px; font-size: 8px; }
 .source-note h2 { font-size: 23px; }
 .source-note > p { margin: 0; color: #5b5e59; font-size: 11px; line-height: 1.9; }
+.source-registry { grid-column: 2 / 4; border-top: 1px solid var(--rule); padding-top: 16px; }
+.source-registry summary { width: fit-content; cursor: pointer; color: var(--vermilion); font-size: 10px; }
+.source-registry ul { margin: 15px 0 0; padding-left: 18px; columns: 2; column-gap: 34px; }
+.source-registry li { break-inside: avoid; margin-bottom: 9px; color: #5b5e59; font-size: 10px; line-height: 1.7; }
 
 .coming-panel { min-height: calc(100vh - 225px); max-width: 1100px; margin: 0 auto; padding: 12vh 40px; }
 .coming-panel > p:not(.eyebrow) { color: var(--muted); max-width: 620px; line-height: 1.8; }
@@ -468,6 +483,7 @@ footer > a { justify-self: end; color: var(--vermilion); }
   .panel-source { margin-top: 30px; }
   .source-note { margin-left: 24px; margin-right: 24px; grid-template-columns: 50px 1fr; }
   .source-note > p { grid-column: 2; }
+  .source-registry { grid-column: 2; }
   .story-browser { grid-template-columns: 1fr; }
   .story-selector { max-height: none; border-right: 0; border-bottom: 1px solid var(--rule); display: flex; overflow-x: auto; overflow-y: hidden; }
   .story-selector button { min-width: 250px; min-height: 105px; border-bottom: 0; border-right: 1px solid var(--rule); }
@@ -531,6 +547,7 @@ footer > a { justify-self: end; color: var(--vermilion); }
   .concept-list button { border-right: 0; }
   .concept-detail { min-height: 430px; padding: 28px 22px; }
   .source-note { margin: 0 18px 60px; padding: 25px 22px; grid-template-columns: 38px 1fr; gap: 15px; }
+  .source-registry ul { columns: 1; }
   .note-mark { width: 36px; height: 36px; }
   .future-schema { grid-template-columns: 1fr; }
   .future-schema span { border-right: 0; border-bottom: 1px solid var(--rule); }

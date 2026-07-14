@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { externalMythData, type MythDataset } from "./myth-data";
+import { applyContentPatch } from "./content-patch";
 
 type Lang = "zh" | "en";
 type MythKey = "india" | "greece" | "rome" | "norse";
@@ -454,7 +455,9 @@ const indianData: MythDataset = {
   },
 };
 
-const mythologyData: Record<MythKey, MythDataset> = { india: indianData, ...externalMythData };
+const contentPatch = applyContentPatch({ india: indianData, ...externalMythData });
+const mythologyData: Record<MythKey, MythDataset> = contentPatch.data;
+const patchMergeStats = contentPatch.stats;
 
 const copy = {
   zh: {
@@ -555,7 +558,7 @@ export default function Home() {
       const matchesFilter = filter === "all" || deity.group === filter;
       const matchesQuery =
         !q ||
-        [deity.zh, deity.en, deity.native, deity.roleZh, deity.roleEn]
+        [deity.zh, deity.en, deity.native, deity.roleZh, deity.roleEn, deity.category, deity.traditionLayer, ...(deity.aliases ?? [])]
           .join(" ")
           .toLowerCase()
           .includes(q);
@@ -565,13 +568,14 @@ export default function Home() {
 
   const directEdges = data.edges.filter((edge) => edge.from === selected || edge.to === selected);
   const activeDeity = data.figures[selected] ?? data.figures[Object.keys(data.figures)[0]];
+  const supplementalRelations = activeDeity.supplementalRelations ?? [];
   const activeStory = data.stories.find((story) => story.number === selectedStory) ?? data.stories[0];
   const sectionKeys: SectionKey[] = ["relations", "stories", "index", "concepts"];
   const graphKeys = data.lenses[activeLensKey].keys;
   const graphVisibleKeys = graphKeys.filter((key) => {
     const q = query.trim().toLowerCase();
     const deity = data.figures[key];
-    return !q || [deity.zh, deity.en, deity.native, deity.roleZh, deity.roleEn].join(" ").toLowerCase().includes(q);
+    return !q || [deity.zh, deity.en, deity.native, deity.roleZh, deity.roleEn, deity.category, deity.traditionLayer, ...(deity.aliases ?? [])].join(" ").toLowerCase().includes(q);
   });
 
   function graphPosition(key: DeityKey) {
@@ -592,7 +596,7 @@ export default function Home() {
   }
 
   return (
-    <main>
+    <main data-content-patch="V2.2" data-patch-audit={JSON.stringify(patchMergeStats)}>
       <header className="site-header">
         <div className="brand-search">
           <a className="brand" href="#top" aria-label="Mythos Atlas home">
@@ -758,7 +762,13 @@ export default function Home() {
                   </div>
                 </div>
                 <p className="role">{lang === "zh" ? activeDeity.roleZh : activeDeity.roleEn}</p>
+                {(activeDeity.category || activeDeity.traditionLayer) && <div className="record-meta">
+                  {activeDeity.category && <span>{activeDeity.category}</span>}
+                  {activeDeity.traditionLayer && <span>{activeDeity.traditionLayer}</span>}
+                  {activeDeity.contentId && <span>{activeDeity.contentId}</span>}
+                </div>}
                 <p className="deity-summary">{lang === "zh" ? activeDeity.summaryZh : activeDeity.summaryEn}</p>
+                {activeDeity.variantNotes && <div className="variant-note"><span>{lang === "zh" ? "异说提示" : "Variant note"}</span><p>{activeDeity.variantNotes}</p></div>}
                 <div className="relation-list">
                   <p>{t.related}</p>
                   {directEdges.map((edge) => {
@@ -772,6 +782,13 @@ export default function Home() {
                       </button>
                     );
                   })}
+                  {supplementalRelations.map((relation, index) => (
+                    <div className="supplemental-relation" key={`${relation.sourceId}-${relation.targetZh}-${index}`}>
+                      <span>{lang === "zh" ? relation.targetZh : relation.targetEn ?? relation.targetZh}</span>
+                      <small>{lang === "zh" ? relation.relationType : relation.tradition === "跨希腊—罗马" ? "syncretized / comparable, not identical" : relation.relationType}</small>
+                      <b>·</b>
+                    </div>
+                  ))}
                 </div>
                 <div className="panel-source">
                   <span>{t.sourceLabel}</span>
@@ -838,8 +855,9 @@ export default function Home() {
 
                 <div className="story-citation">
                   <div><span>{t.sourceLabel}</span><p>{activeStory.source}</p></div>
-                  <a href={activeStory.href} target="_blank" rel="noreferrer">{t.read} <b>↗</b></a>
+                  {activeStory.href && <a href={activeStory.href} target="_blank" rel="noreferrer">{t.read} <b>↗</b></a>}
                 </div>
+                {activeStory.editorialNote && <div className="editorial-note"><span>{lang === "zh" ? "编者提示" : "Editorial note"}</span><p>{activeStory.editorialNote}</p></div>}
               </article>
             </div>
           </section>}
@@ -851,6 +869,10 @@ export default function Home() {
               <h2>{t.noteTitle}</h2>
             </div>
             <p>{lang === "zh" ? data.ui.noteZh : data.ui.noteEn}</p>
+            {data.sourceRegistry && <details className="source-registry">
+              <summary>{lang === "zh" ? "查看原典目录" : "View source registry"}</summary>
+              <ul>{data.sourceRegistry.map((source) => <li key={source}>{source}</li>)}</ul>
+            </details>}
           </section>}
 
           {section === "index" && <section className="index-section content-panel" id="index">
@@ -895,10 +917,16 @@ export default function Home() {
                   <span>{activeDeity.native}</span>
                   <h3>{activeDeity.zh}<small>{activeDeity.en}</small></h3>
                 </div>
+                {(activeDeity.category || activeDeity.traditionLayer) && <div className="record-meta profile-meta">
+                  {activeDeity.category && <span>{activeDeity.category}</span>}
+                  {activeDeity.traditionLayer && <span>{activeDeity.traditionLayer}</span>}
+                  {activeDeity.contentId && <span>{activeDeity.contentId}</span>}
+                </div>}
                 <div className="profile-bilingual">
                   <div><span>中文</span><p>{activeDeity.summaryZh}</p></div>
                   <div lang="en"><span>English</span><p>{activeDeity.summaryEn}</p></div>
                 </div>
+                {activeDeity.variantNotes && <div className="variant-note"><span>{lang === "zh" ? "异说提示" : "Variant note"}</span><p>{activeDeity.variantNotes}</p></div>}
                 <div className="profile-source"><span>{t.sourceLabel}</span><p>{activeDeity.source}</p></div>
                 <div className="relation-list profile-relations">
                   <p>{t.related}</p>
@@ -913,6 +941,13 @@ export default function Home() {
                       </button>
                     );
                   })}
+                  {supplementalRelations.map((relation, index) => (
+                    <div className="supplemental-relation" key={`${relation.sourceId}-${relation.targetZh}-${index}`}>
+                      <span>{relation.targetZh}{relation.targetEn ? ` · ${relation.targetEn}` : ""}</span>
+                      <small>{relation.relationType}</small>
+                      <b>·</b>
+                    </div>
+                  ))}
                 </div>
               </aside>
             </div>
@@ -945,6 +980,7 @@ export default function Home() {
                   <div lang="en"><span>English</span><p>{data.concepts[selectedConcept].summaryEn}</p></div>
                 </div>
                 <div className="profile-source"><span>{t.sourceLabel}</span><p>{data.concepts[selectedConcept].source}</p></div>
+                {data.concepts[selectedConcept].editorialNote && <div className="editorial-note"><span>{lang === "zh" ? "编者提示" : "Editorial note"}</span><p>{data.concepts[selectedConcept].editorialNote}</p></div>}
               </article>
             </div>
           </section>}

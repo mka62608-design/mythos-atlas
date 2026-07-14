@@ -1,0 +1,5994 @@
+{
+  "meta": {
+    "title": "Mythos Atlas 神话内容完整补全审校稿 V2.2",
+    "scope": "印度、希腊、罗马、北欧四大神话体系的核心缺漏补全",
+    "usage": "供人工审阅，并可作为网页端人物、故事、关系图与概念模块的结构化内容补丁",
+    "status_rule": {
+      "ADD": "现有站点若无该条目，新增",
+      "ENRICH": "现有站点若已有该条目，不重复创建，只补充字段、关系、出处或异说",
+      "RECLASSIFY": "保留内容，但调整分类或关系类型"
+    }
+  },
+  "qa_rules": [
+    "不得把任何一个后世流行版本写成唯一‘正史’；关键条目必须保留 variant_notes。",
+    "希腊—罗马神祇连线一律默认使用 cult_equivalent_of / syncretized_with，不使用 same_as。",
+    "印度条目必须标记 Vedic、Brahmana/Upanishadic、Epic、Puranic、sectarian 或 regional 层级。",
+    "北欧条目必须标记 Poetic Edda、Prose Edda、Skaldic、Saga 或 later folklore 来源层级。",
+    "人物名称支持原文、学术转写、常见中文译名和别名；搜索字段合并，显示名不强行统一为唯一译法。",
+    "涉及性暴力、胁迫婚姻、献祭和自杀的故事使用中性、明确责任归属的编辑语言，不浪漫化。",
+    "概念页面与人物页面双向链接，例如 Fides 概念 ↔ Fides 女神；Moira 概念 ↔ Moirai 神群。",
+    "原典引用尽量精确到卷、篇、章或诗歌名；无法精确时写‘相关段落’，不要伪造行号。",
+    "网页端导入前按 id 去重；若已有同名人物，优先 ENRICH，而非创建重复节点。"
+  ],
+  "entities": [
+    {
+      "id": "IND-E001",
+      "tradition": "印度",
+      "action": "ADD",
+      "name_cn": "阿底提",
+      "name_en": "Aditi",
+      "original_name": "अदिति",
+      "category": "吠陀神祇",
+      "tradition_layer": "吠陀",
+      "summary_cn": "象征无束缚、广阔与神圣秩序的女神，常被称为阿底提众神之母。她并非单纯的拟人化“天后”，而是与完整、自由和宇宙保护相关的古老神圣原则。",
+      "summary_en": "A Vedic goddess associated with boundlessness, freedom, and cosmic protection. She is the mother of the Adityas and represents more than a personalized queen of heaven.",
+      "relations": [
+        "母亲→阿底提众神",
+        "对照→迪提",
+        "关联→伐楼拿",
+        "关联→密多罗"
+      ],
+      "primary_sources": [
+        "《梨俱吠陀》多首阿底提与阿底提众神颂歌"
+      ],
+      "variant_notes": "阿底提众神的名单随文本时期变化，不宜固定成唯一十二神名单。"
+    },
+    {
+      "id": "IND-E002",
+      "tradition": "印度",
+      "action": "ADD",
+      "name_cn": "迪提",
+      "name_en": "Diti",
+      "original_name": "दिति",
+      "category": "神母／谱系人物",
+      "tradition_layer": "史诗—往世书",
+      "summary_cn": "迦叶波的妻子之一，常被描述为底提耶族的母亲。她的后代包括金床与金目等强大存在，由此形成与阿底提及其后裔相对的谱系。",
+      "summary_en": "One of Kashyapa's wives and the mother of the Daityas, including Hiranyakashipu and Hiranyaksha. Her lineage forms a recurring counterpart to Aditi's descendants.",
+      "relations": [
+        "配偶→迦叶波",
+        "母亲→金床",
+        "母亲→金目",
+        "谱系对照→阿底提"
+      ],
+      "primary_sources": [
+        "《摩诃婆罗多》",
+        "多部往世书"
+      ],
+      "variant_notes": "“提婆—阿修罗”并非从最早时期起就稳定等同于善恶二元。"
+    },
+    {
+      "id": "IND-E003",
+      "tradition": "印度",
+      "action": "ADD",
+      "name_cn": "密多罗",
+      "name_en": "Mitra",
+      "original_name": "मित्र",
+      "category": "吠陀神祇",
+      "tradition_layer": "吠陀",
+      "summary_cn": "掌管契约、互信与社会秩序的阿底提神，常与伐楼拿并称。密多罗体现人与人之间可被见证和维系的承诺。",
+      "summary_en": "An Aditya connected with contracts, mutual trust, and social order, frequently invoked together with Varuna as a guardian of binding agreements.",
+      "relations": [
+        "同列→伐楼拿",
+        "母系→阿底提",
+        "职能→契约与友谊"
+      ],
+      "primary_sources": [
+        "《梨俱吠陀》密多罗—伐楼拿颂歌"
+      ],
+      "variant_notes": "后世与伊朗密特拉传统相关，但不同文化中的发展不能直接合并。"
+    },
+    {
+      "id": "IND-E004",
+      "tradition": "印度",
+      "action": "ADD",
+      "name_cn": "阿耶摩",
+      "name_en": "Aryaman",
+      "original_name": "अर्यमन्",
+      "category": "吠陀神祇",
+      "tradition_layer": "吠陀",
+      "summary_cn": "与宾客礼、婚姻盟约、道路和群体归属相关的阿底提神。其职能适合与希腊的宾主礼概念作跨文化对照，但不应建立神祇同一关系。",
+      "summary_en": "A Vedic Aditya associated with hospitality, marriage bonds, pathways, and social belonging. Cross-cultural comparison is possible, but equivalence should not be implied.",
+      "relations": [
+        "母系→阿底提",
+        "同列→密多罗",
+        "职能→婚姻与宾客秩序"
+      ],
+      "primary_sources": [
+        "《梨俱吠陀》相关颂歌"
+      ],
+      "variant_notes": ""
+    },
+    {
+      "id": "IND-E005",
+      "tradition": "印度",
+      "action": "ADD",
+      "name_cn": "乌莎斯",
+      "name_en": "Ushas",
+      "original_name": "उषस्",
+      "category": "吠陀神祇",
+      "tradition_layer": "吠陀",
+      "summary_cn": "黎明女神，以年轻、光明和每日更新的形象出现。她驱散黑暗、唤醒生命，也提醒人们每次黎明都使有限生命向终点推进。",
+      "summary_en": "The Vedic goddess of dawn, appearing as radiant renewal that dispels darkness and awakens life, while also marking the passage of mortal time.",
+      "relations": [
+        "姐妹／对照→罗底利",
+        "先行→苏利耶",
+        "关联→双马童"
+      ],
+      "primary_sources": [
+        "《梨俱吠陀》1.48、1.92、7.75–81等黎明颂歌"
+      ],
+      "variant_notes": ""
+    },
+    {
+      "id": "IND-E006",
+      "tradition": "印度",
+      "action": "ADD",
+      "name_cn": "罗底利",
+      "name_en": "Ratri",
+      "original_name": "रात्रि",
+      "category": "吠陀神祇",
+      "tradition_layer": "吠陀",
+      "summary_cn": "夜之女神，为人、牲畜和居所提供黑夜中的庇护，同时也与潜藏的危险并存。她与乌莎斯构成夜与黎明的循环。",
+      "summary_en": "The Vedic goddess of night, offering protection to people, animals, and homes while acknowledging the dangers hidden in darkness.",
+      "relations": [
+        "姐妹／对照→乌莎斯",
+        "职能→夜与庇护"
+      ],
+      "primary_sources": [
+        "《梨俱吠陀》10.127"
+      ],
+      "variant_notes": ""
+    },
+    {
+      "id": "IND-E007",
+      "tradition": "印度",
+      "action": "ADD",
+      "name_cn": "双马童",
+      "name_en": "Ashvins",
+      "original_name": "अश्विनौ",
+      "category": "双神／吠陀神祇",
+      "tradition_layer": "吠陀",
+      "summary_cn": "以神圣双子和迅捷救援者形象出现的医治之神。他们在黎明前后乘车而来，多次从海难、衰老、失明或绝境中救助凡人。",
+      "summary_en": "Divine twins and swift rescuers associated with healing. They arrive by chariot near dawn and repeatedly save mortals from shipwreck, age, blindness, and peril.",
+      "relations": [
+        "关联→乌莎斯",
+        "双生关系→彼此",
+        "职能→医治与救援"
+      ],
+      "primary_sources": [
+        "《梨俱吠陀》1.116–120等双马童颂歌"
+      ],
+      "variant_notes": "双马童与后世那俱罗、偕天的神性父源关系属于史诗传统。"
+    },
+    {
+      "id": "IND-E008",
+      "tradition": "印度",
+      "action": "ADD",
+      "name_cn": "阎摩",
+      "name_en": "Yama",
+      "original_name": "यम",
+      "category": "亡者之王",
+      "tradition_layer": "吠陀—史诗—往世书",
+      "summary_cn": "早期传统中被视为最先走上死亡道路并为亡者开辟居所的人物，后逐渐成为审判亡者、维系死后秩序的王。",
+      "summary_en": "In early Vedic tradition, Yama is the first to travel the road of death and establish a realm for the departed; later he becomes a judge and king of the dead.",
+      "relations": [
+        "双生兄妹→阎蜜",
+        "神性父源→坚战",
+        "职能→亡者审判"
+      ],
+      "primary_sources": [
+        "《梨俱吠陀》10.14、10.10",
+        "《摩诃婆罗多》",
+        "往世书"
+      ],
+      "variant_notes": "早期吠陀形象与后世持杖审判者形象应分层展示。"
+    },
+    {
+      "id": "IND-E009",
+      "tradition": "印度",
+      "action": "ADD",
+      "name_cn": "阎蜜",
+      "name_en": "Yami",
+      "original_name": "यमी",
+      "category": "吠陀人物",
+      "tradition_layer": "吠陀",
+      "summary_cn": "阎摩的双生姐妹。在著名对话颂歌中，她试图说服阎摩延续人类血脉，而阎摩以道德与亲属界限拒绝。",
+      "summary_en": "Yama's twin sister. In a celebrated dialogue hymn she urges him to continue the human line, while he refuses on moral and kinship grounds.",
+      "relations": [
+        "双生兄妹→阎摩"
+      ],
+      "primary_sources": [
+        "《梨俱吠陀》10.10"
+      ],
+      "variant_notes": "该对话是早期诗歌中的宇宙起源与伦理辩论，不宜简化为爱情故事。"
+    },
+    {
+      "id": "IND-E010",
+      "tradition": "印度",
+      "action": "ENRICH",
+      "name_cn": "楼陀罗",
+      "name_en": "Rudra",
+      "original_name": "रुद्र",
+      "category": "吠陀神祇",
+      "tradition_layer": "吠陀—后吠陀",
+      "summary_cn": "兼具风暴、疾病、恐惧与疗愈能力的神祇。后世湿婆吸收了大量楼陀罗特征，但在内容层应保留早期楼陀罗与成熟湿婆神学的差异。",
+      "summary_en": "A Vedic deity of storm, dread, disease, and healing. Many of his traits feed into later Shiva traditions, but the early Rudra should remain historically distinct.",
+      "relations": [
+        "关联→摩录多",
+        "传统衔接→湿婆",
+        "职能→疾病与疗愈"
+      ],
+      "primary_sources": [
+        "《梨俱吠陀》1.114、2.33等"
+      ],
+      "variant_notes": "建议关系类型使用“传统衔接／神格演变”，而非简单写成完全同一。"
+    },
+    {
+      "id": "IND-E011",
+      "tradition": "印度",
+      "action": "ADD",
+      "name_cn": "摩录多",
+      "name_en": "Maruts",
+      "original_name": "मरुत",
+      "category": "神群",
+      "tradition_layer": "吠陀",
+      "summary_cn": "年轻而喧鸣的暴风神群，伴随雷电、风与战斗声势，常与因陀罗并肩出现，也与楼陀罗有谱系关联。",
+      "summary_en": "A youthful and roaring host of storm deities associated with wind, thunder, and martial force, often accompanying Indra and linked genealogically with Rudra.",
+      "relations": [
+        "父系／关联→楼陀罗",
+        "同盟→因陀罗",
+        "职能→暴风"
+      ],
+      "primary_sources": [
+        "《梨俱吠陀》多首摩录多颂歌"
+      ],
+      "variant_notes": ""
+    },
+    {
+      "id": "IND-E012",
+      "tradition": "印度",
+      "action": "ADD",
+      "name_cn": "毗诃波提",
+      "name_en": "Brihaspati",
+      "original_name": "बृहस्पति",
+      "category": "神祇导师",
+      "tradition_layer": "吠陀—史诗—往世书",
+      "summary_cn": "与神圣言语、祭祀智慧和神祇导师身份相关。后世亦成为木星及占星传统中的重要神格。",
+      "summary_en": "A deity associated with sacred speech, ritual wisdom, and the role of preceptor to the gods; later also connected with Jupiter and astrological tradition.",
+      "relations": [
+        "导师→提婆众神",
+        "对手／对应→苏羯罗",
+        "职能→祭祀言语"
+      ],
+      "primary_sources": [
+        "《梨俱吠陀》",
+        "《摩诃婆罗多》",
+        "往世书"
+      ],
+      "variant_notes": "吠陀中的祷主/梵主相关名称与后世人格化导师形象存在发展过程。"
+    },
+    {
+      "id": "IND-E013",
+      "tradition": "印度",
+      "action": "ADD",
+      "name_cn": "生主",
+      "name_en": "Prajapati",
+      "original_name": "प्रजापति",
+      "category": "创造神格／称号",
+      "tradition_layer": "梵书—奥义书",
+      "summary_cn": "意为“众生之主”，在梵书时期成为重要创造者和祭祀宇宙论中心。该名称有时是独立神格，有时又作为多位创造者或梵天的称号。",
+      "summary_en": "Meaning 'Lord of Creatures,' Prajapati becomes central to Brahmana-period creation and sacrificial cosmology. The name can denote a deity, a class, or a title later attached to Brahma.",
+      "relations": [
+        "创造→众生",
+        "传统衔接→梵天",
+        "职能→祭祀性创造"
+      ],
+      "primary_sources": [
+        "《百道梵书》",
+        "多部奥义书"
+      ],
+      "variant_notes": "必须标注“独立神格／称号／群体名”三种用法。"
+    },
+    {
+      "id": "IND-E014",
+      "tradition": "印度",
+      "action": "ADD",
+      "name_cn": "原人",
+      "name_en": "Purusha",
+      "original_name": "पुरुष",
+      "category": "宇宙原型",
+      "tradition_layer": "吠陀",
+      "summary_cn": "宇宙性的原初人，其献祭使世界、神祇、方位和社会秩序得以展开。网站应避免把该颂歌直接等同于后世固定社会制度的唯一来源。",
+      "summary_en": "The cosmic primordial person whose sacrifice unfolds the world, gods, directions, and social order. The hymn should not be treated as a single timeless blueprint for all later institutions.",
+      "relations": [
+        "献祭生成→宇宙",
+        "概念关联→祭祀",
+        "概念关联→社会秩序"
+      ],
+      "primary_sources": [
+        "《梨俱吠陀》10.90《原人歌》"
+      ],
+      "variant_notes": "“原人”在后世哲学语境中还有不同含义，应与数论派 Purusha 区分。"
+    },
+    {
+      "id": "IND-E015",
+      "tradition": "印度",
+      "action": "ENRICH",
+      "name_cn": "达刹",
+      "name_en": "Daksha",
+      "original_name": "दक्ष",
+      "category": "生主／谱系人物",
+      "tradition_layer": "梵书—史诗—往世书",
+      "summary_cn": "重要生主之一，与女儿萨蒂、湿婆及著名的达刹祭祀冲突相连。他象征规范化祭祀权威与湿婆的边缘、苦行力量之间的张力。",
+      "summary_en": "A major Prajapati linked to Sati, Shiva, and the conflict known as Daksha's sacrifice, dramatizing tension between formal ritual authority and Shiva's ascetic power.",
+      "relations": [
+        "父亲→萨蒂",
+        "岳父／敌对→湿婆",
+        "举办→达刹祭祀"
+      ],
+      "primary_sources": [
+        "《摩诃婆罗多》相关段落",
+        "《薄伽梵往世书》第4卷",
+        "《湿婆往世书》"
+      ],
+      "variant_notes": "达刹的出生与再生谱系在不同文本中不一致。"
+    },
+    {
+      "id": "IND-E016",
+      "tradition": "印度",
+      "action": "ENRICH",
+      "name_cn": "萨蒂",
+      "name_en": "Sati",
+      "original_name": "सती",
+      "category": "女神／湿婆配偶",
+      "tradition_layer": "史诗—往世书",
+      "summary_cn": "达刹之女、湿婆的早期配偶形象。她因父亲侮辱湿婆而舍弃身体，随后以帕尔瓦蒂身份再生的叙事连接了两个女神形象。",
+      "summary_en": "Daughter of Daksha and an early consort of Shiva. After abandoning her body in response to Daksha's insult, she is linked through rebirth traditions to Parvati.",
+      "relations": [
+        "父亲→达刹",
+        "配偶→湿婆",
+        "转生／传统同一→帕尔瓦蒂"
+      ],
+      "primary_sources": [
+        "《薄伽梵往世书》第4卷",
+        "《湿婆往世书》"
+      ],
+      "variant_notes": "自焚方式与“跳入祭火”的通俗版本需根据具体文本谨慎表述。"
+    },
+    {
+      "id": "IND-E017",
+      "tradition": "印度",
+      "action": "ENRICH",
+      "name_cn": "恒河女神",
+      "name_en": "Ganga",
+      "original_name": "गङ्गा",
+      "category": "河流女神",
+      "tradition_layer": "史诗—往世书",
+      "summary_cn": "神圣恒河的人格化女神。她因跋吉罗陀的苦行降临人间，湿婆以发髻承接洪流；在《摩诃婆罗多》中又是毗湿摩之母。",
+      "summary_en": "The divine personification of the Ganges. She descends through Bhagiratha's austerities and is caught in Shiva's hair; in the Mahabharata she is also the mother of Bhishma.",
+      "relations": [
+        "承接者→湿婆",
+        "召请者→跋吉罗陀",
+        "母亲→毗湿摩",
+        "配偶→福身王"
+      ],
+      "primary_sources": [
+        "《罗摩衍那·童年篇》",
+        "《摩诃婆罗多·初篇》",
+        "往世书"
+      ],
+      "variant_notes": "降河故事在史诗与往世书中细节不同。"
+    },
+    {
+      "id": "IND-E018",
+      "tradition": "印度",
+      "action": "ENRICH",
+      "name_cn": "迦楼罗",
+      "name_en": "Garuda",
+      "original_name": "गरुड",
+      "category": "神鸟／坐骑",
+      "tradition_layer": "史诗—往世书",
+      "summary_cn": "迦叶波与毗那多之子，为解救被奴役的母亲而夺取甘露，后来成为毗湿奴的坐骑和蛇族的天敌。",
+      "summary_en": "Son of Kashyapa and Vinata. He steals amrita to free his enslaved mother and later becomes Vishnu's mount and the great enemy of serpents.",
+      "relations": [
+        "母亲→毗那多",
+        "父亲→迦叶波",
+        "坐骑→毗湿奴",
+        "敌对→那伽族"
+      ],
+      "primary_sources": [
+        "《摩诃婆罗多·初篇》",
+        "《迦楼罗往世书》等"
+      ],
+      "variant_notes": ""
+    },
+    {
+      "id": "IND-E019",
+      "tradition": "印度",
+      "action": "ENRICH",
+      "name_cn": "舍沙／阿难陀",
+      "name_en": "Shesha / Ananta",
+      "original_name": "शेष / अनन्त",
+      "category": "宇宙蛇／那伽",
+      "tradition_layer": "史诗—往世书",
+      "summary_cn": "承载世界或作为毗湿奴宇宙卧榻的无尽之蛇。其名“舍沙”有剩余之意，“阿难陀”意为无尽，体现宇宙周期之后仍存的基础。",
+      "summary_en": "The endless serpent who supports the worlds or serves as Vishnu's cosmic couch. Shesha means 'remainder,' while Ananta means 'endless.'",
+      "relations": [
+        "卧榻／侍从→毗湿奴",
+        "化身传统→大力罗摩",
+        "族类→那伽"
+      ],
+      "primary_sources": [
+        "《摩诃婆罗多》",
+        "《毗湿奴往世书》",
+        "《薄伽梵往世书》"
+      ],
+      "variant_notes": "舍沙、阿难陀与大力罗摩之间关系应标注为教派化身传统。"
+    },
+    {
+      "id": "IND-E020",
+      "tradition": "印度",
+      "action": "ENRICH",
+      "name_cn": "钵罗诃罗陀",
+      "name_en": "Prahlada",
+      "original_name": "प्रह्लाद",
+      "category": "虔信者／阿修罗王子",
+      "tradition_layer": "往世书",
+      "summary_cn": "金床之子，却坚定崇拜毗湿奴。他在迫害中坚持虔信，最终见证人狮化身从柱中出现并击杀其父。",
+      "summary_en": "Son of Hiranyakashipu and a steadfast devotee of Vishnu. His devotion survives persecution and culminates in Narasimha emerging from a pillar to kill his father.",
+      "relations": [
+        "父亲→金床",
+        "虔信→毗湿奴",
+        "被保护→人狮"
+      ],
+      "primary_sources": [
+        "《薄伽梵往世书》第7卷",
+        "《毗湿奴往世书》"
+      ],
+      "variant_notes": ""
+    },
+    {
+      "id": "IND-E021",
+      "tradition": "印度",
+      "action": "ENRICH",
+      "name_cn": "金床",
+      "name_en": "Hiranyakashipu",
+      "original_name": "हिरण्यकशिपु",
+      "category": "底提耶王",
+      "tradition_layer": "往世书",
+      "summary_cn": "获得复杂护佑条件后挑战神与宇宙秩序的底提耶王。他企图消灭儿子对毗湿奴的信仰，却被不完全落入任何护佑条件的人狮化身杀死。",
+      "summary_en": "A Daitya king empowered by a complex boon who challenges divine order. He persecutes his son Prahlada but is killed by Narasimha in a form and setting outside every condition of the boon.",
+      "relations": [
+        "母亲→迪提",
+        "父亲→钵罗诃罗陀",
+        "敌对／被杀→人狮"
+      ],
+      "primary_sources": [
+        "《薄伽梵往世书》第7卷",
+        "《毗湿奴往世书》"
+      ],
+      "variant_notes": ""
+    },
+    {
+      "id": "IND-E022",
+      "tradition": "印度",
+      "action": "ENRICH",
+      "name_cn": "大力王",
+      "name_en": "Mahabali / Bali",
+      "original_name": "महाबलि / बलि",
+      "category": "阿修罗王",
+      "tradition_layer": "往世书",
+      "summary_cn": "以慷慨和权势著称的王。侏儒化身请求三步土地，随后以宇宙身跨越天地；大力王因守诺而获得尊重，并在部分地区传统中作为理想王被纪念。",
+      "summary_en": "A powerful king famed for generosity. Vamana asks for three steps of land, expands cosmically, and measures the worlds; Bali is honored for keeping his promise and survives as an ideal king in regional traditions.",
+      "relations": [
+        "祖父→钵罗诃罗陀",
+        "受试炼→侏儒化身",
+        "导师→苏羯罗"
+      ],
+      "primary_sources": [
+        "《薄伽梵往世书》第8卷",
+        "《毗湿奴往世书》"
+      ],
+      "variant_notes": "喀拉拉的奥南节传统强调其受爱戴的王者形象。"
+    },
+    {
+      "id": "IND-E023",
+      "tradition": "印度",
+      "action": "ADD",
+      "name_cn": "毗湿摩",
+      "name_en": "Bhishma",
+      "original_name": "भीष्म",
+      "category": "史诗英雄",
+      "tradition_layer": "《摩诃婆罗多》",
+      "summary_cn": "福身王与恒河之子，为保障父亲再婚而放弃王位并立下终身不婚的可怕誓言。他成为俱卢王朝的支柱，却也被自己的誓言束缚在王朝危机之中。",
+      "summary_en": "Son of Shantanu and Ganga. His terrible vow renounces kingship and marriage, making him the pillar of the Kuru dynasty while binding him to its later catastrophe.",
+      "relations": [
+        "父亲→福身王",
+        "母亲→恒河女神",
+        "守护→俱卢王朝",
+        "导师／长辈→般度族与俱卢族"
+      ],
+      "primary_sources": [
+        "《摩诃婆罗多·初篇》《毗湿摩篇》《和平篇》"
+      ],
+      "variant_notes": ""
+    },
+    {
+      "id": "IND-E024",
+      "tradition": "印度",
+      "action": "ADD",
+      "name_cn": "迦尔纳",
+      "name_en": "Karna",
+      "original_name": "कर्ण",
+      "category": "史诗英雄",
+      "tradition_layer": "《摩诃婆罗多》",
+      "summary_cn": "贡蒂在婚前由太阳神所生的儿子，出生时带有神甲与耳环。他在身份不明与社会排斥中接受难敌的友谊，最终站在俱卢族一方与同母兄弟作战。",
+      "summary_en": "Kunti's son by the sun god, born with divine armor and earrings. Unrecognized and socially excluded, he accepts Duryodhana's friendship and fights against his own maternal brothers.",
+      "relations": [
+        "母亲→贡蒂",
+        "神性父亲→苏利耶",
+        "盟友→难敌",
+        "宿敌→阿周那",
+        "养父母→阿提拉陀与罗陀"
+      ],
+      "primary_sources": [
+        "《摩诃婆罗多·初篇》《森林篇》《迦尔纳篇》"
+      ],
+      "variant_notes": "其道德评价应保留悲剧性与争议，不宜只写成纯粹英雄或反派。"
+    },
+    {
+      "id": "IND-E025",
+      "tradition": "印度",
+      "action": "ADD",
+      "name_cn": "德罗纳",
+      "name_en": "Drona",
+      "original_name": "द्रोण",
+      "category": "导师／战士",
+      "tradition_layer": "《摩诃婆罗多》",
+      "summary_cn": "俱卢与般度诸王子的武艺导师，因与木柱王的旧怨要求弟子为其复仇。战争中担任俱卢军统帅，其死亡由一则关于儿子阿湿婆他曼的误导消息触发。",
+      "summary_en": "Martial teacher of both Kaurava and Pandava princes. His grievance against Drupada shapes his demands on his pupils, and in war he becomes commander before being broken by a deceptive report about his son.",
+      "relations": [
+        "导师→俱卢与般度王子",
+        "父亲→阿湿婆他曼",
+        "敌对→木柱王",
+        "被杀→猛光"
+      ],
+      "primary_sources": [
+        "《摩诃婆罗多·初篇》《德罗纳篇》"
+      ],
+      "variant_notes": ""
+    },
+    {
+      "id": "IND-E026",
+      "tradition": "印度",
+      "action": "ADD",
+      "name_cn": "沙恭尼",
+      "name_en": "Shakuni",
+      "original_name": "शकुनि",
+      "category": "史诗人物／谋略者",
+      "tradition_layer": "《摩诃婆罗多》",
+      "summary_cn": "甘陀利的兄弟、难敌的舅父，以骰术和谋略推动了著名的骰子局。他是王朝冲突的重要催化者，但其动机在通行史诗与后世改编中常被赋予不同解释。",
+      "summary_en": "Brother of Gandhari and maternal uncle of Duryodhana. His skill with dice and strategy drives the fatal dice game, though later retellings often expand or alter his motives.",
+      "relations": [
+        "兄妹→甘陀利",
+        "舅甥／盟友→难敌",
+        "操纵→骰子局",
+        "敌对→般度族"
+      ],
+      "primary_sources": [
+        "《摩诃婆罗多·大会篇》"
+      ],
+      "variant_notes": "“为家族复仇”的完整动机多见于后世改编，不能无条件写成史诗原文定论。"
+    },
+    {
+      "id": "IND-E027",
+      "tradition": "印度",
+      "action": "ADD",
+      "name_cn": "毗耶娑",
+      "name_en": "Vyasa",
+      "original_name": "व्यास",
+      "category": "圣仙／叙事者",
+      "tradition_layer": "《摩诃婆罗多》—往世书",
+      "summary_cn": "传统上被视为《摩诃婆罗多》的编纂者，又作为人物进入故事，是持国、般度与毗杜罗的父亲。其形象把作者、见证者与王朝谱系连接在一起。",
+      "summary_en": "Traditionally regarded as the compiler of the Mahabharata and also a character within it, fathering Dhritarashtra, Pandu, and Vidura and linking authorship to dynastic genealogy.",
+      "relations": [
+        "母亲→贞信女",
+        "父亲→持国",
+        "父亲→般度",
+        "父亲→毗杜罗",
+        "口述／编纂→《摩诃婆罗多》"
+      ],
+      "primary_sources": [
+        "《摩诃婆罗多·初篇》及全书传统"
+      ],
+      "variant_notes": "“历史作者”与文本内部圣仙角色不应完全等同处理。"
+    },
+    {
+      "id": "GR-E001",
+      "tradition": "希腊",
+      "action": "ENRICH",
+      "name_cn": "卡俄斯",
+      "name_en": "Chaos",
+      "original_name": "Χάος",
+      "category": "原初存在",
+      "tradition_layer": "赫西俄德传统",
+      "summary_cn": "赫西俄德《神谱》中最先出现的原初存在之一，通常理解为裂隙或张开的空隙，而不是现代意义上杂乱无序的“混沌”。",
+      "summary_en": "One of the first primordial realities in Hesiod's Theogony, better understood as a yawning gap or chasm than as modern abstract disorder.",
+      "relations": [
+        "先于→盖亚",
+        "生出→厄瑞玻斯",
+        "生出→倪克斯"
+      ],
+      "primary_sources": [
+        "赫西俄德《神谱》约116行起"
+      ],
+      "variant_notes": "不同宇宙起源传统中首要存在并不完全相同。"
+    },
+    {
+      "id": "GR-E002",
+      "tradition": "希腊",
+      "action": "ENRICH",
+      "name_cn": "盖亚",
+      "name_en": "Gaia",
+      "original_name": "Γαῖα",
+      "category": "原初女神",
+      "tradition_layer": "赫西俄德传统",
+      "summary_cn": "大地本身的神圣人格，独自生出乌拉诺斯、山岳与蓬托斯，随后与乌拉诺斯生下泰坦、独眼巨人与百臂巨人。她既是母体，也多次参与王权更替。",
+      "summary_en": "The divine Earth, who brings forth Uranus, mountains, and Pontus and later bears Titans, Cyclopes, and Hundred-Handers. She is both generative ground and an agent in divine succession.",
+      "relations": [
+        "母亲→乌拉诺斯",
+        "配偶→乌拉诺斯",
+        "母亲→泰坦神族",
+        "协助推翻→乌拉诺斯",
+        "协助→宙斯"
+      ],
+      "primary_sources": [
+        "赫西俄德《神谱》"
+      ],
+      "variant_notes": ""
+    },
+    {
+      "id": "GR-E003",
+      "tradition": "希腊",
+      "action": "ADD",
+      "name_cn": "塔耳塔罗斯",
+      "name_en": "Tartarus",
+      "original_name": "Τάρταρος",
+      "category": "原初存在／地域神格",
+      "tradition_layer": "赫西俄德传统",
+      "summary_cn": "既是原初存在，也是位于大地下方的深渊空间。泰坦战败后被囚禁于此，百臂巨人负责看守。",
+      "summary_en": "Both a primordial being and the abyss beneath the earth. After the Titanomachy, defeated Titans are confined there under the guard of the Hundred-Handers.",
+      "relations": [
+        "空间关系→冥界之下",
+        "囚禁→战败泰坦",
+        "配偶传统→盖亚"
+      ],
+      "primary_sources": [
+        "赫西俄德《神谱》"
+      ],
+      "variant_notes": ""
+    },
+    {
+      "id": "GR-E004",
+      "tradition": "希腊",
+      "action": "ADD",
+      "name_cn": "厄瑞玻斯",
+      "name_en": "Erebus",
+      "original_name": "Ἔρεβος",
+      "category": "原初存在",
+      "tradition_layer": "赫西俄德传统",
+      "summary_cn": "与地下黑暗和幽冥阴影相关的原初存在，由卡俄斯生出。与倪克斯结合后生出埃忒耳与赫墨拉。",
+      "summary_en": "A primordial power of deep darkness born from Chaos. Together with Nyx, Erebus produces Aether and Hemera.",
+      "relations": [
+        "父源→卡俄斯",
+        "配偶→倪克斯",
+        "父亲→埃忒耳",
+        "父亲→赫墨拉"
+      ],
+      "primary_sources": [
+        "赫西俄德《神谱》"
+      ],
+      "variant_notes": ""
+    },
+    {
+      "id": "GR-E005",
+      "tradition": "希腊",
+      "action": "ADD",
+      "name_cn": "倪克斯",
+      "name_en": "Nyx",
+      "original_name": "Νύξ",
+      "category": "原初女神",
+      "tradition_layer": "赫西俄德传统",
+      "summary_cn": "夜的原初女神，由卡俄斯生出。她独自或与厄瑞玻斯生下睡眠、死亡、命运、欺骗与纷争等众多拟人神格。",
+      "summary_en": "The primordial goddess Night, born from Chaos. Alone or with Erebus she generates personifications including Sleep, Death, Fate, Deception, and Strife.",
+      "relations": [
+        "父源→卡俄斯",
+        "配偶→厄瑞玻斯",
+        "母亲→修普诺斯",
+        "母亲→塔纳托斯",
+        "母亲→命运诸神"
+      ],
+      "primary_sources": [
+        "赫西俄德《神谱》"
+      ],
+      "variant_notes": ""
+    },
+    {
+      "id": "GR-E006",
+      "tradition": "希腊",
+      "action": "ADD",
+      "name_cn": "蓬托斯",
+      "name_en": "Pontus",
+      "original_name": "Πόντος",
+      "category": "原初海神",
+      "tradition_layer": "赫西俄德传统",
+      "summary_cn": "由盖亚独自生出的原初海洋，与俄刻阿诺斯所代表的环流大河不同。他与盖亚生下涅柔斯、福耳库斯、刻托等海洋存在。",
+      "summary_en": "The primordial Sea born from Gaia alone, distinct from Oceanus, the encircling river. With Gaia he fathers Nereus, Phorcys, Ceto, and other marine beings.",
+      "relations": [
+        "母亲→盖亚",
+        "配偶→盖亚",
+        "父亲→涅柔斯",
+        "父亲→福耳库斯",
+        "父亲→刻托"
+      ],
+      "primary_sources": [
+        "赫西俄德《神谱》"
+      ],
+      "variant_notes": ""
+    },
+    {
+      "id": "GR-E007",
+      "tradition": "希腊",
+      "action": "ENRICH",
+      "name_cn": "乌拉诺斯",
+      "name_en": "Uranus",
+      "original_name": "Οὐρανός",
+      "category": "原初天空神",
+      "tradition_layer": "赫西俄德传统",
+      "summary_cn": "由盖亚生出的天空，并成为她的配偶。他压制自己的子女，最终被克洛诺斯以镰刀阉割，推动第一次神权更替。",
+      "summary_en": "The Sky born from Gaia and later her consort. By suppressing their children, he provokes Cronus to castrate him and begin the first divine succession.",
+      "relations": [
+        "母亲／配偶→盖亚",
+        "父亲→泰坦神族",
+        "被推翻→克洛诺斯",
+        "血生→复仇女神与巨人"
+      ],
+      "primary_sources": [
+        "赫西俄德《神谱》"
+      ],
+      "variant_notes": ""
+    },
+    {
+      "id": "GR-E008",
+      "tradition": "希腊",
+      "action": "ADD",
+      "name_cn": "俄刻阿诺斯",
+      "name_en": "Oceanus",
+      "original_name": "Ὠκεανός",
+      "category": "泰坦神族",
+      "tradition_layer": "赫西俄德传统",
+      "summary_cn": "环绕世界的宇宙大河神，与忒堤斯生下河神与大洋神女；在泰坦战争叙事中通常不作为宙斯的主要敌人。",
+      "summary_en": "The divine river encircling the world, father of rivers and Oceanids with Tethys; he is generally not portrayed as a principal enemy of Zeus in the Titanomachy.",
+      "relations": [
+        "配偶→忒堤斯",
+        "父亲→河神与大洋神女"
+      ],
+      "primary_sources": [
+        "赫西俄德《神谱》"
+      ],
+      "variant_notes": "是否参加泰坦战争在后世材料中并不统一。"
+    },
+    {
+      "id": "GR-E009",
+      "tradition": "希腊",
+      "action": "ADD",
+      "name_cn": "科俄斯",
+      "name_en": "Coeus",
+      "original_name": "Κοῖος",
+      "category": "泰坦神族",
+      "tradition_layer": "赫西俄德传统",
+      "summary_cn": "十二泰坦之一，与福柏相配，构成勒托和阿斯忒里亚的父系谱系。",
+      "summary_en": "One of the twelve Titans, consort of Phoebe and father of Leto and Asteria.",
+      "relations": [
+        "配偶→福柏",
+        "父亲→勒托",
+        "父亲→阿斯忒里亚"
+      ],
+      "primary_sources": [
+        "赫西俄德《神谱》"
+      ],
+      "variant_notes": "其具体崇拜与神话材料较少。"
+    },
+    {
+      "id": "GR-E010",
+      "tradition": "希腊",
+      "action": "ADD",
+      "name_cn": "克利俄斯",
+      "name_en": "Crius",
+      "original_name": "Κρεῖος",
+      "category": "泰坦神族",
+      "tradition_layer": "赫西俄德传统",
+      "summary_cn": "十二泰坦之一，与欧律比亚生下阿斯特赖俄斯、帕拉斯和珀耳塞斯。",
+      "summary_en": "One of the twelve Titans, fathering Astraeus, Pallas, and Perses with Eurybia.",
+      "relations": [
+        "配偶→欧律比亚",
+        "父亲→阿斯特赖俄斯",
+        "父亲→帕拉斯",
+        "父亲→珀耳塞斯"
+      ],
+      "primary_sources": [
+        "赫西俄德《神谱》"
+      ],
+      "variant_notes": "具体叙事稀少，主要承担谱系功能。"
+    },
+    {
+      "id": "GR-E011",
+      "tradition": "希腊",
+      "action": "ADD",
+      "name_cn": "许珀里翁",
+      "name_en": "Hyperion",
+      "original_name": "Ὑπερίων",
+      "category": "泰坦神族",
+      "tradition_layer": "赫西俄德传统",
+      "summary_cn": "与光和天体谱系相关的泰坦，与忒亚生下赫利俄斯、塞勒涅和厄俄斯。",
+      "summary_en": "A Titan of the luminous celestial lineage, father of Helios, Selene, and Eos with Theia.",
+      "relations": [
+        "配偶→忒亚",
+        "父亲→赫利俄斯",
+        "父亲→塞勒涅",
+        "父亲→厄俄斯"
+      ],
+      "primary_sources": [
+        "赫西俄德《神谱》"
+      ],
+      "variant_notes": "不可简单把许珀里翁与太阳神赫利俄斯合并。"
+    },
+    {
+      "id": "GR-E012",
+      "tradition": "希腊",
+      "action": "ADD",
+      "name_cn": "伊阿佩托斯",
+      "name_en": "Iapetus",
+      "original_name": "Ἰαπετός",
+      "category": "泰坦神族",
+      "tradition_layer": "赫西俄德传统",
+      "summary_cn": "与人类处境密切相关的泰坦谱系之父，其子包括阿特拉斯、普罗米修斯、厄庇米修斯和墨诺提俄斯。",
+      "summary_en": "Titanic father of Atlas, Prometheus, Epimetheus, and Menoetius, a lineage deeply connected with the human condition.",
+      "relations": [
+        "父亲→阿特拉斯",
+        "父亲→普罗米修斯",
+        "父亲→厄庇米修斯",
+        "父亲→墨诺提俄斯"
+      ],
+      "primary_sources": [
+        "赫西俄德《神谱》"
+      ],
+      "variant_notes": "其配偶在不同文献中有克吕墨涅、亚细亚等说法。"
+    },
+    {
+      "id": "GR-E013",
+      "tradition": "希腊",
+      "action": "ADD",
+      "name_cn": "忒亚",
+      "name_en": "Theia",
+      "original_name": "Θεία",
+      "category": "泰坦神族",
+      "tradition_layer": "赫西俄德传统",
+      "summary_cn": "十二泰坦女神之一，与许珀里翁生下太阳、月亮与黎明神格。",
+      "summary_en": "One of the Titanesses, mother of sun, moon, and dawn deities with Hyperion.",
+      "relations": [
+        "配偶→许珀里翁",
+        "母亲→赫利俄斯",
+        "母亲→塞勒涅",
+        "母亲→厄俄斯"
+      ],
+      "primary_sources": [
+        "赫西俄德《神谱》"
+      ],
+      "variant_notes": "有时与视觉和贵金属光泽联系，但应避免写成唯一固定职能。"
+    },
+    {
+      "id": "GR-E014",
+      "tradition": "希腊",
+      "action": "ADD",
+      "name_cn": "忒弥斯",
+      "name_en": "Themis",
+      "original_name": "Θέμις",
+      "category": "泰坦神族",
+      "tradition_layer": "赫西俄德传统",
+      "summary_cn": "神圣秩序、习俗和正当程序的泰坦女神，后来成为宙斯的配偶之一，并生下时序女神和部分传统中的命运女神。",
+      "summary_en": "Titan goddess of divine order, custom, and proper procedure; later a consort of Zeus and mother of the Horae and, in some traditions, the Moirai.",
+      "relations": [
+        "配偶→宙斯",
+        "母亲→时序女神",
+        "母亲传统→命运三女神",
+        "职能→神圣秩序"
+      ],
+      "primary_sources": [
+        "赫西俄德《神谱》"
+      ],
+      "variant_notes": "命运女神的母系在赫西俄德文本内部也存在不同谱系。"
+    },
+    {
+      "id": "GR-E015",
+      "tradition": "希腊",
+      "action": "ADD",
+      "name_cn": "谟涅摩叙涅",
+      "name_en": "Mnemosyne",
+      "original_name": "Μνημοσύνη",
+      "category": "泰坦神族",
+      "tradition_layer": "赫西俄德传统",
+      "summary_cn": "记忆的泰坦女神，与宙斯结合九夜后生下九位缪斯。",
+      "summary_en": "Titan goddess of Memory who bears the nine Muses after nine nights with Zeus.",
+      "relations": [
+        "配偶→宙斯",
+        "母亲→九缪斯",
+        "职能→记忆"
+      ],
+      "primary_sources": [
+        "赫西俄德《神谱》"
+      ],
+      "variant_notes": "应与缪斯的艺术领域关系展示。"
+    },
+    {
+      "id": "GR-E016",
+      "tradition": "希腊",
+      "action": "ADD",
+      "name_cn": "福柏",
+      "name_en": "Phoebe",
+      "original_name": "Φοίβη",
+      "category": "泰坦神族",
+      "tradition_layer": "赫西俄德传统",
+      "summary_cn": "十二泰坦女神之一，与科俄斯生下勒托与阿斯忒里亚，连接阿波罗、阿耳忒弥斯和赫卡忒的谱系。",
+      "summary_en": "One of the Titanesses, mother of Leto and Asteria with Coeus, linking the genealogies of Apollo, Artemis, and Hecate.",
+      "relations": [
+        "配偶→科俄斯",
+        "母亲→勒托",
+        "母亲→阿斯忒里亚",
+        "外祖母→阿波罗与阿耳忒弥斯"
+      ],
+      "primary_sources": [
+        "赫西俄德《神谱》"
+      ],
+      "variant_notes": "与月亮的直接同一多为后世泛化。"
+    },
+    {
+      "id": "GR-E017",
+      "tradition": "希腊",
+      "action": "ADD",
+      "name_cn": "忒堤斯",
+      "name_en": "Tethys",
+      "original_name": "Τηθύς",
+      "category": "泰坦神族",
+      "tradition_layer": "赫西俄德传统",
+      "summary_cn": "海洋生育力与水系谱系的泰坦女神，与俄刻阿诺斯生下众多河神和大洋神女。",
+      "summary_en": "Titaness of the world's waters and mother of rivers and Oceanids with Oceanus.",
+      "relations": [
+        "配偶→俄刻阿诺斯",
+        "母亲→河神与大洋神女"
+      ],
+      "primary_sources": [
+        "赫西俄德《神谱》"
+      ],
+      "variant_notes": "不要与海中女神忒提斯 Thetis 混淆。"
+    },
+    {
+      "id": "GR-E018",
+      "tradition": "希腊",
+      "action": "ENRICH",
+      "name_cn": "瑞亚",
+      "name_en": "Rhea",
+      "original_name": "Ῥέα",
+      "category": "泰坦神族",
+      "tradition_layer": "赫西俄德传统",
+      "summary_cn": "克洛诺斯的配偶、第一代奥林匹斯六神之母。她通过藏起宙斯并用包裹的石头欺骗克洛诺斯，使下一轮王权更替成为可能。",
+      "summary_en": "Consort of Cronus and mother of the first six Olympian siblings. By hiding Zeus and substituting a wrapped stone, she makes the next divine succession possible.",
+      "relations": [
+        "配偶→克洛诺斯",
+        "母亲→赫斯提亚、得墨忒耳、赫拉、哈得斯、波塞冬、宙斯",
+        "救助→宙斯"
+      ],
+      "primary_sources": [
+        "赫西俄德《神谱》"
+      ],
+      "variant_notes": "宙斯养育地点和养育者有多种地方传统。"
+    },
+    {
+      "id": "GR-E019",
+      "tradition": "希腊",
+      "action": "ENRICH",
+      "name_cn": "克洛诺斯",
+      "name_en": "Cronus",
+      "original_name": "Κρόνος",
+      "category": "泰坦神族",
+      "tradition_layer": "赫西俄德传统",
+      "summary_cn": "最年轻的泰坦，推翻乌拉诺斯后成为统治者，又因预言吞下自己的子女，最终被宙斯推翻。",
+      "summary_en": "Youngest Titan who overthrows Uranus, rules the cosmos, and swallows his children because of prophecy before being defeated by Zeus.",
+      "relations": [
+        "父亲→乌拉诺斯",
+        "母亲→盖亚",
+        "配偶→瑞亚",
+        "被推翻→宙斯"
+      ],
+      "primary_sources": [
+        "赫西俄德《神谱》"
+      ],
+      "variant_notes": "应与时间神 Khronos 区分；二者在后世图像和思想中常被混同。"
+    },
+    {
+      "id": "GR-E020",
+      "tradition": "希腊",
+      "action": "ADD",
+      "name_cn": "赫卡忒",
+      "name_en": "Hecate",
+      "original_name": "Ἑκάτη",
+      "category": "女神／边界神",
+      "tradition_layer": "赫西俄德—古典时期",
+      "summary_cn": "与道路交叉口、门槛、夜间、魔法和幽灵边界相关的女神。赫西俄德赋予她广泛尊荣，后世形象则更集中于夜、巫术和三岔路。",
+      "summary_en": "A goddess of crossroads, thresholds, night, magic, and ghostly boundaries. Hesiod grants her broad honors, while later traditions emphasize nocturnal and magical aspects.",
+      "relations": [
+        "母亲→阿斯忒里亚",
+        "父亲→珀耳塞斯",
+        "协助→得墨忒耳",
+        "伴随→珀耳塞福涅"
+      ],
+      "primary_sources": [
+        "赫西俄德《神谱》约411–452",
+        "《荷马颂歌·致得墨忒耳》"
+      ],
+      "variant_notes": "三身形象与“纯粹邪恶巫术女神”的现代印象属于后世强化。"
+    },
+    {
+      "id": "GR-E021",
+      "tradition": "希腊",
+      "action": "ADD",
+      "name_cn": "摩伊赖三女神",
+      "name_en": "Moirai",
+      "original_name": "Μοῖραι",
+      "category": "命运神群",
+      "tradition_layer": "赫西俄德—古典时期",
+      "summary_cn": "克洛托纺线、拉刻西斯分配、阿特洛波斯剪断，象征生命份额和不可逆终点。她们与宙斯的关系既可表现为协同，也体现连神都必须面对的命运限制。",
+      "summary_en": "Clotho spins, Lachesis assigns, and Atropos cuts the thread of life. They personify allotted fate and the irreversible end, standing in a complex relation to Zeus's authority.",
+      "relations": [
+        "成员→克洛托、拉刻西斯、阿特洛波斯",
+        "职能→分配命运",
+        "谱系异说→倪克斯或宙斯与忒弥斯"
+      ],
+      "primary_sources": [
+        "赫西俄德《神谱》",
+        "古典文学多处"
+      ],
+      "variant_notes": "谱系存在两套著名说法，应在关系图标注异说边。"
+    },
+    {
+      "id": "GR-E022",
+      "tradition": "希腊",
+      "action": "ADD",
+      "name_cn": "厄里倪厄斯",
+      "name_en": "Erinyes",
+      "original_name": "Ἐρινύες",
+      "category": "复仇女神群",
+      "tradition_layer": "古风—古典时期",
+      "summary_cn": "追究亲属流血、违背誓言和严重道德污染的复仇力量。在《俄瑞斯忒亚》中，她们最终被雅典娜纳入城邦司法秩序，转化为“仁慈女神”。",
+      "summary_en": "Powers of vengeance pursuing kin-murder, broken oaths, and grave pollution. In the Oresteia, Athena incorporates them into civic justice as the Eumenides.",
+      "relations": [
+        "血生传统→乌拉诺斯之血与盖亚",
+        "追逐→俄瑞斯忒斯",
+        "调停→雅典娜",
+        "职能→复仇与污染"
+      ],
+      "primary_sources": [
+        "赫西俄德《神谱》",
+        "埃斯库罗斯《俄瑞斯忒亚》"
+      ],
+      "variant_notes": ""
+    },
+    {
+      "id": "GR-E023",
+      "tradition": "希腊",
+      "action": "ADD",
+      "name_cn": "涅墨西斯",
+      "name_en": "Nemesis",
+      "original_name": "Νέμεσις",
+      "category": "报应女神",
+      "tradition_layer": "古风—古典时期",
+      "summary_cn": "对失衡的幸运、傲慢和越界行为施加纠正的神圣力量。她不是一般意义上的邪恶报复，而是恢复应有份额与尺度。",
+      "summary_en": "A divine force correcting excessive fortune, arrogance, and transgression. She is not mere malicious revenge but the restoration of proper measure.",
+      "relations": [
+        "概念关系→傲慢 Hubris",
+        "职能→报应与尺度"
+      ],
+      "primary_sources": [
+        "赫西俄德《工作与时日》",
+        "古典诗歌与地方崇拜材料"
+      ],
+      "variant_notes": "海伦出生等谱系故事在不同作者中差异较大。"
+    },
+    {
+      "id": "GR-E024",
+      "tradition": "希腊",
+      "action": "ADD",
+      "name_cn": "卡戎",
+      "name_en": "Charon",
+      "original_name": "Χάρων",
+      "category": "冥界渡者",
+      "tradition_layer": "古典时期",
+      "summary_cn": "驾驶渡船运送死者越过冥界水域的渡者。葬仪中的钱币与其联系密切，但所有死者都必须支付固定“船费”的通俗说法需谨慎。",
+      "summary_en": "The ferryman who carries the dead across the waters of the underworld. Coin burial is strongly associated with him, though the idea of a universal fixed fare is oversimplified.",
+      "relations": [
+        "服务→哈得斯冥界",
+        "运输→亡者",
+        "阻拦→未获葬者传统"
+      ],
+      "primary_sources": [
+        "阿里斯托芬《蛙》",
+        "维吉尔《埃涅阿斯纪》第6卷及古典材料"
+      ],
+      "variant_notes": "斯堤克斯与阿刻戎在不同文本和现代叙述中常被混用。"
+    },
+    {
+      "id": "GR-E025",
+      "tradition": "希腊",
+      "action": "ADD",
+      "name_cn": "米诺斯",
+      "name_en": "Minos",
+      "original_name": "Μίνως",
+      "category": "英雄王／冥界审判者",
+      "tradition_layer": "英雄时代—古典时期",
+      "summary_cn": "克里特王，与弥诺陶洛斯、迷宫和雅典贡品故事相连；死后又在部分传统中成为冥界审判者。",
+      "summary_en": "King of Crete linked to the Minotaur, labyrinth, and Athenian tribute; in later tradition he becomes one of the judges of the dead.",
+      "relations": [
+        "配偶→帕西淮",
+        "父亲→阿里阿德涅",
+        "委托→代达罗斯",
+        "敌对→忒修斯",
+        "审判→亡者"
+      ],
+      "primary_sources": [
+        "荷马《奥德赛》第11卷",
+        "阿波罗多洛斯《书库》",
+        "古典悲剧与诗歌"
+      ],
+      "variant_notes": "古代材料中可能存在不止一位名为米诺斯的王的传统。"
+    },
+    {
+      "id": "GR-E026",
+      "tradition": "希腊",
+      "action": "ADD",
+      "name_cn": "卡珊德拉",
+      "name_en": "Cassandra",
+      "original_name": "Κασσάνδρα",
+      "category": "先知／特洛伊王女",
+      "tradition_layer": "特洛伊战争传统",
+      "summary_cn": "普里阿摩斯之女，获得预言能力却因拒绝阿波罗而遭到无人相信的诅咒。她准确预见特洛伊覆灭与阿伽门农之死，却无法改变结局。",
+      "summary_en": "Daughter of Priam, granted prophecy but cursed never to be believed after rejecting Apollo. She foresees Troy's fall and Agamemnon's murder yet cannot alter either.",
+      "relations": [
+        "父亲→普里阿摩斯",
+        "神力给予／诅咒→阿波罗",
+        "预言→特洛伊覆灭",
+        "被杀→克吕泰墨涅斯特拉"
+      ],
+      "primary_sources": [
+        "埃斯库罗斯《阿伽门农》",
+        "特洛伊战争相关古典材料"
+      ],
+      "variant_notes": "“阿波罗吐入口中”等细节并非所有版本共有。"
+    },
+    {
+      "id": "ROM-E001",
+      "tradition": "罗马",
+      "action": "ADD",
+      "name_cn": "雅努斯",
+      "name_en": "Janus",
+      "original_name": "Ianus",
+      "category": "神祇",
+      "tradition_layer": "罗马本土宗教",
+      "summary_cn": "门、通道、开端与转变的双面神，面向过去与未来。其神庙之门与战争、和平状态相关，是缺乏直接希腊对应的核心罗马神。",
+      "summary_en": "The two-faced god of doors, passages, beginnings, and transitions, looking backward and forward. A central Roman deity without a direct Greek equivalent.",
+      "relations": [
+        "职能→门与开端",
+        "崇拜关联→战争与和平",
+        "无直接对应→希腊神系"
+      ],
+      "primary_sources": [
+        "奥维德《岁时记》第1卷",
+        "罗马宗教材料"
+      ],
+      "variant_notes": "双面并非简单的欺骗象征。"
+    },
+    {
+      "id": "ROM-E002",
+      "tradition": "罗马",
+      "action": "ADD",
+      "name_cn": "奎里努斯",
+      "name_en": "Quirinus",
+      "original_name": "Quirinus",
+      "category": "国家神祇",
+      "tradition_layer": "罗马本土宗教",
+      "summary_cn": "罗马早期古老三联神之一，与罗马公民共同体及神化后的罗慕路斯传统相关。",
+      "summary_en": "A member of Rome's archaic triad, associated with the Roman civic body and, in later tradition, the deified Romulus.",
+      "relations": [
+        "神化同一传统→罗慕路斯",
+        "同列→朱庇特与玛尔斯",
+        "守护→罗马国家"
+      ],
+      "primary_sources": [
+        "李维《罗马史》第1卷",
+        "奥维德《岁时记》"
+      ],
+      "variant_notes": "奎里努斯的早期本质存在学术争论。"
+    },
+    {
+      "id": "ROM-E003",
+      "tradition": "罗马",
+      "action": "ADD",
+      "name_cn": "拉尔神",
+      "name_en": "Lares",
+      "original_name": "Lares",
+      "category": "守护神群",
+      "tradition_layer": "家庭与公共祭祀",
+      "summary_cn": "守护家庭、土地、道路、街区或国家边界内生活的神群。家庭拉尔只是众多拉尔类型之一。",
+      "summary_en": "Guardian deities of households, fields, roads, neighborhoods, and the state. Domestic Lares are only one form within a broader category.",
+      "relations": [
+        "守护→家庭与地域",
+        "祭祀关联→十字路口节",
+        "并列但不等同→佩纳忒斯"
+      ],
+      "primary_sources": [
+        "罗马铭文、家祠考古与文学材料"
+      ],
+      "variant_notes": "不可统一写成祖先灵；古代解释本就不一致。"
+    },
+    {
+      "id": "ROM-E004",
+      "tradition": "罗马",
+      "action": "ADD",
+      "name_cn": "佩纳忒斯",
+      "name_en": "Penates",
+      "original_name": "Di Penates",
+      "category": "家神群",
+      "tradition_layer": "家庭与国家祭祀",
+      "summary_cn": "与家庭储藏、饮食延续和家族内部生存相关的家神，也有罗马国家的公共佩纳忒斯。埃涅阿斯携带特洛伊家神的传统将家庭延续与国家起源连接起来。",
+      "summary_en": "Household gods tied to provisions and continuity, with public Penates of the Roman state as well. Aeneas carrying Trojan sacred objects connects domestic survival to national origin.",
+      "relations": [
+        "并列→维斯塔",
+        "并列→拉尔神",
+        "携带→埃涅阿斯",
+        "守护→家庭与罗马国家"
+      ],
+      "primary_sources": [
+        "维吉尔《埃涅阿斯纪》",
+        "罗马宗教材料"
+      ],
+      "variant_notes": "拉尔、佩纳忒斯和家主 Genius 不可合并。"
+    },
+    {
+      "id": "ROM-E005",
+      "tradition": "罗马",
+      "action": "ADD",
+      "name_cn": "家主守护灵",
+      "name_en": "Genius",
+      "original_name": "Genius",
+      "category": "守护灵概念",
+      "tradition_layer": "家庭与公共祭祀",
+      "summary_cn": "个人、家族、场所或团体的生发力量与守护性存在。家庭祭祀中常特别涉及家父的 Genius。",
+      "summary_en": "The generative and protective spirit of a person, family, place, or collective; domestic cult often focused on the paterfamilias's Genius.",
+      "relations": [
+        "守护→个人或团体",
+        "家庭祭祀并列→拉尔与佩纳忒斯"
+      ],
+      "primary_sources": [
+        "罗马宗教、铭文与艺术材料"
+      ],
+      "variant_notes": "不宜直接翻译成现代意义上的‘天才’。"
+    },
+    {
+      "id": "ROM-E006",
+      "tradition": "罗马",
+      "action": "ADD",
+      "name_cn": "亡灵诸神",
+      "name_en": "Manes",
+      "original_name": "Di Manes",
+      "category": "亡者神灵群",
+      "tradition_layer": "葬仪与祖先祭祀",
+      "summary_cn": "对死者神圣群体的敬称，墓碑常以 D.M. 献给亡灵诸神开头。它并不等于每个死者都被完整人格化为一位神。",
+      "summary_en": "A reverential collective designation for the divine dead, frequently invoked on tombstones with D.M.; not a simple claim that every deceased person became an individualized god.",
+      "relations": [
+        "关联→葬仪",
+        "关联→祖先记忆",
+        "对照→凶魂 Lemures"
+      ],
+      "primary_sources": [
+        "拉丁墓志铭与罗马祭祀材料"
+      ],
+      "variant_notes": "Manes、Lemures、Larvae 在古代作者中的区分并不始终稳定。"
+    },
+    {
+      "id": "ROM-E007",
+      "tradition": "罗马",
+      "action": "ADD",
+      "name_cn": "终界神",
+      "name_en": "Terminus",
+      "original_name": "Terminus",
+      "category": "边界神",
+      "tradition_layer": "罗马本土宗教",
+      "summary_cn": "守护界石、土地边界与不可侵犯秩序的神。其神龛被传说为在朱庇特神庙建设时拒绝迁移，象征罗马疆域不退让。",
+      "summary_en": "God of boundary stones and inviolable limits. Tradition says his shrine refused relocation during the construction of Jupiter's temple, symbolizing Rome's enduring boundaries.",
+      "relations": [
+        "守护→界石与土地",
+        "祭日→Terminalia",
+        "无直接对应→希腊神系"
+      ],
+      "primary_sources": [
+        "奥维德《岁时记》第2卷",
+        "罗马宗教材料"
+      ],
+      "variant_notes": "传奇的政治象征意义应与实际土地祭仪并列展示。"
+    },
+    {
+      "id": "ROM-E008",
+      "tradition": "罗马",
+      "action": "ADD",
+      "name_cn": "信义女神",
+      "name_en": "Fides",
+      "original_name": "Fides",
+      "category": "德性神格",
+      "tradition_layer": "罗马国家宗教",
+      "summary_cn": "契约可信、誓言和公共信用的人格化神圣力量。她体现罗马宗教中社会与政治德性可以获得祭祀人格的特点。",
+      "summary_en": "The personified sacred force of trust, sworn obligation, and public credibility, showing how civic virtues could receive cult in Roman religion.",
+      "relations": [
+        "职能→信义与誓言",
+        "崇拜关联→元老院与国家契约"
+      ],
+      "primary_sources": [
+        "李维及罗马宗教材料"
+      ],
+      "variant_notes": "概念 Fides 与女神 Fides 应在页面中建立概念—神格双向链接。"
+    },
+    {
+      "id": "ROM-E009",
+      "tradition": "罗马",
+      "action": "ADD",
+      "name_cn": "福尔图娜",
+      "name_en": "Fortuna",
+      "original_name": "Fortuna",
+      "category": "命运与机运女神",
+      "tradition_layer": "罗马宗教",
+      "summary_cn": "掌管机运、命数和处境变化，拥有众多地方性与职能性称号。她既能带来繁荣，也体现不可预测的转折。",
+      "summary_en": "Goddess of chance, fortune, and changing circumstance, worshipped under many local and functional titles; she brings prosperity but also unpredictable reversals.",
+      "relations": [
+        "职能→机运",
+        "崇拜中心→普雷涅斯特",
+        "对应／融合→堤喀"
+      ],
+      "primary_sources": [
+        "西塞罗《论神性》等",
+        "罗马祭祀材料"
+      ],
+      "variant_notes": "与希腊堤喀的对应属于融合，不应抹去罗马地方崇拜。"
+    },
+    {
+      "id": "ROM-E010",
+      "tradition": "罗马",
+      "action": "ADD",
+      "name_cn": "贝罗娜",
+      "name_en": "Bellona",
+      "original_name": "Bellona",
+      "category": "战争女神",
+      "tradition_layer": "罗马宗教",
+      "summary_cn": "与战争狂热、宣战仪式和军政事务相关的女神。她与玛尔斯关系密切，但并非只是其女性复制。",
+      "summary_en": "A goddess of war frenzy, declarations of war, and military-political action, closely associated with Mars but not merely his female duplicate.",
+      "relations": [
+        "同盟／祭祀关联→玛尔斯",
+        "职能→宣战与战争"
+      ],
+      "primary_sources": [
+        "罗马历史与祭祀材料"
+      ],
+      "variant_notes": "后世有时与希腊厄倪俄融合。"
+    },
+    {
+      "id": "ROM-E011",
+      "tradition": "罗马",
+      "action": "ADD",
+      "name_cn": "法乌努斯",
+      "name_en": "Faunus",
+      "original_name": "Faunus",
+      "category": "乡野与预言神",
+      "tradition_layer": "罗马本土宗教",
+      "summary_cn": "与森林、牧地、丰饶、预言和突然惊惧相关的古老意大利神。后与希腊潘神发生融合，但保留罗马与拉丁地区传统。",
+      "summary_en": "An old Italic god of woods, pasture, fertility, prophecy, and sudden fear, later assimilated to Pan while retaining Roman and Latin traditions.",
+      "relations": [
+        "配偶／对应传统→法乌娜",
+        "融合对应→潘",
+        "职能→乡野与预言"
+      ],
+      "primary_sources": [
+        "维吉尔《埃涅阿斯纪》第7卷",
+        "奥维德《岁时记》"
+      ],
+      "variant_notes": "Faunus 与复数 Fauni 的关系需区分。"
+    },
+    {
+      "id": "ROM-E012",
+      "tradition": "罗马",
+      "action": "ADD",
+      "name_cn": "波摩娜",
+      "name_en": "Pomona",
+      "original_name": "Pomona",
+      "category": "果树女神",
+      "tradition_layer": "罗马本土宗教",
+      "summary_cn": "专司果树、园艺和果实培育的女神，与谷物收割不同。她与维尔图姆努斯的婚恋故事主要见于奥维德。",
+      "summary_en": "Goddess specifically of fruit trees, orchards, and cultivation rather than grain harvest. Her union with Vertumnus is best known from Ovid.",
+      "relations": [
+        "配偶→维尔图姆努斯",
+        "职能→果树与园艺"
+      ],
+      "primary_sources": [
+        "奥维德《变形记》第14卷",
+        "罗马祭祀材料"
+      ],
+      "variant_notes": "不应泛化成所有丰收的统一女神。"
+    },
+    {
+      "id": "ROM-E013",
+      "tradition": "罗马",
+      "action": "ADD",
+      "name_cn": "埃涅阿斯",
+      "name_en": "Aeneas",
+      "original_name": "Aeneas",
+      "category": "建国英雄",
+      "tradition_layer": "特洛伊—罗马建国传统",
+      "summary_cn": "特洛伊英雄，携父亲安喀塞斯、儿子阿斯卡尼乌斯及家神逃离城破，经过漂泊抵达意大利，成为罗马起源叙事的祖先。",
+      "summary_en": "Trojan hero who escapes the fallen city with Anchises, Ascanius, and the household gods, reaches Italy after long wandering, and becomes an ancestor in Rome's foundation story.",
+      "relations": [
+        "父亲→安喀塞斯",
+        "儿子→阿斯卡尼乌斯",
+        "配偶→克瑞乌萨／拉维尼娅",
+        "恋人→狄多",
+        "敌对→图尔努斯",
+        "携带→佩纳忒斯"
+      ],
+      "primary_sources": [
+        "维吉尔《埃涅阿斯纪》全书，尤第2、4、7–12卷"
+      ],
+      "variant_notes": "埃涅阿斯在荷马、早期意大利传统和奥古斯都时代史诗中的功能不同。"
+    },
+    {
+      "id": "ROM-E014",
+      "tradition": "罗马",
+      "action": "ADD",
+      "name_cn": "拉维尼娅",
+      "name_en": "Lavinia",
+      "original_name": "Lavinia",
+      "category": "王女／王朝祖先",
+      "tradition_layer": "拉丁建国传统",
+      "summary_cn": "拉丁努斯之女，其婚姻成为埃涅阿斯与图尔努斯冲突的政治核心。她在维吉尔史诗中较少发言，却承担拉丁与特洛伊谱系结合的象征。",
+      "summary_en": "Daughter of Latinus whose marriage becomes the political center of the conflict between Aeneas and Turnus. Though largely silent in Virgil, she symbolizes the union of Latin and Trojan lines.",
+      "relations": [
+        "父亲→拉丁努斯",
+        "母亲→阿玛塔",
+        "配偶→埃涅阿斯",
+        "原订婚／争夺→图尔努斯"
+      ],
+      "primary_sources": [
+        "维吉尔《埃涅阿斯纪》第7–12卷"
+      ],
+      "variant_notes": "后世作者扩写了她的生平和继承冲突。"
+    },
+    {
+      "id": "ROM-E015",
+      "tradition": "罗马",
+      "action": "ADD",
+      "name_cn": "图尔努斯",
+      "name_en": "Turnus",
+      "original_name": "Turnus",
+      "category": "英雄／对手",
+      "tradition_layer": "拉丁建国传统",
+      "summary_cn": "鲁图利人的领袖、拉维尼娅原定的婚姻对象，是埃涅阿斯在意大利战争中的主要对手。其死亡构成《埃涅阿斯纪》突然而尖锐的结尾。",
+      "summary_en": "Leader of the Rutuli and intended husband of Lavinia, the principal opponent of Aeneas in Italy. His death forms the abrupt and morally charged ending of the Aeneid.",
+      "relations": [
+        "争夺→拉维尼娅",
+        "敌对／被杀→埃涅阿斯",
+        "盟友→阿玛塔与意大利诸部"
+      ],
+      "primary_sources": [
+        "维吉尔《埃涅阿斯纪》第7–12卷"
+      ],
+      "variant_notes": "不可简单写成邪恶反派；史诗赋予他英雄性与悲剧性。"
+    },
+    {
+      "id": "ROM-E016",
+      "tradition": "罗马",
+      "action": "ADD",
+      "name_cn": "瑞亚·西尔维娅",
+      "name_en": "Rhea Silvia",
+      "original_name": "Rhea Silvia",
+      "category": "维斯塔贞女／王族",
+      "tradition_layer": "罗马建城传统",
+      "summary_cn": "努米托尔之女，被阿穆利乌斯迫使成为维斯塔贞女，却生下罗慕路斯与雷穆斯。父亲身份在主流传统中归于玛尔斯，也存在其他解释。",
+      "summary_en": "Daughter of Numitor, forced by Amulius to become a Vestal Virgin, yet mother of Romulus and Remus. Mars is the dominant divine father in tradition, though alternatives exist.",
+      "relations": [
+        "父亲→努米托尔",
+        "叔祖／迫害→阿穆利乌斯",
+        "母亲→罗慕路斯与雷穆斯",
+        "神性配偶传统→玛尔斯"
+      ],
+      "primary_sources": [
+        "李维《罗马史》1.3–4",
+        "普鲁塔克《罗慕路斯传》"
+      ],
+      "variant_notes": "受孕是神圣结合还是暴力事件，古代叙述并不统一。"
+    },
+    {
+      "id": "ROM-E017",
+      "tradition": "罗马",
+      "action": "ADD",
+      "name_cn": "罗慕路斯",
+      "name_en": "Romulus",
+      "original_name": "Romulus",
+      "category": "建城英雄／王",
+      "tradition_layer": "罗马建城传统",
+      "summary_cn": "与孪生弟弟雷穆斯被遗弃并获救，成年后建立罗马。在边界冲突中雷穆斯死亡；罗慕路斯最终失踪并被认作奎里努斯。",
+      "summary_en": "Exposed with his twin Remus and later rescued, Romulus grows to found Rome. Remus dies in a boundary conflict, and Romulus ultimately disappears and is identified with Quirinus.",
+      "relations": [
+        "双生兄弟→雷穆斯",
+        "母亲→瑞亚·西尔维娅",
+        "神性父亲→玛尔斯",
+        "建立→罗马",
+        "神化→奎里努斯"
+      ],
+      "primary_sources": [
+        "李维《罗马史》第1卷",
+        "普鲁塔克《罗慕路斯传》",
+        "奥维德《岁时记》"
+      ],
+      "variant_notes": "雷穆斯之死的行凶者与具体经过存在多个版本。"
+    },
+    {
+      "id": "ROM-E018",
+      "tradition": "罗马",
+      "action": "ADD",
+      "name_cn": "雷穆斯",
+      "name_en": "Remus",
+      "original_name": "Remus",
+      "category": "建城英雄",
+      "tradition_layer": "罗马建城传统",
+      "summary_cn": "罗慕路斯的孪生兄弟，与其共同推翻阿穆利乌斯并计划建城，后在选址、鸟占或城墙边界争议中死亡。",
+      "summary_en": "Twin brother of Romulus, who helps overthrow Amulius and plans a new city but dies amid disputes over augury, location, or the sacred boundary wall.",
+      "relations": [
+        "双生兄弟→罗慕路斯",
+        "母亲→瑞亚·西尔维娅",
+        "神性父亲→玛尔斯"
+      ],
+      "primary_sources": [
+        "李维《罗马史》第1卷",
+        "普鲁塔克《罗慕路斯传》"
+      ],
+      "variant_notes": "死亡版本必须设置异说，而不能只保留“跳过城墙被罗慕路斯杀死”。"
+    },
+    {
+      "id": "ROM-E019",
+      "tradition": "罗马",
+      "action": "ADD",
+      "name_cn": "埃革里娅",
+      "name_en": "Egeria",
+      "original_name": "Egeria",
+      "category": "宁芙／神圣顾问",
+      "tradition_layer": "罗马王政传统",
+      "summary_cn": "与泉水和预言相关的神圣女性，被描述为努马王的配偶或顾问，帮助其建立罗马宗教与祭仪制度。",
+      "summary_en": "A prophetic nymph associated with springs, portrayed as wife or counselor to King Numa and as a source of Rome's religious institutions.",
+      "relations": [
+        "顾问／配偶传统→努马",
+        "职能→预言与泉水",
+        "启示→罗马祭仪"
+      ],
+      "primary_sources": [
+        "李维《罗马史》第1卷",
+        "奥维德《变形记》第15卷"
+      ],
+      "variant_notes": "可将其理解为王权制度获得神圣授权的叙事人物。"
+    },
+    {
+      "id": "ROM-E020",
+      "tradition": "罗马",
+      "action": "ADD",
+      "name_cn": "卢克蕾提娅",
+      "name_en": "Lucretia",
+      "original_name": "Lucretia",
+      "category": "传奇史人物",
+      "tradition_layer": "共和国起源传统",
+      "summary_cn": "罗马贵族女性，其遭受塞克斯图斯·塔克文侵犯并自尽的故事引发反王政行动，成为共和国起源叙事中的道德与政治转折。",
+      "summary_en": "A Roman noblewoman whose rape by Sextus Tarquinius and suicide trigger the revolt against monarchy, making her story a moral and political turning point in republican foundation memory.",
+      "relations": [
+        "配偶→科拉提努斯",
+        "受害于→塞克斯图斯·塔克文",
+        "激发反抗→布鲁图斯与罗马贵族"
+      ],
+      "primary_sources": [
+        "李维《罗马史》1.57–60",
+        "奥维德《岁时记》第2卷"
+      ],
+      "variant_notes": "需提示这是古代传奇史叙事；页面表达应避免审美化性暴力。"
+    },
+    {
+      "id": "NOR-E001",
+      "tradition": "北欧",
+      "action": "ADD",
+      "name_cn": "金伦加鸿沟",
+      "name_en": "Ginnungagap",
+      "original_name": "Ginnungagap",
+      "category": "宇宙空间",
+      "tradition_layer": "埃达宇宙论",
+      "summary_cn": "位于火之国与雾之国之间的原初鸿沟。冷热力量在此相遇，冰霜融滴形成尤弥尔，创世从两极张力中开始。",
+      "summary_en": "The primordial gap between the realms of fire and mist. Heat and cold meet here, melting rime into the being Ymir and beginning creation through polar tension.",
+      "relations": [
+        "介于→穆斯贝尔海姆与尼福尔海姆",
+        "生成环境→尤弥尔"
+      ],
+      "primary_sources": [
+        "《诗体埃达·女先知的预言》",
+        "《散文埃达·欺骗古鲁菲》"
+      ],
+      "variant_notes": "九界并非在同一段古代文本中以固定清单出现。"
+    },
+    {
+      "id": "NOR-E002",
+      "tradition": "北欧",
+      "action": "ADD",
+      "name_cn": "穆斯贝尔海姆",
+      "name_en": "Muspelheim",
+      "original_name": "Múspellsheimr",
+      "category": "宇宙领域",
+      "tradition_layer": "埃达宇宙论",
+      "summary_cn": "炽热火焰的领域，与苏尔特尔及诸神黄昏中的火焰军势相关。其热力参与原初冰霜的融化。",
+      "summary_en": "Realm of intense fire associated with Surtr and the fiery host at Ragnarok; its heat helps melt the primordial rime.",
+      "relations": [
+        "对极→尼福尔海姆",
+        "统率／关联→苏尔特尔",
+        "作用→创世融冰"
+      ],
+      "primary_sources": [
+        "《散文埃达·欺骗古鲁菲》"
+      ],
+      "variant_notes": "名称和地理描述主要依赖斯诺里体系化叙述。"
+    },
+    {
+      "id": "NOR-E003",
+      "tradition": "北欧",
+      "action": "ADD",
+      "name_cn": "尼福尔海姆",
+      "name_en": "Niflheim",
+      "original_name": "Niflheimr",
+      "category": "宇宙领域",
+      "tradition_layer": "埃达宇宙论",
+      "summary_cn": "雾、寒冷与冰霜的原初领域，泉赫瓦格密尔及多条河流与之相关。它与后来亡者领域的边界在通俗叙述中常被混同。",
+      "summary_en": "Primordial realm of mist, cold, and frost, linked to Hvergelmir and its rivers. Popular accounts often blur it with later realms of the dead.",
+      "relations": [
+        "对极→穆斯贝尔海姆",
+        "泉源→赫瓦格密尔",
+        "作用→创世冰霜"
+      ],
+      "primary_sources": [
+        "《散文埃达·欺骗古鲁菲》"
+      ],
+      "variant_notes": "Niflheim、Niflhel 与 Hel 不宜直接合并。"
+    },
+    {
+      "id": "NOR-E004",
+      "tradition": "北欧",
+      "action": "ADD",
+      "name_cn": "尤弥尔",
+      "name_en": "Ymir",
+      "original_name": "Ymir / Aurgelmir",
+      "category": "原初巨人",
+      "tradition_layer": "埃达宇宙论",
+      "summary_cn": "由原初冰霜融滴生成的双性始祖巨人。奥丁、维利和维杀死他，以其血肉、骨骼和头骨构成世界。",
+      "summary_en": "The primordial and self-generating ancestor of the frost giants, formed from melting rime. Odin, Vili, and Ve kill him and shape the world from his body.",
+      "relations": [
+        "滋养者→欧德姆布拉",
+        "祖先→霜巨人",
+        "被杀→奥丁、维利、维",
+        "身体构成→世界"
+      ],
+      "primary_sources": [
+        "《诗体埃达·瓦夫苏鲁特尼尔之歌》",
+        "《散文埃达·欺骗古鲁菲》"
+      ],
+      "variant_notes": "尤弥尔与 Aurgelmir 的名称关系来自不同文本语境。"
+    },
+    {
+      "id": "NOR-E005",
+      "tradition": "北欧",
+      "action": "ADD",
+      "name_cn": "欧德姆布拉",
+      "name_en": "Audhumla",
+      "original_name": "Auðhumla",
+      "category": "原初神牛",
+      "tradition_layer": "埃达宇宙论",
+      "summary_cn": "以乳汁滋养尤弥尔，并通过舔食盐霜逐日显露出神族祖先布利。她同时连接巨人谱系与神族谱系的诞生。",
+      "summary_en": "The primordial cow whose milk nourishes Ymir and whose licking of salty rime reveals Buri, ancestor of the gods, linking giant and divine genealogies.",
+      "relations": [
+        "滋养→尤弥尔",
+        "舔出→布利"
+      ],
+      "primary_sources": [
+        "《散文埃达·欺骗古鲁菲》"
+      ],
+      "variant_notes": "主要见于斯诺里的散文叙述。"
+    },
+    {
+      "id": "NOR-E006",
+      "tradition": "北欧",
+      "action": "ADD",
+      "name_cn": "布利",
+      "name_en": "Buri",
+      "original_name": "Búri",
+      "category": "神族祖先",
+      "tradition_layer": "埃达宇宙论",
+      "summary_cn": "由欧德姆布拉从盐霜中舔出的神族祖先，是博尔之父、奥丁兄弟的曾祖辈起点。",
+      "summary_en": "Ancestor of the gods licked from salty rime by Audhumla, father of Borr and origin point of Odin's divine lineage.",
+      "relations": [
+        "生成者→欧德姆布拉",
+        "父亲→博尔",
+        "祖先→奥丁、维利、维"
+      ],
+      "primary_sources": [
+        "《散文埃达·欺骗古鲁菲》"
+      ],
+      "variant_notes": "其配偶与博尔母亲未在主要文本中明确。"
+    },
+    {
+      "id": "NOR-E007",
+      "tradition": "北欧",
+      "action": "ADD",
+      "name_cn": "博尔",
+      "name_en": "Borr",
+      "original_name": "Borr",
+      "category": "神族祖先",
+      "tradition_layer": "埃达宇宙论",
+      "summary_cn": "布利之子，与巨人之女贝斯特拉生下奥丁、维利和维，使神族与巨人谱系在创世者一代交汇。",
+      "summary_en": "Son of Buri and husband of the giantess Bestla, fathering Odin, Vili, and Ve and joining divine and giant ancestry in the generation of world-makers.",
+      "relations": [
+        "父亲→布利",
+        "配偶→贝斯特拉",
+        "父亲→奥丁、维利、维"
+      ],
+      "primary_sources": [
+        "《散文埃达·欺骗古鲁菲》"
+      ],
+      "variant_notes": "叙事材料非常有限，主要承担谱系作用。"
+    },
+    {
+      "id": "NOR-E008",
+      "tradition": "北欧",
+      "action": "ADD",
+      "name_cn": "贝斯特拉",
+      "name_en": "Bestla",
+      "original_name": "Bestla",
+      "category": "巨人女性／神族祖先",
+      "tradition_layer": "埃达宇宙论",
+      "summary_cn": "巨人波尔颂之女、博尔的配偶、奥丁三兄弟之母。她说明“神族”与“巨人”并非绝对封闭的种族阵营。",
+      "summary_en": "Daughter of the giant Bolthorn, wife of Borr, and mother of Odin and his brothers, demonstrating that gods and giants are not sealed biological camps.",
+      "relations": [
+        "父亲→波尔颂",
+        "配偶→博尔",
+        "母亲→奥丁、维利、维"
+      ],
+      "primary_sources": [
+        "《诗体埃达·高人的箴言》",
+        "《散文埃达·欺骗古鲁菲》"
+      ],
+      "variant_notes": "奥丁从贝斯特拉之兄处学得知识的段落关系称谓存在翻译讨论。"
+    },
+    {
+      "id": "NOR-E009",
+      "tradition": "北欧",
+      "action": "ADD",
+      "name_cn": "维利",
+      "name_en": "Vili",
+      "original_name": "Vili",
+      "category": "创世神",
+      "tradition_layer": "埃达宇宙论",
+      "summary_cn": "奥丁之弟，与奥丁、维共同杀死尤弥尔并塑造世界。在人类创造故事中，三位神分别赋予阿斯克与恩布拉不同能力。",
+      "summary_en": "Brother of Odin who helps kill Ymir and shape the world. In the creation of Ask and Embla, the three brothers bestow distinct faculties.",
+      "relations": [
+        "兄弟→奥丁与维",
+        "共同杀死→尤弥尔",
+        "创造→阿斯克与恩布拉"
+      ],
+      "primary_sources": [
+        "《诗体埃达·女先知的预言》",
+        "《散文埃达·欺骗古鲁菲》"
+      ],
+      "variant_notes": "《女先知的预言》的人类创造者称为奥丁、赫尼尔、洛杜尔，与斯诺里版本不完全相同。"
+    },
+    {
+      "id": "NOR-E010",
+      "tradition": "北欧",
+      "action": "ADD",
+      "name_cn": "维",
+      "name_en": "Ve",
+      "original_name": "Vé",
+      "category": "创世神",
+      "tradition_layer": "埃达宇宙论",
+      "summary_cn": "奥丁之弟、创世三兄弟之一。其名与神圣场所相关，但独立神话极少。",
+      "summary_en": "Brother of Odin and one of the three world-making gods; his name is related to sacred space, though little independent mythology survives.",
+      "relations": [
+        "兄弟→奥丁与维利",
+        "共同杀死→尤弥尔",
+        "创造→阿斯克与恩布拉"
+      ],
+      "primary_sources": [
+        "《诗体埃达·洛基的争辩》",
+        "《散文埃达·欺骗古鲁菲》"
+      ],
+      "variant_notes": "维、洛杜尔是否存在对应关系，不能作为确定事实。"
+    },
+    {
+      "id": "NOR-E011",
+      "tradition": "北欧",
+      "action": "ADD",
+      "name_cn": "尼约德",
+      "name_en": "Njord",
+      "original_name": "Njǫrðr",
+      "category": "华纳神族",
+      "tradition_layer": "埃达传统",
+      "summary_cn": "海风、航行、渔业与财富相关的华纳神，在神族战争后作为人质来到阿萨神族。他与斯卡蒂的婚姻因海岸与山地生活无法调和而失败。",
+      "summary_en": "Vanir god of sea winds, sailing, fishing, and wealth, sent to the Aesir as a hostage after the divine war. His marriage to Skadi fails over incompatible coastal and mountain homes.",
+      "relations": [
+        "父亲→弗雷与芙蕾雅",
+        "配偶→斯卡蒂",
+        "人质交换→阿萨神族"
+      ],
+      "primary_sources": [
+        "《诗体埃达·格里姆尼尔之歌》",
+        "《散文埃达·欺骗古鲁菲》"
+      ],
+      "variant_notes": "弗雷与芙蕾雅母亲身份未被主要文本清楚保存；妹妹婚配信息来自特定段落。"
+    },
+    {
+      "id": "NOR-E012",
+      "tradition": "北欧",
+      "action": "ADD",
+      "name_cn": "克瓦希尔",
+      "name_en": "Kvasir",
+      "original_name": "Kvasir",
+      "category": "智慧存在",
+      "tradition_layer": "神族战争后传统",
+      "summary_cn": "阿萨与华纳双方将唾液汇合后形成的至智者，后被矮人杀害，其血与蜂蜜酿成诗歌蜜酒。",
+      "summary_en": "A supremely wise being formed from the mingled saliva of Aesir and Vanir, later killed by dwarfs whose mixture of his blood and honey becomes the mead of poetry.",
+      "relations": [
+        "由…创造→阿萨与华纳神族",
+        "被杀→菲亚拉尔与加拉尔",
+        "血酿成→诗歌蜜酒"
+      ],
+      "primary_sources": [
+        "《散文埃达·诗语法》"
+      ],
+      "variant_notes": "在《英格林家族萨迦》中，神族和解的叙述细节有所不同。"
+    },
+    {
+      "id": "NOR-E013",
+      "tradition": "北欧",
+      "action": "ADD",
+      "name_cn": "斯卡蒂",
+      "name_en": "Skadi",
+      "original_name": "Skaði",
+      "category": "巨人女性／女神",
+      "tradition_layer": "埃达传统",
+      "summary_cn": "猎猎山地、滑雪与冬季相关的巨人之女。她为父夏基之死前往诸神处索赔，并仅凭双脚选择丈夫，却误选尼约德。",
+      "summary_en": "Giantess associated with mountains, skiing, hunting, and winter. She seeks compensation for her father Thjazi's death and chooses a husband by feet alone, mistakenly selecting Njord.",
+      "relations": [
+        "父亲→夏基",
+        "配偶→尼约德",
+        "索赔／和解→阿萨神族",
+        "敌对→洛基"
+      ],
+      "primary_sources": [
+        "《散文埃达·诗语法》",
+        "《诗体埃达·洛基的争辩》"
+      ],
+      "variant_notes": "后世将她视为纯粹雪女神，可能过度简化。"
+    },
+    {
+      "id": "NOR-E014",
+      "tradition": "北欧",
+      "action": "ADD",
+      "name_cn": "格尔德",
+      "name_en": "Gerd",
+      "original_name": "Gerðr",
+      "category": "巨人女性／弗雷配偶",
+      "tradition_layer": "埃达传统",
+      "summary_cn": "美丽的巨人之女，弗雷因看见她而陷入渴望。史基尼尔以礼物、威胁和符文迫使她同意见面，使该婚姻带有明显的权力与胁迫问题。",
+      "summary_en": "A giantess desired by Freyr after he sees her from Odin's seat. Skirnir uses gifts, threats, and runes to secure a meeting, giving the courtship a strong coercive dimension.",
+      "relations": [
+        "配偶→弗雷",
+        "使者／胁迫→史基尼尔",
+        "父亲→吉米尔"
+      ],
+      "primary_sources": [
+        "《诗体埃达·史基尼尔之歌》"
+      ],
+      "variant_notes": "不宜只呈现为浪漫爱情故事。"
+    },
+    {
+      "id": "NOR-E015",
+      "tradition": "北欧",
+      "action": "ADD",
+      "name_cn": "密米尔",
+      "name_en": "Mimir",
+      "original_name": "Mímir",
+      "category": "智慧存在／巨人",
+      "tradition_layer": "埃达传统",
+      "summary_cn": "与智慧之泉和古老知识相关。神族战争后其首级被砍下，奥丁保存并向其咨询；奥丁也以一只眼换取泉中智慧。",
+      "summary_en": "A being of ancient wisdom linked to Mimir's well. After decapitation following the divine war, his head is preserved by Odin, who also sacrifices an eye for wisdom at the well.",
+      "relations": [
+        "顾问→奥丁",
+        "守护→密米尔之泉",
+        "被斩首→华纳神族传统"
+      ],
+      "primary_sources": [
+        "《诗体埃达·女先知的预言》《高人的箴言》",
+        "《英格林家族萨迦》"
+      ],
+      "variant_notes": "“守泉者密米尔”和“被斩首的人质密米尔”的材料如何整合存在讨论。"
+    },
+    {
+      "id": "NOR-E016",
+      "tradition": "北欧",
+      "action": "ADD",
+      "name_cn": "乌尔德",
+      "name_en": "Urd",
+      "original_name": "Urðr",
+      "category": "诺恩／命运存在",
+      "tradition_layer": "埃达传统",
+      "summary_cn": "三位著名诺恩之一，名字常与“已经发生／成为”的时间维度相关。她与薇儿丹蒂、诗寇蒂在世界树下决定生命的份额。",
+      "summary_en": "One of the three named Norns, associated etymologically with what has become or happened. With Verdandi and Skuld she shapes lives beneath the world tree.",
+      "relations": [
+        "同列→薇儿丹蒂与诗寇蒂",
+        "居所→乌尔德之泉",
+        "决定→生命命运"
+      ],
+      "primary_sources": [
+        "《诗体埃达·女先知的预言》",
+        "《散文埃达·欺骗古鲁菲》"
+      ],
+      "variant_notes": "诺恩不只三位；文本还提到来自不同族类、在出生时到来的多位诺恩。"
+    },
+    {
+      "id": "NOR-E017",
+      "tradition": "北欧",
+      "action": "ADD",
+      "name_cn": "薇儿丹蒂",
+      "name_en": "Verdandi",
+      "original_name": "Verðandi",
+      "category": "诺恩／命运存在",
+      "tradition_layer": "埃达传统",
+      "summary_cn": "三位著名诺恩之一，名字与“正在成为”相关。现代常把三者直接对应过去、现在、未来，但这种整齐三分法需标注为解释性概括。",
+      "summary_en": "One of the three named Norns, her name relating to becoming. The neat modern equation of the three with past, present, and future should be marked as interpretive shorthand.",
+      "relations": [
+        "同列→乌尔德与诗寇蒂",
+        "决定→生命命运"
+      ],
+      "primary_sources": [
+        "《诗体埃达·女先知的预言》",
+        "《散文埃达·欺骗古鲁菲》"
+      ],
+      "variant_notes": "古文本未系统说明三位分别管理三个时间段。"
+    },
+    {
+      "id": "NOR-E018",
+      "tradition": "北欧",
+      "action": "ADD",
+      "name_cn": "诗寇蒂",
+      "name_en": "Skuld",
+      "original_name": "Skuld",
+      "category": "诺恩／女武神",
+      "tradition_layer": "埃达传统",
+      "summary_cn": "三位著名诺恩之一，名字带有“应当／债务／将成”的意味；她也在女武神名单中出现。",
+      "summary_en": "One of the three named Norns, her name suggesting obligation, debt, or what shall be; she also appears in lists of Valkyries.",
+      "relations": [
+        "同列→乌尔德与薇儿丹蒂",
+        "身份交叉→女武神",
+        "决定→生命命运"
+      ],
+      "primary_sources": [
+        "《诗体埃达·女先知的预言》《女武神名单》"
+      ],
+      "variant_notes": "可能体现同名或职能重叠，网页可用“身份交叉”而非强行拆人。"
+    },
+    {
+      "id": "NOR-E019",
+      "tradition": "北欧",
+      "action": "ADD",
+      "name_cn": "芬里尔",
+      "name_en": "Fenrir",
+      "original_name": "Fenrir",
+      "category": "巨狼／怪物",
+      "tradition_layer": "埃达传统",
+      "summary_cn": "洛基与安格尔波达之子。诸神因预言而以魔索格莱普尼尔将其束缚，提尔在过程中失去一手；诸神黄昏时芬里尔吞噬奥丁，随后被维达尔杀死。",
+      "summary_en": "Wolf son of Loki and Angrboda. The gods bind him with Gleipnir at the cost of Tyr's hand; at Ragnarok he swallows Odin and is killed by Vidar.",
+      "relations": [
+        "父母→洛基与安格尔波达",
+        "被束缚→诸神",
+        "咬断手→提尔",
+        "杀死→奥丁",
+        "被杀→维达尔"
+      ],
+      "primary_sources": [
+        "《诗体埃达·女先知的预言》《洛基的争辩》",
+        "《散文埃达·欺骗古鲁菲》"
+      ],
+      "variant_notes": "束缚动机既是恐惧预言，也导致预言敌对关系自我实现。"
+    },
+    {
+      "id": "NOR-E020",
+      "tradition": "北欧",
+      "action": "ADD",
+      "name_cn": "耶梦加得",
+      "name_en": "Jormungandr",
+      "original_name": "Jǫrmungandr",
+      "category": "世界蛇／怪物",
+      "tradition_layer": "埃达传统",
+      "summary_cn": "洛基与安格尔波达之子，被奥丁抛入海中并长到环绕米德加尔特。索尔多次与之对峙，诸神黄昏时双方同归于尽。",
+      "summary_en": "Serpent child of Loki and Angrboda, cast into the sea by Odin and grown around Midgard. Thor confronts it repeatedly, and the two kill each other at Ragnarok.",
+      "relations": [
+        "父母→洛基与安格尔波达",
+        "宿敌→索尔",
+        "环绕→米德加尔特"
+      ],
+      "primary_sources": [
+        "《诗体埃达·希米尔之歌》《女先知的预言》",
+        "《散文埃达·欺骗古鲁菲》"
+      ],
+      "variant_notes": "钓蛇故事中索尔是否当场击杀世界蛇，诗歌与斯诺里叙述不同。"
+    },
+    {
+      "id": "NOR-E021",
+      "tradition": "北欧",
+      "action": "ADD",
+      "name_cn": "赫尔",
+      "name_en": "Hel",
+      "original_name": "Hel",
+      "category": "亡者领域统治者",
+      "tradition_layer": "埃达传统",
+      "summary_cn": "洛基与安格尔波达之女，被奥丁置于亡者领域，接纳非战死者中的许多人。她既是统治者名称，也与同名领域在译文中重叠。",
+      "summary_en": "Daughter of Loki and Angrboda, appointed by Odin over a realm of the dead. Her name overlaps with the realm itself, requiring careful distinction in translation.",
+      "relations": [
+        "父母→洛基与安格尔波达",
+        "统治→赫尔领域",
+        "扣留／条件释放→巴德尔"
+      ],
+      "primary_sources": [
+        "《散文埃达·欺骗古鲁菲》",
+        "《诗体埃达》相关诗篇"
+      ],
+      "variant_notes": "“所有非战死者都受惩罚”是基督教化地狱观的误读。"
+    },
+    {
+      "id": "NOR-E022",
+      "tradition": "北欧",
+      "action": "ADD",
+      "name_cn": "海姆达尔",
+      "name_en": "Heimdall",
+      "original_name": "Heimdallr",
+      "category": "阿萨神／守望者",
+      "tradition_layer": "埃达传统",
+      "summary_cn": "守卫彩虹桥的神，感官极其敏锐，以号角加拉尔霍恩警告诸神黄昏。在《里格之歌》中，里格可能是其化名并与社会阶层起源相关。",
+      "summary_en": "Guardian of the rainbow bridge with extraordinary senses, who sounds Gjallarhorn at Ragnarok. In Rigsthula, the figure Rig may be an identity or role linked to social origins.",
+      "relations": [
+        "守卫→彩虹桥",
+        "吹响→加拉尔霍恩",
+        "宿敌／互杀→洛基",
+        "可能身份→里格"
+      ],
+      "primary_sources": [
+        "《诗体埃达·女先知的预言》《里格之歌》",
+        "《散文埃达·欺骗古鲁菲》"
+      ],
+      "variant_notes": "九位母亲的身份与里格同一问题应标注不确定。"
+    },
+    {
+      "id": "NOR-E023",
+      "tradition": "北欧",
+      "action": "ADD",
+      "name_cn": "巴德尔",
+      "name_en": "Balder",
+      "original_name": "Baldr",
+      "category": "阿萨神",
+      "tradition_layer": "埃达传统",
+      "summary_cn": "以光明、美好与公正著称的神。因死亡预兆，弗丽嘉要求万物立誓不伤害他；洛基利用槲寄生使盲神霍德尔误杀巴德尔，事件成为诸神黄昏前兆。",
+      "summary_en": "God renowned for beauty and goodness. After ominous dreams, Frigg obtains oaths from all things, but Loki exploits mistletoe so the blind Hodr kills Baldr, beginning the road to Ragnarok.",
+      "relations": [
+        "父母→奥丁与弗丽嘉",
+        "配偶→南娜",
+        "兄弟／误杀→霍德尔",
+        "策划死亡→洛基",
+        "使者救援→赫尔莫德"
+      ],
+      "primary_sources": [
+        "《诗体埃达·巴德尔之梦》《女先知的预言》",
+        "《散文埃达·欺骗古鲁菲》第49章"
+      ],
+      "variant_notes": "丹麦史家萨克索提供了差异很大的英雄化版本。"
+    },
+    {
+      "id": "NOR-E024",
+      "tradition": "北欧",
+      "action": "ADD",
+      "name_cn": "赫尔莫德",
+      "name_en": "Hermod",
+      "original_name": "Hermóðr",
+      "category": "神族使者",
+      "tradition_layer": "斯诺里传统",
+      "summary_cn": "巴德尔死后骑斯雷普尼尔前往赫尔，试图以赎回条件带他返回。赫尔要求世间万物为巴德尔哭泣，但索克拒绝。",
+      "summary_en": "After Baldr's death, Hermod rides Sleipnir to Hel and attempts to ransom him. Hel demands that all things weep for Baldr, but Thokk refuses.",
+      "relations": [
+        "兄弟／同族→巴德尔",
+        "骑乘→斯雷普尼尔",
+        "谈判→赫尔",
+        "奉命→弗丽嘉"
+      ],
+      "primary_sources": [
+        "《散文埃达·欺骗古鲁菲》第49章"
+      ],
+      "variant_notes": "其‘奥丁之子’身份在斯诺里叙述与其他材料中不完全明确。"
+    },
+    {
+      "id": "NOR-E025",
+      "tradition": "北欧",
+      "action": "ADD",
+      "name_cn": "苏尔特尔",
+      "name_en": "Surtr",
+      "original_name": "Surtr",
+      "category": "火巨人",
+      "tradition_layer": "埃达传统",
+      "summary_cn": "来自南方火焰领域的强大存在，诸神黄昏时持燃烧之剑率军而来，击杀弗雷并以火焚烧世界。",
+      "summary_en": "Powerful fiery being from the south who advances at Ragnarok with a burning sword, kills Freyr, and engulfs the world in fire.",
+      "relations": [
+        "领域→穆斯贝尔海姆",
+        "敌对／杀死→弗雷",
+        "焚烧→世界"
+      ],
+      "primary_sources": [
+        "《诗体埃达·女先知的预言》《瓦夫苏鲁特尼尔之歌》",
+        "《散文埃达·欺骗古鲁菲》"
+      ],
+      "variant_notes": "“火巨人之王”等称号应注明为概括性表述。"
+    }
+  ],
+  "stories": [
+    {
+      "id": "IND-S001",
+      "tradition": "印度",
+      "title_cn": "因陀罗击杀弗栗多",
+      "title_en": "Indra Slays Vritra",
+      "summary_cn": "弗栗多封锁水流，使河川与生命陷入停滞。饮下苏摩并手持工匠神打造的金刚杵后，因陀罗击破蛇形敌手与山体，释放被阻塞的水。该故事在吠陀层面体现战斗、降雨与恢复流动的力量，不应直接套入后世善恶宗教战争框架。",
+      "summary_en": "Vritra holds back the waters and brings life to a standstill. Strengthened by Soma and armed with the thunderbolt, Indra breaks the serpent and the mountain barriers, releasing the rivers. In its Vedic setting, the myth centers on storm, combat, and restored flow rather than a simple later good-versus-evil theology.",
+      "participants": [
+        "因陀罗",
+        "弗栗多",
+        "苏摩",
+        "陀湿多"
+      ],
+      "primary_sources": [
+        "《梨俱吠陀》1.32"
+      ],
+      "editorial_notes": "建议作为吠陀故事入口。"
+    },
+    {
+      "id": "IND-S002",
+      "tradition": "印度",
+      "title_cn": "原人献祭与宇宙展开",
+      "title_en": "The Sacrifice of Purusha",
+      "summary_cn": "众神以宇宙原人作为祭品，原人的身体被转化为月亮、太阳、风、天空、大地、方位与社会群体。叙事把祭祀描写为创造秩序的宇宙模型。页面需说明该颂歌的诗性与礼仪语境，避免把它当作一套从古至今完全不变的社会制度说明书。",
+      "summary_en": "The gods sacrifice the cosmic Purusha, whose body becomes moon, sun, wind, sky, earth, directions, and social groups. The hymn presents sacrifice as a cosmic model of ordered creation and should be read in its poetic and ritual context rather than as a timeless social constitution.",
+      "participants": [
+        "原人",
+        "诸神"
+      ],
+      "primary_sources": [
+        "《梨俱吠陀》10.90"
+      ],
+      "editorial_notes": ""
+    },
+    {
+      "id": "IND-S003",
+      "tradition": "印度",
+      "title_cn": "摩奴与洪水",
+      "title_en": "Manu and the Flood",
+      "summary_cn": "一条小鱼请求摩奴保护，并警告未来将有大洪水。摩奴不断为鱼更换更大的容器，最终在鱼的帮助下造船避灾，并在洪水退去后重新延续生命与祭祀秩序。后世传统常把鱼认作毗湿奴的鱼化身，但早期文本的表达应单独标注。",
+      "summary_en": "A small fish asks Manu for protection and warns of a coming flood. As Manu repeatedly moves it to larger waters, the fish grows, guides his boat through the deluge, and enables life and ritual order to continue. Later tradition identifies the fish with Vishnu's Matsya avatar, while the early account should remain distinct.",
+      "participants": [
+        "摩奴",
+        "鱼／鱼化身"
+      ],
+      "primary_sources": [
+        "《百道梵书》1.8.1",
+        "《摩诃婆罗多·森林篇》",
+        "往世书"
+      ],
+      "editorial_notes": "分层显示早期鱼与后世化身。"
+    },
+    {
+      "id": "IND-S004",
+      "tradition": "印度",
+      "title_cn": "乳海搅拌",
+      "title_en": "The Churning of the Ocean of Milk",
+      "summary_cn": "提婆与阿修罗为获得不死甘露暂时合作，以曼陀罗山为搅棒、婆苏吉为绳搅动乳海。过程中出现毒药、吉祥天女、神兽与宝物；湿婆吞下剧毒，毗湿奴又通过多种形态确保甘露归于提婆。故事兼具合作、竞争和宇宙宝物起源。",
+      "summary_en": "Devas and asuras temporarily cooperate to obtain amrita, using Mount Mandara as the churning rod and Vasuki as the rope. Poison, Lakshmi, divine beings, and treasures emerge; Shiva contains the poison, and Vishnu's interventions ensure the nectar reaches the devas. The myth combines cooperation, rivalry, and origins of cosmic treasures.",
+      "participants": [
+        "毗湿奴",
+        "湿婆",
+        "吉祥天女",
+        "提婆",
+        "阿修罗",
+        "婆苏吉"
+      ],
+      "primary_sources": [
+        "《摩诃婆罗多·初篇》",
+        "《薄伽梵往世书》第8卷",
+        "《毗湿奴往世书》"
+      ],
+      "editorial_notes": ""
+    },
+    {
+      "id": "IND-S005",
+      "tradition": "印度",
+      "title_cn": "达刹祭祀与萨蒂舍身",
+      "title_en": "Daksha's Sacrifice and Sati",
+      "summary_cn": "达刹举行盛大祭祀却排斥湿婆。萨蒂面对父亲对配偶的侮辱，舍弃自己的身体；湿婆的追随者破坏祭场，达刹受到惩罚后又被恢复。该故事解释湿婆如何从被排斥的苦行力量进入更广泛祭祀秩序，也连接萨蒂与帕尔瓦蒂传统。",
+      "summary_en": "Daksha holds a great sacrifice while excluding Shiva. Confronted with her father's insult toward her husband, Sati abandons her body; Shiva's forces destroy the rite, and Daksha is punished before restoration. The myth negotiates Shiva's place within sacrificial order and links Sati to Parvati traditions.",
+      "participants": [
+        "达刹",
+        "萨蒂",
+        "湿婆",
+        "毗罗跋陀罗"
+      ],
+      "primary_sources": [
+        "《薄伽梵往世书》第4卷",
+        "《湿婆往世书》",
+        "史诗相关段落"
+      ],
+      "editorial_notes": "不要把现代常见版本写成唯一原典版本。"
+    },
+    {
+      "id": "IND-S006",
+      "tradition": "印度",
+      "title_cn": "恒河降世",
+      "title_en": "The Descent of the Ganges",
+      "summary_cn": "跋吉罗陀为解救先祖长期苦行，请求天河降临人间。因洪流足以摧毁大地，湿婆以发髻承接并缓释河水。恒河最终流至先祖遗骸，使他们获得超度，也成为连接天界、人间与祖先世界的圣河。",
+      "summary_en": "Bhagiratha performs long austerities to bring the celestial river down and redeem his ancestors. Because the torrent could shatter the earth, Shiva catches and releases it through his matted hair. The Ganges reaches the ancestral remains, linking heaven, earth, and the realm of the dead.",
+      "participants": [
+        "跋吉罗陀",
+        "恒河女神",
+        "湿婆"
+      ],
+      "primary_sources": [
+        "《罗摩衍那·童年篇》",
+        "《摩诃婆罗多》与往世书版本"
+      ],
+      "editorial_notes": ""
+    },
+    {
+      "id": "IND-S007",
+      "tradition": "印度",
+      "title_cn": "钵罗诃罗陀与人狮化身",
+      "title_en": "Prahlada and Narasimha",
+      "summary_cn": "金床获得“非人非兽、非昼非夜、非室内非室外”等护佑后，迫害信奉毗湿奴的儿子钵罗诃罗陀。黄昏时分，人狮从门槛旁的柱中出现，将金床置于膝上，以爪杀死，从而避开护佑的每项限制。故事强调虔信与神性超越语言分类。",
+      "summary_en": "Hiranyakashipu's boon protects him through a web of categories, yet he persecutes his Vishnu-devoted son Prahlada. At twilight, Narasimha emerges from a pillar at a threshold and kills him with claws upon his lap, evading every condition and showing divinity beyond verbal classification.",
+      "participants": [
+        "钵罗诃罗陀",
+        "金床",
+        "人狮",
+        "毗湿奴"
+      ],
+      "primary_sources": [
+        "《薄伽梵往世书》第7卷",
+        "《毗湿奴往世书》"
+      ],
+      "editorial_notes": ""
+    },
+    {
+      "id": "IND-S008",
+      "tradition": "印度",
+      "title_cn": "侏儒三步量天",
+      "title_en": "Vamana's Three Steps",
+      "summary_cn": "大力王以祭祀和慷慨获得巨大权势。毗湿奴化为矮小婆罗门，只请求三步土地；承诺达成后，他显现宇宙身，以两步跨越天地，第三步由大力王以头承受。大力王失去统治，却因守诺和虔敬得到尊荣。",
+      "summary_en": "King Bali gains immense power through sacrifice and generosity. Vishnu appears as the dwarf Brahmin Vamana and asks for three steps of land, then expands to stride across earth and heaven; Bali offers his own head for the final step and loses rule while gaining honor for truthfulness and devotion.",
+      "participants": [
+        "侏儒化身",
+        "大力王",
+        "苏羯罗"
+      ],
+      "primary_sources": [
+        "《薄伽梵往世书》第8卷",
+        "《毗湿奴往世书》"
+      ],
+      "editorial_notes": ""
+    },
+    {
+      "id": "IND-S009",
+      "tradition": "印度",
+      "title_cn": "娑维德丽与死神的辩论",
+      "title_en": "Savitri and Yama",
+      "summary_cn": "娑维德丽明知萨底梵命数将尽仍选择与他成婚。丈夫死后，她一路跟随阎摩，以忠诚、智慧和层层递进的请求赢得多个恩赐，最终使阎摩不得不恢复萨底梵的生命。故事赞颂坚定、言辩与婚姻承诺。",
+      "summary_en": "Savitri knowingly marries Satyavan despite his approaching death. She follows Yama and wins successive boons through loyalty and intelligent argument until restoring Satyavan's life becomes necessary. The tale celebrates resolve, speech, and marital commitment.",
+      "participants": [
+        "娑维德丽",
+        "萨底梵",
+        "阎摩"
+      ],
+      "primary_sources": [
+        "《摩诃婆罗多·森林篇》"
+      ],
+      "editorial_notes": ""
+    },
+    {
+      "id": "IND-S010",
+      "tradition": "印度",
+      "title_cn": "那罗与达摩衍蒂",
+      "title_en": "Nala and Damayanti",
+      "summary_cn": "达摩衍蒂在选婿礼中认出被诸神模仿的那罗并选择他。后来迦梨影响那罗，使他在骰局中失去王国并离开妻子；两人在流亡、变形与考验后重逢，那罗凭驾车与骰术知识夺回王位。",
+      "summary_en": "At her svayamvara, Damayanti recognizes Nala even when gods imitate him and chooses him. Later Kali's influence helps ruin Nala through dice; after exile, disguise, and separation, the couple reunites and Nala regains his kingdom through mastered skills.",
+      "participants": [
+        "那罗",
+        "达摩衍蒂",
+        "迦梨 Kali",
+        "众神"
+      ],
+      "primary_sources": [
+        "《摩诃婆罗多·森林篇》"
+      ],
+      "editorial_notes": "此处 Kali 是人格化的争执／黑暗时代力量，不是女神 Kālī。"
+    },
+    {
+      "id": "IND-S011",
+      "tradition": "印度",
+      "title_cn": "骰子局与黑公主受辱",
+      "title_en": "The Dice Game and Draupadi's Humiliation",
+      "summary_cn": "坚战接受骰局挑战，在沙恭尼操纵的游戏中逐步失去财富、王国、兄弟、自身并押上黑公主。黑公主在大厅追问一个已经失去自身自由的人是否仍有权押注妻子。她的质问揭露王权、法律、亲族责任与沉默共犯的崩塌。",
+      "summary_en": "Yudhishthira accepts a dice challenge manipulated by Shakuni and loses wealth, kingdom, brothers, himself, and finally Draupadi. In the hall, Draupadi asks whether a man who has already lost himself retains the right to stake his wife, exposing the collapse of law, kingship, kinship, and responsible speech.",
+      "participants": [
+        "坚战",
+        "黑公主",
+        "沙恭尼",
+        "难敌",
+        "杜沙萨那",
+        "毗湿摩",
+        "持国"
+      ],
+      "primary_sources": [
+        "《摩诃婆罗多·大会篇》"
+      ],
+      "editorial_notes": "神迹保护衣物的具体表现随文本和后世传播而异。"
+    },
+    {
+      "id": "IND-S012",
+      "tradition": "印度",
+      "title_cn": "战场上的《薄伽梵歌》",
+      "title_en": "The Bhagavad Gita on the Battlefield",
+      "summary_cn": "大战开始前，阿周那看见双方亲族、导师和朋友，拒绝以杀戮换取王国。作为车夫的黑天从行动、知识、虔信、自我与宇宙形态等层面回应其危机。该篇不是简单鼓励战争，而是围绕责任、执著、行动后果与终极现实展开的多层对话。",
+      "summary_en": "Before battle, Arjuna sees relatives, teachers, and friends on both sides and refuses to purchase rule through slaughter. Krishna answers through teachings on action, knowledge, devotion, selfhood, and the cosmic form. The dialogue is not a simple endorsement of war but a layered inquiry into duty, attachment, consequence, and ultimate reality.",
+      "participants": [
+        "阿周那",
+        "黑天"
+      ],
+      "primary_sources": [
+        "《摩诃婆罗多·毗湿摩篇》中的《薄伽梵歌》18章"
+      ],
+      "editorial_notes": ""
+    },
+    {
+      "id": "GR-S001",
+      "tradition": "希腊",
+      "title_cn": "天空神的倾覆",
+      "title_en": "The Fall of Uranus",
+      "summary_cn": "乌拉诺斯将独眼巨人与百臂巨人压回盖亚体内，使大地痛苦。盖亚制造镰刀并召集子女反抗，只有克洛诺斯行动。他伏击并阉割父亲，天空与大地由此分离，但暴力继承也开启下一轮报复与王权更替。",
+      "summary_en": "Uranus forces the Cyclopes and Hundred-Handers back into Gaia, causing her pain. Gaia fashions a sickle, and Cronus alone acts, ambushing and castrating his father. Sky and earth separate, but violent succession begins another cycle of vengeance.",
+      "participants": [
+        "盖亚",
+        "乌拉诺斯",
+        "克洛诺斯",
+        "泰坦"
+      ],
+      "primary_sources": [
+        "赫西俄德《神谱》"
+      ],
+      "editorial_notes": ""
+    },
+    {
+      "id": "GR-S002",
+      "tradition": "希腊",
+      "title_cn": "克洛诺斯吞子与宙斯成长",
+      "title_en": "Cronus Swallows His Children",
+      "summary_cn": "克洛诺斯因预言害怕被子女推翻，把瑞亚所生的孩子逐一吞下。瑞亚藏起最小的宙斯，用包裹的石头替代。成年后的宙斯迫使克洛诺斯吐出兄姐，并释放被囚的独眼巨人和百臂巨人。",
+      "summary_en": "Fearing prophecy, Cronus swallows each child born by Rhea. She hides the youngest, Zeus, and substitutes a wrapped stone. Grown Zeus forces Cronus to disgorge his siblings and frees the imprisoned Cyclopes and Hundred-Handers.",
+      "participants": [
+        "克洛诺斯",
+        "瑞亚",
+        "宙斯",
+        "第一代奥林匹斯六神"
+      ],
+      "primary_sources": [
+        "赫西俄德《神谱》",
+        "阿波罗多洛斯《书库》"
+      ],
+      "editorial_notes": "宙斯童年养育传统有多种地方版本。"
+    },
+    {
+      "id": "GR-S003",
+      "tradition": "希腊",
+      "title_cn": "泰坦战争",
+      "title_en": "The Titanomachy",
+      "summary_cn": "宙斯与兄姐同克洛诺斯及泰坦争夺宇宙统治，战争持续十年。盖亚建议释放百臂巨人，独眼巨人则为宙斯、波塞冬和哈得斯提供雷霆、三叉戟与隐形盔。泰坦战败后被囚于塔耳塔罗斯，新一代神权确立。",
+      "summary_en": "Zeus and his siblings fight Cronus and the Titans for cosmic rule over ten years. Gaia advises freeing the Hundred-Handers, while the Cyclopes give thunderbolt, trident, and helmet to Zeus, Poseidon, and Hades. The defeated Titans are confined in Tartarus and a new order is established.",
+      "participants": [
+        "宙斯",
+        "克洛诺斯",
+        "奥林匹斯神",
+        "泰坦",
+        "独眼巨人",
+        "百臂巨人"
+      ],
+      "primary_sources": [
+        "赫西俄德《神谱》"
+      ],
+      "editorial_notes": "并非所有泰坦都明确站在克洛诺斯一方。"
+    },
+    {
+      "id": "GR-S004",
+      "tradition": "希腊",
+      "title_cn": "普罗米修斯、火与潘多拉",
+      "title_en": "Prometheus, Fire, and Pandora",
+      "summary_cn": "普罗米修斯在祭肉分配中欺骗宙斯，又为人类盗取火种。宙斯以锁缚和鹰啄肝脏惩罚他，并命诸神塑造潘多拉，把装满灾祸的容器带入人类生活。故事讨论技术、祭祀、性别、劳动与人类有限性。",
+      "summary_en": "Prometheus deceives Zeus over sacrificial portions and steals fire for humanity. Zeus binds him beneath an eagle's torment and has the gods fashion Pandora, whose vessel introduces afflictions into human life. The cycle reflects on technology, sacrifice, gender, labor, and mortal limits.",
+      "participants": [
+        "普罗米修斯",
+        "宙斯",
+        "潘多拉",
+        "厄庇米修斯"
+      ],
+      "primary_sources": [
+        "赫西俄德《神谱》《工作与时日》"
+      ],
+      "editorial_notes": "原文是容器 pithos，不是小盒子。"
+    },
+    {
+      "id": "GR-S005",
+      "tradition": "希腊",
+      "title_cn": "得墨忒耳与珀耳塞福涅",
+      "title_en": "Demeter and Persephone",
+      "summary_cn": "哈得斯带走珀耳塞福涅后，得墨忒耳停止让大地生长，并在寻找女儿的过程中来到厄琉西斯。宙斯最终调停，但珀耳塞福涅吃下冥界食物，必须在地下与母亲之间周期往返。故事关联谷物、失去、母女关系与厄琉西斯秘仪。",
+      "summary_en": "After Hades takes Persephone, Demeter halts the earth's growth and wanders to Eleusis. Zeus mediates, but because Persephone eats food in the underworld she must move cyclically between below and her mother. The myth connects grain, loss, mother-daughter bonds, and Eleusinian mystery.",
+      "participants": [
+        "得墨忒耳",
+        "珀耳塞福涅",
+        "哈得斯",
+        "赫卡忒",
+        "赫耳墨斯"
+      ],
+      "primary_sources": [
+        "《荷马颂歌·致得墨忒耳》"
+      ],
+      "editorial_notes": "石榴籽数量因版本而异。"
+    },
+    {
+      "id": "GR-S006",
+      "tradition": "希腊",
+      "title_cn": "珀耳修斯与美杜莎",
+      "title_en": "Perseus and Medusa",
+      "summary_cn": "为完成波吕得克忒斯的危险要求，珀耳修斯得到雅典娜与赫耳墨斯帮助，借反光盾面避开美杜莎的目光并斩下其首。返程中他救出安德洛墨达，美杜莎之首后来成为雅典娜的护身标志。",
+      "summary_en": "To meet Polydectes' deadly demand, Perseus receives aid from Athena and Hermes, using a reflective shield to avoid Medusa's gaze and behead her. On the return he rescues Andromeda, and the Gorgon's head becomes Athena's protective emblem.",
+      "participants": [
+        "珀耳修斯",
+        "美杜莎",
+        "雅典娜",
+        "赫耳墨斯",
+        "安德洛墨达"
+      ],
+      "primary_sources": [
+        "赫西俄德《神谱》",
+        "阿波罗多洛斯《书库》",
+        "奥维德后世版本"
+      ],
+      "editorial_notes": "美杜莎被波塞冬侵犯并受雅典娜惩罚的版本主要来自奥维德。"
+    },
+    {
+      "id": "GR-S007",
+      "tradition": "希腊",
+      "title_cn": "伊阿宋与金羊毛",
+      "title_en": "Jason and the Golden Fleece",
+      "summary_cn": "伊阿宋召集阿尔戈英雄前往科尔喀斯夺取金羊毛。美狄亚因爱与神力帮助他完成驭火牛、播龙牙和制服守龙等任务，并背叛父家。英雄成功返乡，却在王权与婚姻背叛中走向悲剧。",
+      "summary_en": "Jason gathers the Argonauts to seize the Golden Fleece in Colchis. Medea uses love, magic, and betrayal of her household to help him master fire-breathing bulls, dragon-seed warriors, and the guardian serpent. Their success turns tragic through kingship and marital betrayal.",
+      "participants": [
+        "伊阿宋",
+        "美狄亚",
+        "阿尔戈英雄",
+        "埃厄忒斯"
+      ],
+      "primary_sources": [
+        "阿波罗尼奥斯《阿尔戈英雄纪》",
+        "欧里庇得斯《美狄亚》"
+      ],
+      "editorial_notes": "美狄亚杀弟的方式与返程路线有多版本。"
+    },
+    {
+      "id": "GR-S008",
+      "tradition": "希腊",
+      "title_cn": "忒修斯与弥诺陶洛斯",
+      "title_en": "Theseus and the Minotaur",
+      "summary_cn": "雅典定期向克里特送出青年作为迷宫牺牲。忒修斯自愿前往，在阿里阿德涅提供线团或导航方法后杀死弥诺陶洛斯并逃出迷宫。返航时他忘记更换船帆，父亲埃勾斯误以为他死去而投海。",
+      "summary_en": "Athens sends youths to Crete as victims for the labyrinth. Theseus volunteers, kills the Minotaur with Ariadne's guidance, and escapes, but forgets to change the returning sail; his father Aegeus believes him dead and throws himself into the sea.",
+      "participants": [
+        "忒修斯",
+        "阿里阿德涅",
+        "弥诺陶洛斯",
+        "米诺斯",
+        "埃勾斯"
+      ],
+      "primary_sources": [
+        "阿波罗多洛斯《书库》",
+        "普鲁塔克《忒修斯传》等"
+      ],
+      "editorial_notes": "阿里阿德涅被遗弃或由狄俄尼索斯带走的版本不同。"
+    },
+    {
+      "id": "GR-S009",
+      "tradition": "希腊",
+      "title_cn": "底比斯王族的诅咒",
+      "title_en": "The Curse of the House of Thebes",
+      "summary_cn": "拉伊俄斯试图逃避“被儿子杀死”的预言，却使婴儿俄狄浦斯被遗弃。成年后的俄狄浦斯在不知情中杀父娶母，真相揭露后家族继续分裂，其子争夺底比斯并同归于尽，安提戈涅又因埋葬兄长对抗国家命令。",
+      "summary_en": "Laius tries to evade prophecy by exposing Oedipus, yet the grown son unknowingly kills his father and marries his mother. Discovery does not end the curse: his sons destroy each other over Thebes, and Antigone confronts the state over burial duty.",
+      "participants": [
+        "拉伊俄斯",
+        "俄狄浦斯",
+        "伊俄卡斯忒",
+        "安提戈涅",
+        "厄忒俄克勒斯",
+        "波吕涅刻斯"
+      ],
+      "primary_sources": [
+        "索福克勒斯底比斯剧",
+        "埃斯库罗斯《七将攻底比斯》",
+        "其他史诗残篇传统"
+      ],
+      "editorial_notes": "不存在一套由单一作者写成的完整连续‘底比斯正史’。"
+    },
+    {
+      "id": "GR-S010",
+      "tradition": "希腊",
+      "title_cn": "阿特柔斯家族复仇链",
+      "title_en": "The Vengeance of the House of Atreus",
+      "summary_cn": "坦塔罗斯与珀罗普斯的罪责延伸到阿特柔斯和梯厄斯忒斯的兄弟相残。阿伽门农献祭或失去伊菲革涅亚，返乡后被克吕泰墨涅斯特拉杀死；俄瑞斯忒斯复仇弑母，最终由雅典法庭审判，血亲复仇被转化为城邦司法。",
+      "summary_en": "Crimes from Tantalus and Pelops extend into the feud of Atreus and Thyestes. Agamemnon loses or sacrifices Iphigenia and is murdered on returning home; Orestes avenges him through matricide, and an Athenian trial transforms blood vengeance into civic justice.",
+      "participants": [
+        "坦塔罗斯",
+        "珀罗普斯",
+        "阿特柔斯",
+        "阿伽门农",
+        "克吕泰墨涅斯特拉",
+        "俄瑞斯忒斯",
+        "厄里倪厄斯",
+        "雅典娜"
+      ],
+      "primary_sources": [
+        "埃斯库罗斯《俄瑞斯忒亚》",
+        "欧里庇得斯与索福克勒斯相关剧作"
+      ],
+      "editorial_notes": ""
+    },
+    {
+      "id": "GR-S011",
+      "tradition": "希腊",
+      "title_cn": "阿喀琉斯之怒",
+      "title_en": "The Wrath of Achilles",
+      "summary_cn": "阿伽门农夺走布里塞伊斯后，阿喀琉斯退出战斗，使希腊军受挫。帕特洛克罗斯穿其盔甲出战并被赫克托耳杀死，阿喀琉斯因悲痛重返战场、杀死赫克托耳。史诗在普里阿摩斯赎回儿子遗体时，以共同哀痛暂时中止仇恨。",
+      "summary_en": "After Agamemnon takes Briseis, Achilles withdraws and the Greeks suffer. Patroclus fights in his armor and is killed by Hector, drawing Achilles back to kill Hector. The epic closes its central movement when Priam ransoms his son's body and shared grief briefly interrupts hatred.",
+      "participants": [
+        "阿喀琉斯",
+        "阿伽门农",
+        "帕特洛克罗斯",
+        "赫克托耳",
+        "普里阿摩斯"
+      ],
+      "primary_sources": [
+        "荷马《伊利亚特》"
+      ],
+      "editorial_notes": "《伊利亚特》不叙述木马与阿喀琉斯之死。"
+    },
+    {
+      "id": "GR-S012",
+      "tradition": "希腊",
+      "title_cn": "奥德修斯返乡",
+      "title_en": "The Return of Odysseus",
+      "summary_cn": "特洛伊战争后，奥德修斯因海上冒险、神祇冲突和自身选择漂泊十年。伊塔刻的求婚者消耗家产并逼迫佩涅洛佩再婚；奥德修斯隐姓归来，与特勒马科斯合作惩罚求婚者，随后通过婚床秘密与妻子确认身份。",
+      "summary_en": "After Troy, Odysseus wanders for ten years through maritime danger, divine conflict, and his own choices. Suitors consume his estate and pressure Penelope; returning in disguise, he joins Telemachus to defeat them and is recognized by the secret of the marriage bed.",
+      "participants": [
+        "奥德修斯",
+        "佩涅洛佩",
+        "特勒马科斯",
+        "雅典娜",
+        "波塞冬",
+        "求婚者"
+      ],
+      "primary_sources": [
+        "荷马《奥德赛》"
+      ],
+      "editorial_notes": ""
+    },
+    {
+      "id": "ROM-S001",
+      "tradition": "罗马",
+      "title_cn": "埃涅阿斯逃离特洛伊",
+      "title_en": "Aeneas Escapes Troy",
+      "summary_cn": "特洛伊陷落时，埃涅阿斯背负年迈父亲安喀塞斯，牵着儿子阿斯卡尼乌斯，并带走家神与圣物。妻子克瑞乌萨在混乱中失散，其幽灵预告他将在西方建立新的家园。家庭责任、神命与失去共同开启罗马祖先的旅程。",
+      "summary_en": "As Troy falls, Aeneas carries his aged father Anchises, leads his son Ascanius, and preserves household gods and sacred objects. His wife Creusa is lost, and her shade foretells a new western home. Family duty, divine mission, and loss launch Rome's ancestral journey.",
+      "participants": [
+        "埃涅阿斯",
+        "安喀塞斯",
+        "阿斯卡尼乌斯",
+        "克瑞乌萨",
+        "佩纳忒斯"
+      ],
+      "primary_sources": [
+        "维吉尔《埃涅阿斯纪》第2卷"
+      ],
+      "editorial_notes": ""
+    },
+    {
+      "id": "ROM-S002",
+      "tradition": "罗马",
+      "title_cn": "狄多与埃涅阿斯",
+      "title_en": "Dido and Aeneas",
+      "summary_cn": "埃涅阿斯漂流至迦太基，女王狄多接纳特洛伊人并与他相爱。朱庇特派墨丘利提醒埃涅阿斯前往意大利的使命，他秘密准备离开；狄多在绝望与愤怒中自尽，并诅咒两族敌对。私人爱情被国家命运牺牲。",
+      "summary_en": "Aeneas reaches Carthage, where Queen Dido welcomes the Trojans and falls in love with him. Mercury recalls Aeneas to his Italian mission; he prepares to leave, and Dido dies in despair and rage, cursing future enmity. Private love is sacrificed to imperial destiny.",
+      "participants": [
+        "狄多",
+        "埃涅阿斯",
+        "朱诺",
+        "维纳斯",
+        "墨丘利"
+      ],
+      "primary_sources": [
+        "维吉尔《埃涅阿斯纪》第1、4卷"
+      ],
+      "editorial_notes": "狄多的更早建城传说与维吉尔爱情叙事需要区分。"
+    },
+    {
+      "id": "ROM-S003",
+      "tradition": "罗马",
+      "title_cn": "埃涅阿斯下冥界",
+      "title_en": "Aeneas in the Underworld",
+      "summary_cn": "在库迈女先知指引下，埃涅阿斯持金枝进入冥界，见到未葬者、受罚者、狄多与阵亡同伴，最终在极乐之地见到父亲安喀塞斯。父亲向他展示未来罗马英雄，使亡者世界成为帝国历史的预告场。",
+      "summary_en": "Guided by the Sibyl and carrying the Golden Bough, Aeneas enters the underworld, meeting the unburied, the punished, Dido, and fallen companions before reaching Anchises. His father reveals future Roman heroes, turning the realm of the dead into a vision of imperial history.",
+      "participants": [
+        "埃涅阿斯",
+        "库迈女先知",
+        "卡戎",
+        "安喀塞斯",
+        "狄多"
+      ],
+      "primary_sources": [
+        "维吉尔《埃涅阿斯纪》第6卷"
+      ],
+      "editorial_notes": ""
+    },
+    {
+      "id": "ROM-S004",
+      "tradition": "罗马",
+      "title_cn": "图尔努斯之死",
+      "title_en": "The Death of Turnus",
+      "summary_cn": "拉丁战争末尾，埃涅阿斯与图尔努斯单独决斗。图尔努斯战败并请求怜悯，埃涅阿斯一度犹豫，却看见他从帕拉斯身上夺走的腰带，遂以复仇之怒将其杀死。史诗在使命、正义与暴力之间留下未完全解决的张力。",
+      "summary_en": "At the end of the Latin war, Aeneas defeats Turnus in single combat. He hesitates at the plea for mercy, but seeing the belt taken from Pallas, kills Turnus in vengeful rage. The epic ends with unresolved tension among mission, justice, and violence.",
+      "participants": [
+        "埃涅阿斯",
+        "图尔努斯",
+        "帕拉斯"
+      ],
+      "primary_sources": [
+        "维吉尔《埃涅阿斯纪》第12卷"
+      ],
+      "editorial_notes": "不要把结尾处理成毫无道德张力的胜利庆典。"
+    },
+    {
+      "id": "ROM-S005",
+      "tradition": "罗马",
+      "title_cn": "罗慕路斯与雷穆斯",
+      "title_en": "Romulus and Remus",
+      "summary_cn": "孪生兄弟被弃于台伯河边，获母狼哺育并由牧人家庭养大。成年后他们推翻阿穆利乌斯、恢复外祖父努米托尔，却因建城地点、鸟占优先权和城墙边界发生冲突，雷穆斯死亡，罗慕路斯以自身之名建立罗马。",
+      "summary_en": "The exposed twins are nursed by a she-wolf and raised by shepherds. They overthrow Amulius and restore Numitor, but disputes over site, augury, and the sacred wall end in Remus's death, after which Romulus founds Rome in his own name.",
+      "participants": [
+        "罗慕路斯",
+        "雷穆斯",
+        "瑞亚·西尔维娅",
+        "阿穆利乌斯",
+        "努米托尔"
+      ],
+      "primary_sources": [
+        "李维《罗马史》第1卷",
+        "普鲁塔克《罗慕路斯传》"
+      ],
+      "editorial_notes": "雷穆斯具体死因设置多版本标签。"
+    },
+    {
+      "id": "ROM-S006",
+      "tradition": "罗马",
+      "title_cn": "萨宾妇女与共同城邦",
+      "title_en": "The Sabine Women and a Shared City",
+      "summary_cn": "新建罗马缺少妇女，罗慕路斯在节庆中让罗马人夺走萨宾女性。萨宾人随后开战，女性们在战场之间介入，拒绝父亲与丈夫互相毁灭，最终促成两群体合并与共同统治。页面必须同时呈现暴力起点与女性调停，而非浪漫化“抢婚”。",
+      "summary_en": "The new city lacks women, and Romans seize Sabine women during a festival. When Sabines wage war, the women intervene between fathers and husbands, preventing mutual destruction and enabling political union. The violent beginning and women's mediation must both be shown, without romanticizing abduction.",
+      "participants": [
+        "罗慕路斯",
+        "萨宾妇女",
+        "提图斯·塔提乌斯",
+        "赫西莉娅"
+      ],
+      "primary_sources": [
+        "李维《罗马史》1.9–13",
+        "普鲁塔克《罗慕路斯传》"
+      ],
+      "editorial_notes": ""
+    },
+    {
+      "id": "ROM-S007",
+      "tradition": "罗马",
+      "title_cn": "塔尔佩娅的背叛",
+      "title_en": "The Betrayal of Tarpeia",
+      "summary_cn": "守卫卡庇托利欧的塔尔佩娅向萨宾人索要“左臂所戴之物”，可能指金镯，也可能暗含盾牌。萨宾人进入后以盾压死她，使其名字与背叛者被抛下的塔尔佩岩联系。故事存在贪婪、诱敌与误解等多个版本。",
+      "summary_en": "Tarpeia asks the Sabines for what they wear on their left arms, perhaps gold bracelets or, fatally, shields. After entry they crush her beneath shields, linking her name to the Tarpeian Rock. Ancient versions vary between greed, stratagem, and misunderstanding.",
+      "participants": [
+        "塔尔佩娅",
+        "提图斯·塔提乌斯",
+        "萨宾军"
+      ],
+      "primary_sources": [
+        "李维《罗马史》1.11",
+        "普鲁塔克《罗慕路斯传》",
+        "普罗佩提乌斯等"
+      ],
+      "editorial_notes": "必须保留版本差异。"
+    },
+    {
+      "id": "ROM-S008",
+      "tradition": "罗马",
+      "title_cn": "努马与埃革里娅",
+      "title_en": "Numa and Egeria",
+      "summary_cn": "继罗慕路斯之后，努马以和平、祭司制度和历法秩序塑造罗马。传统说他在圣林与宁芙埃革里娅会面，从她处获得宗教指导。叙事以神圣顾问解释制度权威，也塑造武力建城与礼仪治国的对照。",
+      "summary_en": "After Romulus, Numa shapes Rome through peace, priesthoods, and calendrical order. Tradition says he meets the nymph Egeria in a sacred grove and receives religious guidance, grounding institutions in divine counsel and contrasting martial foundation with ritual governance.",
+      "participants": [
+        "努马",
+        "埃革里娅",
+        "罗马祭司团"
+      ],
+      "primary_sources": [
+        "李维《罗马史》第1卷",
+        "普鲁塔克《努马传》"
+      ],
+      "editorial_notes": ""
+    },
+    {
+      "id": "ROM-S009",
+      "tradition": "罗马",
+      "title_cn": "霍拉提乌斯兄弟决斗",
+      "title_en": "The Duel of the Horatii",
+      "summary_cn": "罗马与阿尔巴为避免全面战争，各派三兄弟决斗。罗马的三位霍拉提乌斯中只有一人存活，他假装逃跑，使受伤程度不同的对手分散后逐一击杀。返城时他又杀死哀悼未婚夫的妹妹，引发关于国家胜利与家庭罪责的审判。",
+      "summary_en": "Rome and Alba avoid full war by sending triplets to duel. One Horatius survives by feigned flight and defeats the wounded opponents separately, but on returning kills his sister for mourning her enemy fiancé, prompting judgment over civic victory and familial guilt.",
+      "participants": [
+        "霍拉提乌斯兄弟",
+        "库里阿提乌斯兄弟",
+        "霍拉提娅"
+      ],
+      "primary_sources": [
+        "李维《罗马史》1.24–26"
+      ],
+      "editorial_notes": ""
+    },
+    {
+      "id": "ROM-S010",
+      "tradition": "罗马",
+      "title_cn": "卢克蕾提娅与王政终结",
+      "title_en": "Lucretia and the End of Kingship",
+      "summary_cn": "塞克斯图斯·塔克文以武力与名誉威胁侵犯卢克蕾提娅。她召集亲属说明真相后自尽，布鲁图斯举起匕首号召驱逐塔克文王族。故事成为罗马共和国道德起源的一部分，但网页应把责任明确放在施害者与权力结构上。",
+      "summary_en": "Sextus Tarquinius rapes Lucretia through force and threats to her honor. After testifying before her family she dies, and Brutus raises the dagger to expel the Tarquin dynasty. The story becomes a moral foundation of the Republic, but responsibility must remain with the perpetrator and power structure.",
+      "participants": [
+        "卢克蕾提娅",
+        "塞克斯图斯·塔克文",
+        "布鲁图斯",
+        "科拉提努斯"
+      ],
+      "primary_sources": [
+        "李维《罗马史》1.57–60",
+        "奥维德《岁时记》第2卷"
+      ],
+      "editorial_notes": ""
+    },
+    {
+      "id": "ROM-S011",
+      "tradition": "罗马",
+      "title_cn": "罗慕路斯神化为奎里努斯",
+      "title_en": "Romulus Becomes Quirinus",
+      "summary_cn": "罗慕路斯在暴风或政治集会中突然消失，有人怀疑元老将他杀害，也有传统称他被带往天上。随后他以神奎里努斯身份向罗马人显现，建城者由王转化为国家共同体的守护神。",
+      "summary_en": "Romulus disappears during a storm or public assembly, provoking suspicion that senators killed him, while another tradition says he was taken to heaven. He then appears as the god Quirinus, transforming the founder-king into a guardian of the Roman civic body.",
+      "participants": [
+        "罗慕路斯",
+        "奎里努斯",
+        "普罗库卢斯·尤利乌斯"
+      ],
+      "primary_sources": [
+        "李维《罗马史》1.16",
+        "普鲁塔克《罗慕路斯传》",
+        "奥维德《岁时记》"
+      ],
+      "editorial_notes": "保留政治谋杀与神化两套解释。"
+    },
+    {
+      "id": "ROM-S012",
+      "tradition": "罗马",
+      "title_cn": "萨图尔纳利亚与黄金时代",
+      "title_en": "Saturnalia and the Golden Age",
+      "summary_cn": "罗马人在萨图尔纳利亚祭中以宴饮、礼物、游戏和暂时角色倒置纪念萨图尔努斯。后世文学把他的统治描述为无私有界限和强制劳作的黄金时代。节庆不是简单的现代狂欢节，而是受仪式时间限制的社会秩序倒置。",
+      "summary_en": "Romans honor Saturn through feasting, gifts, games, and temporary role reversal during Saturnalia. Literature remembers his reign as a Golden Age before harsh labor and property boundaries. The festival is a ritually bounded inversion, not simply a modern carnival.",
+      "participants": [
+        "萨图尔努斯",
+        "奥普斯",
+        "罗马社会"
+      ],
+      "primary_sources": [
+        "李维与罗马宗教材料",
+        "奥维德《岁时记》",
+        "维吉尔相关诗歌"
+      ],
+      "editorial_notes": ""
+    },
+    {
+      "id": "NOR-S001",
+      "tradition": "北欧",
+      "title_cn": "冰火之间的创世",
+      "title_en": "Creation Between Ice and Fire",
+      "summary_cn": "原初时没有海岸、大地与天空，只有金伦加鸿沟。尼福尔海姆的冰霜与穆斯贝尔海姆的热力在鸿沟中相遇，融滴形成尤弥尔和滋养他的神牛欧德姆布拉。创世不是从绝对虚无开始，而从相反力量的接触展开。",
+      "summary_en": "At the beginning there is no shore, earth, or sky, only Ginnungagap. Frost from Niflheim meets heat from Muspelheim, and the melting drops form Ymir and the nourishing cow Audhumla. Creation unfolds from contact between opposing forces rather than absolute nothingness.",
+      "participants": [
+        "金伦加鸿沟",
+        "尼福尔海姆",
+        "穆斯贝尔海姆",
+        "尤弥尔",
+        "欧德姆布拉"
+      ],
+      "primary_sources": [
+        "《诗体埃达·女先知的预言》《瓦夫苏鲁特尼尔之歌》",
+        "《散文埃达·欺骗古鲁菲》"
+      ],
+      "editorial_notes": ""
+    },
+    {
+      "id": "NOR-S002",
+      "tradition": "北欧",
+      "title_cn": "尤弥尔之死与世界形成",
+      "title_en": "The Death of Ymir and the Making of the World",
+      "summary_cn": "奥丁、维利和维杀死尤弥尔，其血淹死大多数霜巨人。三兄弟以肉造大地、血造海、骨造山、头骨造天空，并以眉毛围成米德加尔特。世界秩序由始祖身体被拆解而成，也留下巨人与诸神长期敌对的基础。",
+      "summary_en": "Odin, Vili, and Ve kill Ymir, whose blood drowns most frost giants. They make earth from flesh, sea from blood, mountains from bone, sky from skull, and Midgard from brows. Ordered space emerges through dismemberment, grounding the enduring conflict with giants.",
+      "participants": [
+        "尤弥尔",
+        "奥丁",
+        "维利",
+        "维",
+        "贝格尔米尔"
+      ],
+      "primary_sources": [
+        "《诗体埃达·瓦夫苏鲁特尼尔之歌》",
+        "《散文埃达·欺骗古鲁菲》"
+      ],
+      "editorial_notes": ""
+    },
+    {
+      "id": "NOR-S003",
+      "tradition": "北欧",
+      "title_cn": "阿萨—华纳神族战争",
+      "title_en": "The Aesir-Vanir War",
+      "summary_cn": "阿萨与华纳神族发生最早的神族战争，原因在诗歌中与古尔维格遭受焚烧却反复复生相关。双方无法彻底取胜，最终交换人质并和解；尼约德、弗雷、芙蕾雅进入阿萨神族，克瓦希尔则象征双方共同智慧。",
+      "summary_en": "The earliest divine war pits Aesir against Vanir, with poetic memory linking it to Gullveig's repeated burning and survival. Neither side wins decisively, so they exchange hostages and reconcile; Njord, Freyr, and Freyja join the Aesir, and Kvasir embodies shared wisdom.",
+      "participants": [
+        "阿萨神族",
+        "华纳神族",
+        "古尔维格",
+        "尼约德",
+        "弗雷",
+        "芙蕾雅",
+        "克瓦希尔"
+      ],
+      "primary_sources": [
+        "《诗体埃达·女先知的预言》",
+        "《散文埃达·诗语法》",
+        "《英格林家族萨迦》"
+      ],
+      "editorial_notes": "战争起因与具体过程无法由单一文本完全还原。"
+    },
+    {
+      "id": "NOR-S004",
+      "tradition": "北欧",
+      "title_cn": "诗歌蜜酒",
+      "title_en": "The Mead of Poetry",
+      "summary_cn": "矮人杀死克瓦希尔，以其血和蜂蜜酿成使饮者成为诗人或智者的蜜酒。巨人苏通夺得蜜酒并交给女儿贡萝德看守；奥丁以计谋和变形饮尽蜜酒，化鹰逃回诸神处，途中少量漏出的酒成为拙劣诗人的份额。",
+      "summary_en": "Dwarfs kill Kvasir and mix his blood with honey into a mead granting poetry and wisdom. The giant Suttung acquires it and sets Gunnlod to guard it; Odin wins and drinks the mead, escapes as an eagle, and spills a lesser portion said to account for bad poets.",
+      "participants": [
+        "克瓦希尔",
+        "菲亚拉尔与加拉尔",
+        "苏通",
+        "贡萝德",
+        "奥丁"
+      ],
+      "primary_sources": [
+        "《散文埃达·诗语法》",
+        "《诗体埃达·高人的箴言》相关段落"
+      ],
+      "editorial_notes": "奥丁与贡萝德关系涉及欺骗与性权力，不宜只写成浪漫冒险。"
+    },
+    {
+      "id": "NOR-S005",
+      "tradition": "北欧",
+      "title_cn": "城墙建造者与斯雷普尼尔",
+      "title_en": "The Wall Builder and Sleipnir",
+      "summary_cn": "一名建造者承诺在限定时间内为诸神建成堡墙，报酬是芙蕾雅、太阳和月亮。洛基说服诸神允许其使用雄马斯瓦迪尔法利，工程因此几乎按期完成；洛基化为母马引开雄马，后来生下八足马斯雷普尼尔。索尔最终杀死建造者。",
+      "summary_en": "A builder offers to fortify the gods' home within a deadline for Freyja, sun, and moon. Loki persuades the gods to allow his stallion Svadilfari, making success likely; Loki becomes a mare to lure the horse away and later bears Sleipnir, while Thor kills the builder.",
+      "participants": [
+        "洛基",
+        "建造者",
+        "斯瓦迪尔法利",
+        "斯雷普尼尔",
+        "索尔",
+        "芙蕾雅"
+      ],
+      "primary_sources": [
+        "《散文埃达·欺骗古鲁菲》"
+      ],
+      "editorial_notes": "建造者的巨人身份在叙事后段显露。"
+    },
+    {
+      "id": "NOR-S006",
+      "tradition": "北欧",
+      "title_cn": "伊登与青春苹果",
+      "title_en": "Idunn and the Apples of Youth",
+      "summary_cn": "洛基在夏基胁迫下诱使伊登带着苹果离开阿斯加德，夏基化鹰将她掳走。诸神迅速衰老，逼迫洛基补救；他借芙蕾雅的鹰衣把伊登变成坚果带回，诸神点火杀死追来的夏基。",
+      "summary_en": "Under Thjazi's coercion, Loki lures Idunn and her apples outside Asgard, where the giant carries her away as an eagle. The gods age and force Loki to repair the damage; borrowing Freyja's falcon cloak, he returns Idunn in nut form and the gods kill the pursuing Thjazi.",
+      "participants": [
+        "伊登",
+        "洛基",
+        "夏基",
+        "芙蕾雅",
+        "阿萨神族"
+      ],
+      "primary_sources": [
+        "《散文埃达·诗语法》"
+      ],
+      "editorial_notes": "主要来源是散文埃达及吟游诗歌引文。"
+    },
+    {
+      "id": "NOR-S007",
+      "tradition": "北欧",
+      "title_cn": "索尔失锤",
+      "title_en": "The Theft of Thor's Hammer",
+      "summary_cn": "巨人索列姆偷走雷神之锤，要求以芙蕾雅作为归还条件。诸神让索尔穿上新娘服装、洛基扮作侍女前往婚宴。索尔在锤被放到“新娘”膝上祝福婚姻时夺回武器，击杀巨人。诗歌通过性别伪装和夸张食量制造喜剧。",
+      "summary_en": "The giant Thrym steals Thor's hammer and demands Freyja in exchange. Thor dresses as the bride and Loki as attendant; when the hammer is placed on the bride's lap to bless the marriage, Thor seizes it and kills the giants. Gender disguise and exaggerated appetite drive the poem's comedy.",
+      "participants": [
+        "索尔",
+        "洛基",
+        "索列姆",
+        "芙蕾雅",
+        "海姆达尔"
+      ],
+      "primary_sources": [
+        "《诗体埃达·索列姆之歌》"
+      ],
+      "editorial_notes": "不要把喜剧性误写为后世儿童改编。"
+    },
+    {
+      "id": "NOR-S008",
+      "tradition": "北欧",
+      "title_cn": "索尔钓取世界蛇",
+      "title_en": "Thor Fishes for the World Serpent",
+      "summary_cn": "索尔与巨人希米尔出海，以牛头作饵钓起耶梦加得。索尔举锤准备击杀世界蛇，希米尔因恐惧割断钓线；蛇沉回海中。部分诗歌暗示索尔可能击中蛇，而斯诺里强调它逃脱，预留诸神黄昏的最终对决。",
+      "summary_en": "Thor goes fishing with the giant Hymir, using an ox head to hook Jormungandr. As Thor raises his hammer, Hymir cuts the line in fear and the serpent sinks. Some poetry suggests a blow may land, while Snorri preserves the serpent for their final Ragnarok encounter.",
+      "participants": [
+        "索尔",
+        "希米尔",
+        "耶梦加得"
+      ],
+      "primary_sources": [
+        "《诗体埃达·希米尔之歌》",
+        "《散文埃达·欺骗古鲁菲》",
+        "早期图像材料"
+      ],
+      "editorial_notes": "明确标注版本差异。"
+    },
+    {
+      "id": "NOR-S009",
+      "tradition": "北欧",
+      "title_cn": "乌特迦·洛基的幻术试炼",
+      "title_en": "The Illusions of Utgarda-Loki",
+      "summary_cn": "索尔、洛基与同伴来到乌特迦，参加吃食、赛跑、饮酒、举猫和摔跤等比赛，却全部失败。离开时城主揭示对手其实是野火、思想、海洋、世界蛇与衰老；索尔虽未获胜，却展现足以撼动宇宙力量的能力。",
+      "summary_en": "Thor, Loki, and companions fail contests of eating, racing, drinking, lifting a cat, and wrestling. On departure, the ruler reveals their opponents as wildfire, thought, the ocean, the world serpent, and old age; the failures nevertheless show power capable of disturbing cosmic forces.",
+      "participants": [
+        "索尔",
+        "洛基",
+        "提亚尔菲",
+        "乌特迦·洛基",
+        "埃利"
+      ],
+      "primary_sources": [
+        "《散文埃达·欺骗古鲁菲》"
+      ],
+      "editorial_notes": "乌特迦·洛基与被缚的神洛基不是同一人物。"
+    },
+    {
+      "id": "NOR-S010",
+      "tradition": "北欧",
+      "title_cn": "巴德尔之死",
+      "title_en": "The Death of Baldr",
+      "summary_cn": "巴德尔与弗丽嘉梦见死亡。弗丽嘉让万物发誓不伤害儿子，却忽略了槲寄生；诸神以向巴德尔投掷武器为游戏，洛基将槲寄生交给盲神霍德尔，导致巴德尔死亡。赫尔同意若万物都哭泣便释放他，但索克拒绝。",
+      "summary_en": "Baldr and Frigg dream of death. Frigg secures oaths from all things except mistletoe; while the gods play at throwing weapons harmlessly, Loki gives mistletoe to blind Hodr and Baldr dies. Hel offers release if all things weep, but Thokk refuses.",
+      "participants": [
+        "巴德尔",
+        "弗丽嘉",
+        "霍德尔",
+        "洛基",
+        "赫尔",
+        "赫尔莫德",
+        "索克"
+      ],
+      "primary_sources": [
+        "《诗体埃达·巴德尔之梦》",
+        "《散文埃达·欺骗古鲁菲》第49章"
+      ],
+      "editorial_notes": "与萨克索版本分开呈现。"
+    },
+    {
+      "id": "NOR-S011",
+      "tradition": "北欧",
+      "title_cn": "洛基的惩罚",
+      "title_en": "The Binding of Loki",
+      "summary_cn": "巴德尔之死与诸神宴会冲突之后，洛基逃亡并化为鲑鱼，却被诸神捕获。其子纳尔维被杀或化狼撕裂兄弟，诸神以肠缚住洛基，并悬毒蛇滴毒；西格恩持盆接毒，离开倒盆时毒液使洛基挣扎，引发地震。",
+      "summary_en": "After Baldr's death and the feast conflict, Loki flees as a salmon but is caught. His son Narfi is killed or torn by a transformed brother, and Loki is bound with entrails beneath dripping venom; Sigyn catches it in a bowl, and his convulsions when she empties it cause earthquakes.",
+      "participants": [
+        "洛基",
+        "西格恩",
+        "纳尔维",
+        "瓦利／纳利",
+        "斯卡蒂",
+        "诸神"
+      ],
+      "primary_sources": [
+        "《诗体埃达·洛基的争辩》散文结尾",
+        "《散文埃达·欺骗古鲁菲》"
+      ],
+      "editorial_notes": "洛基诸子的姓名和变形过程在文本中有差异。"
+    },
+    {
+      "id": "NOR-S012",
+      "tradition": "北欧",
+      "title_cn": "诸神黄昏与世界重生",
+      "title_en": "Ragnarok and the Renewal of the World",
+      "summary_cn": "芬布尔之冬后，束缚断裂，芬里尔、世界蛇、洛基与火焰军势进攻诸神。奥丁被芬里尔吞噬，索尔杀死世界蛇后中毒倒下，弗雷被苏尔特尔杀死，世界被火焚烧；随后大地从海中重现，巴德尔与霍德尔归来，两名人类延续后代。",
+      "summary_en": "After Fimbulwinter, bonds break and Fenrir, the world serpent, Loki, and the fiery host attack. Odin is swallowed, Thor kills the serpent but dies from poison, Freyr falls to Surtr, and fire consumes the world; afterward earth rises renewed, Baldr and Hodr return, and two humans continue life.",
+      "participants": [
+        "奥丁",
+        "索尔",
+        "弗雷",
+        "提尔",
+        "海姆达尔",
+        "洛基",
+        "芬里尔",
+        "耶梦加得",
+        "苏尔特尔",
+        "巴德尔"
+      ],
+      "primary_sources": [
+        "《诗体埃达·女先知的预言》《瓦夫苏鲁特尼尔之歌》",
+        "《散文埃达·欺骗古鲁菲》"
+      ],
+      "editorial_notes": "不同诗篇对幸存神祇和重生细节并不完全一致。"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "IND-C001",
+      "tradition": "印度",
+      "name_cn": "梨多",
+      "name_en": "Rta",
+      "definition_cn": "吠陀时期维系宇宙运行、祭祀正确、真理和季节秩序的原则。",
+      "definition_en": "A Vedic principle of cosmic regularity, ritual correctness, truth, and seasonal order.",
+      "editorial_notes": "与后世达摩有关联但不能直接视为完全同义。",
+      "primary_sources": [
+        "《梨俱吠陀》多处"
+      ]
+    },
+    {
+      "id": "IND-C002",
+      "tradition": "印度",
+      "name_cn": "达摩",
+      "name_en": "Dharma",
+      "definition_cn": "涵盖维持秩序、角色责任、伦理、法律与宗教实践的多层概念，具体义项随文本、身份和情境变化。",
+      "definition_en": "A layered concept of sustaining order, role-duty, ethics, law, and religious practice whose meaning varies by text and context.",
+      "editorial_notes": "避免只译为‘命运’或‘服从规则’。",
+      "primary_sources": [
+        "两大史诗",
+        "法经与哲学传统"
+      ]
+    },
+    {
+      "id": "IND-C003",
+      "tradition": "印度",
+      "name_cn": "业与果报",
+      "name_en": "Karma and Its Results",
+      "definition_cn": "行动及其道德、仪式和心理后果所形成的因果连续性。",
+      "definition_en": "The causal continuity by which actions produce moral, ritual, and psychological consequences.",
+      "editorial_notes": "业不是宿命；它强调行动仍会形成后果。",
+      "primary_sources": [
+        "奥义书",
+        "《薄伽梵歌》及后世传统"
+      ]
+    },
+    {
+      "id": "IND-C004",
+      "tradition": "印度",
+      "name_cn": "轮回与解脱",
+      "name_en": "Samsara and Moksha",
+      "definition_cn": "众生在生死与再生中流转，而解脱指脱离这种受无明与业束缚的循环。",
+      "definition_en": "Samsara is recurrent birth and death; moksha is liberation from the cycle conditioned by ignorance and karma.",
+      "editorial_notes": "不同哲学与教派对解脱状态解释不同。",
+      "primary_sources": [
+        "奥义书",
+        "史诗与哲学文献"
+      ]
+    },
+    {
+      "id": "IND-C005",
+      "tradition": "印度",
+      "name_cn": "化身与部分化身",
+      "name_en": "Avatar and Amsha",
+      "definition_cn": "神祇以完整化身、部分力量或神性份额进入世界的不同表达。",
+      "definition_en": "Different ways a deity may descend or participate in the world through a full manifestation, partial power, or divine portion.",
+      "editorial_notes": "网页关系必须区分 avatar、amsha、转生和神性父源。",
+      "primary_sources": [
+        "《薄伽梵歌》4.7–8",
+        "往世书与史诗"
+      ]
+    },
+    {
+      "id": "IND-C006",
+      "tradition": "印度",
+      "name_cn": "性力",
+      "name_en": "Shakti",
+      "definition_cn": "神圣能量、能力与女神性力量，可作为个别神祇的能力，也可在女神传统中被理解为终极实在。",
+      "definition_en": "Divine power or potency, understood either as a deity's active energy or, in Goddess traditions, as ultimate reality itself.",
+      "editorial_notes": "不可只翻译为‘妻子’或‘女性伴侣’。",
+      "primary_sources": [
+        "女神往世书、坦陀罗与教派传统"
+      ]
+    },
+    {
+      "id": "IND-C007",
+      "tradition": "印度",
+      "name_cn": "宇宙周期",
+      "name_en": "Yuga, Kalpa, and Pralaya",
+      "definition_cn": "世界经历世代、劫与周期性展开和消解，时间不是单线一次性历史。",
+      "definition_en": "The cosmos unfolds through ages, kalpas, and periodic dissolution rather than a single linear history.",
+      "editorial_notes": "各文本对数字与周期结构可能不同。",
+      "primary_sources": [
+        "《摩诃婆罗多》",
+        "多部往世书"
+      ]
+    },
+    {
+      "id": "IND-C008",
+      "tradition": "印度",
+      "name_cn": "提婆与阿修罗",
+      "name_en": "Devas and Asuras",
+      "definition_cn": "两类神圣或强力存在，其对立在历史中逐渐强化，但早期并非简单固定为善神与恶魔。",
+      "definition_en": "Two classes of powerful beings whose opposition intensifies historically but is not a timeless simple split between gods and demons.",
+      "editorial_notes": "人物卡使用阵营标签时加时代层级。",
+      "primary_sources": [
+        "吠陀、梵书、史诗与往世书"
+      ]
+    },
+    {
+      "id": "IND-C009",
+      "tradition": "印度",
+      "name_cn": "虔信",
+      "name_en": "Bhakti",
+      "definition_cn": "人与神之间通过爱、信赖、奉献、记忆与服务形成的关系。",
+      "definition_en": "A devotional relationship with deity expressed through love, trust, remembrance, surrender, and service.",
+      "editorial_notes": "不同教派与文本有不同神学，不要只等同情绪崇拜。",
+      "primary_sources": [
+        "《薄伽梵歌》",
+        "《薄伽梵往世书》及诸虔信传统"
+      ]
+    },
+    {
+      "id": "IND-C010",
+      "tradition": "印度",
+      "name_cn": "神圣游戏",
+      "name_en": "Lila",
+      "definition_cn": "神的创造、化身与行动可被理解为自由而充满意义的游戏，而非出于匮乏或被迫。",
+      "definition_en": "Divine creation and action understood as meaningful free play rather than activity driven by lack or compulsion.",
+      "editorial_notes": "主要是后期神学解释，不应倒推为所有吠陀文本的统一概念。",
+      "primary_sources": [
+        "毗湿奴、黑天及吠檀多传统"
+      ]
+    },
+    {
+      "id": "GR-C001",
+      "tradition": "希腊",
+      "name_cn": "神圣份额与命运",
+      "name_en": "Moira",
+      "definition_cn": "每个生命与事件被分配的份额、界限和结局，也可人格化为命运女神。",
+      "definition_en": "The allotted share, limit, and outcome of a life or event, also personified by the Fates.",
+      "editorial_notes": "不要简单写成完全高于宙斯或完全由宙斯控制；文本关系复杂。",
+      "primary_sources": [
+        "荷马史诗",
+        "赫西俄德《神谱》"
+      ]
+    },
+    {
+      "id": "GR-C002",
+      "tradition": "希腊",
+      "name_cn": "宾主礼",
+      "name_en": "Xenia",
+      "definition_cn": "陌生来客与接待者之间受宙斯保护的互惠义务，包括食宿、礼物、身份询问与不伤害。",
+      "definition_en": "Reciprocal obligations between guest and host, protected by Zeus, involving shelter, gifts, identity, and nonviolence.",
+      "editorial_notes": "《奥德赛》的求婚者正通过滥用宾主礼暴露罪责。",
+      "primary_sources": [
+        "荷马《奥德赛》"
+      ]
+    },
+    {
+      "id": "GR-C003",
+      "tradition": "希腊",
+      "name_cn": "傲慢与报应",
+      "name_en": "Hubris and Nemesis",
+      "definition_cn": "越过人神、社会或身份尺度的傲慢行为会招致纠正与报应。",
+      "definition_en": "Arrogant transgression of divine, social, or personal limits invites corrective retribution.",
+      "editorial_notes": "不是任何自信都叫 hubris。",
+      "primary_sources": [
+        "悲剧、史诗与演说材料"
+      ]
+    },
+    {
+      "id": "GR-C004",
+      "tradition": "希腊",
+      "name_cn": "污染与净化",
+      "name_en": "Miasma and Purification",
+      "definition_cn": "杀亲、未葬尸体、亵渎等行为产生可影响家庭与城邦的宗教污染，需要净化或司法处理。",
+      "definition_en": "Kin-murder, unburied corpses, and sacrilege can generate pollution affecting household and city, requiring purification or judgment.",
+      "editorial_notes": "不等同现代卫生污染或单纯内疚。",
+      "primary_sources": [
+        "希腊悲剧与宗教材料"
+      ]
+    },
+    {
+      "id": "GR-C005",
+      "tradition": "希腊",
+      "name_cn": "英雄崇拜",
+      "name_en": "Hero Cult",
+      "definition_cn": "死去英雄在特定墓地、城邦或地域继续接受祭祀并提供保护。",
+      "definition_en": "Dead heroes receive localized cult at tombs, cities, or regions and may continue to protect communities.",
+      "editorial_notes": "神话人物的重要性不能只看奥林匹斯神等级。",
+      "primary_sources": [
+        "考古、铭文与古典文学"
+      ]
+    },
+    {
+      "id": "GR-C006",
+      "tradition": "希腊",
+      "name_cn": "下冥界之旅",
+      "name_en": "Katabasis",
+      "definition_cn": "英雄或诗人进入亡者领域，获取知识、寻人或证明身份的叙事模式。",
+      "definition_en": "A narrative descent into the realm of the dead to gain knowledge, recover someone, or establish heroic identity.",
+      "editorial_notes": "可串联奥尔甫斯、赫拉克勒斯、奥德修斯与埃涅阿斯，但后者属于罗马文本。",
+      "primary_sources": [
+        "《奥德赛》第11卷等"
+      ]
+    },
+    {
+      "id": "GR-C007",
+      "tradition": "希腊",
+      "name_cn": "神谕与预言",
+      "name_en": "Oracle and Prophecy",
+      "definition_cn": "神通过神谕所、梦、先知和征兆给出往往含混但不可忽视的信息。",
+      "definition_en": "Divine knowledge communicated through sanctuaries, dreams, prophets, and signs, often ambiguous yet consequential.",
+      "editorial_notes": "预言的实现经常由逃避预言的行动推动。",
+      "primary_sources": [
+        "史诗、悲剧与历史著作"
+      ]
+    },
+    {
+      "id": "GR-C008",
+      "tradition": "希腊",
+      "name_cn": "城邦守护神",
+      "name_en": "Poliad Deity",
+      "definition_cn": "神祇以特定称号守护城邦，其地方职能可能与泛希腊叙事形象不同。",
+      "definition_en": "A deity under a local title protects a city, with civic functions that may differ from pan-Hellenic literary portrayal.",
+      "editorial_notes": "人物页增加 cultOrRegion 字段。",
+      "primary_sources": [
+        "地方祭祀、铭文与文学"
+      ]
+    },
+    {
+      "id": "GR-C009",
+      "tradition": "希腊",
+      "name_cn": "神名、称号与地方形态",
+      "name_en": "Divine Epithets",
+      "definition_cn": "同一神祇可通过不同称号表达地点、功能和仪式身份。",
+      "definition_en": "A single deity may bear many epithets expressing location, function, and ritual identity.",
+      "editorial_notes": "不要把每个称号都拆成独立人物，也不要全部合并而丢失地方性。",
+      "primary_sources": [
+        "荷马颂歌、铭文与祭祀材料"
+      ]
+    },
+    {
+      "id": "GR-C010",
+      "tradition": "希腊",
+      "name_cn": "文本异说",
+      "name_en": "Variant Traditions",
+      "definition_cn": "希腊神话没有统一正典；史诗、颂歌、悲剧、地方传说与后世汇编会保留冲突版本。",
+      "definition_en": "Greek myth has no single canon; epic, hymn, tragedy, local tradition, and later handbooks preserve conflicting versions.",
+      "editorial_notes": "每张人物卡至少允许一个 variantNotes 字段。",
+      "primary_sources": [
+        "赫西俄德、荷马、悲剧诗人、阿波罗多洛斯等"
+      ]
+    },
+    {
+      "id": "ROM-C001",
+      "tradition": "罗马",
+      "name_cn": "人神和平",
+      "name_en": "Pax Deorum",
+      "definition_cn": "通过合宜祭祀、誓言和公共程序维持人与神之间可持续的良好关系。",
+      "definition_en": "A sustainable right relationship between community and gods maintained through proper rites, vows, and public procedure.",
+      "editorial_notes": "不是抽象和平主义，而是宗教—政治秩序。",
+      "primary_sources": [
+        "罗马历史、祭祀与演说材料"
+      ]
+    },
+    {
+      "id": "ROM-C002",
+      "tradition": "罗马",
+      "name_cn": "神圣力量／意志",
+      "name_en": "Numen",
+      "definition_cn": "神祇、地点或权威所体现的有效神圣临在与意志。",
+      "definition_en": "The effective divine presence, will, or power manifested through deity, place, or authority.",
+      "editorial_notes": "不要泛化成所有罗马神都是无人格‘能量’。",
+      "primary_sources": [
+        "拉丁文学与铭文"
+      ]
+    },
+    {
+      "id": "ROM-C003",
+      "tradition": "罗马",
+      "name_cn": "敬神与责任",
+      "name_en": "Pietas",
+      "definition_cn": "对神、家族、祖先和国家履行责任的综合德性，埃涅阿斯是文学典型。",
+      "definition_en": "The integrated virtue of duty toward gods, family, ancestors, and community, exemplified literarily by Aeneas.",
+      "editorial_notes": "不等同现代狭义‘虔诚’或温顺。",
+      "primary_sources": [
+        "维吉尔《埃涅阿斯纪》"
+      ]
+    },
+    {
+      "id": "ROM-C004",
+      "tradition": "罗马",
+      "name_cn": "家庭神祇体系",
+      "name_en": "Dii Familiares",
+      "definition_cn": "维斯塔、拉尔、佩纳忒斯、家主 Genius 与亡者记忆共同构成家庭宗教，但职能各不相同。",
+      "definition_en": "Vesta, Lares, Penates, the household Genius, and memory of the dead form domestic religion while retaining distinct functions.",
+      "editorial_notes": "网页应以关系图解释区别，不做同义词合并。",
+      "primary_sources": [
+        "罗马宗教与考古材料"
+      ]
+    },
+    {
+      "id": "ROM-C005",
+      "tradition": "罗马",
+      "name_cn": "希腊式对应与罗马式对应",
+      "name_en": "Interpretatio Graeca / Romana",
+      "definition_cn": "通过功能、形象或神学类比识别异文化神祇的做法，会产生融合但不证明神祇原本完全同一。",
+      "definition_en": "The practice of identifying foreign gods through functional, visual, or theological analogy, producing syncretism without proving original identity.",
+      "editorial_notes": "所有希腊—罗马连线改为‘融合／类比’，附差异说明。",
+      "primary_sources": [
+        "古典作者与现代罗马宗教研究"
+      ]
+    },
+    {
+      "id": "ROM-C006",
+      "tradition": "罗马",
+      "name_cn": "鸟占与征兆",
+      "name_en": "Augury and Omina",
+      "definition_cn": "国家决策通过鸟的飞行、雷电、异常事件等征兆确认神意与程序合法性。",
+      "definition_en": "Civic decisions use birds, lightning, and unusual events to test divine approval and procedural legitimacy.",
+      "editorial_notes": "鸟占师不是简单预测未来的占卜师。",
+      "primary_sources": [
+        "李维与罗马宗教材料"
+      ]
+    },
+    {
+      "id": "ROM-C007",
+      "tradition": "罗马",
+      "name_cn": "神圣边界",
+      "name_en": "Pomerium and Terminus",
+      "definition_cn": "城市与土地边界具有法律、军事和宗教意义，越界行为可成为建国神话与公共权力的核心。",
+      "definition_en": "Urban and agrarian boundaries carry legal, military, and religious force, making transgression central to foundation myth and public authority.",
+      "editorial_notes": "连接雷穆斯之死、终界神和城市空间。",
+      "primary_sources": [
+        "李维、奥维德与罗马制度材料"
+      ]
+    },
+    {
+      "id": "ROM-C008",
+      "tradition": "罗马",
+      "name_cn": "神化与帝国崇拜",
+      "name_en": "Apotheosis and Imperial Cult",
+      "definition_cn": "英雄、统治者或皇室成员可在政治和祭仪程序中被确认具有神圣地位。",
+      "definition_en": "Heroes, rulers, or imperial family members may receive divine status through political and ritual processes.",
+      "editorial_notes": "区分罗慕路斯神化、凯撒神化和在世皇帝崇拜。",
+      "primary_sources": [
+        "罗马历史、铭文与钱币材料"
+      ]
+    },
+    {
+      "id": "ROM-C009",
+      "tradition": "罗马",
+      "name_cn": "誓愿与还愿",
+      "name_en": "Votum",
+      "definition_cn": "个人或国家向神作出条件性承诺，并在愿望实现后履行奉献。",
+      "definition_en": "A conditional promise made by person or state to a deity and fulfilled through offering when the request is granted.",
+      "editorial_notes": "有助于解释祭祀不是单向祈求，而是制度化互惠。",
+      "primary_sources": [
+        "罗马铭文与历史材料"
+      ]
+    },
+    {
+      "id": "ROM-C010",
+      "tradition": "罗马",
+      "name_cn": "传奇史与神话",
+      "name_en": "Legendary History and Myth",
+      "definition_cn": "罗马内容常以王政史、家族记忆与国家起源叙事呈现，神话与古代史学书写交织。",
+      "definition_en": "Roman material often appears as royal history, family memory, and national origin narrative, intertwining myth with ancient historiography.",
+      "editorial_notes": "人物标签可使用‘传奇史人物’，避免声称现代意义的可证历史。",
+      "primary_sources": [
+        "李维、狄奥尼修斯、普鲁塔克"
+      ]
+    },
+    {
+      "id": "NOR-C001",
+      "tradition": "北欧",
+      "name_cn": "阿萨、华纳与巨人",
+      "name_en": "Aesir, Vanir, and Jotnar",
+      "definition_cn": "三类存在通过婚姻、血缘、战争和人质交换持续互动，不是神、精灵、恶魔的简单善恶分类。",
+      "definition_en": "Three interacting categories connected by marriage, ancestry, war, and hostage exchange, not a simple moral split among gods and demons.",
+      "editorial_notes": "关系图允许跨阵营家庭边。",
+      "primary_sources": [
+        "《诗体埃达》《散文埃达》"
+      ]
+    },
+    {
+      "id": "NOR-C002",
+      "tradition": "北欧",
+      "name_cn": "九界",
+      "name_en": "The Nine Worlds",
+      "definition_cn": "古文本多次提到九个世界，但没有保存一份在所有来源中一致的完整名单。",
+      "definition_en": "Old Norse sources repeatedly mention nine worlds but do not preserve one universally consistent complete list.",
+      "editorial_notes": "网页可给‘常见重构’，必须加非唯一提示。",
+      "primary_sources": [
+        "《诗体埃达·女先知的预言》《瓦夫苏鲁特尼尔之歌》等"
+      ]
+    },
+    {
+      "id": "NOR-C003",
+      "tradition": "北欧",
+      "name_cn": "命运与诺恩",
+      "name_en": "Fate and the Norns",
+      "definition_cn": "诺恩决定或塑造生命份额，既有乌尔德等著名三位，也有在个体出生时到来的多位诺恩。",
+      "definition_en": "Norns shape allotted life; besides the famous three are numerous norns who arrive at individual births.",
+      "editorial_notes": "不要只写成北欧版三命运女神。",
+      "primary_sources": [
+        "《诗体埃达》《散文埃达》"
+      ]
+    },
+    {
+      "id": "NOR-C004",
+      "tradition": "北欧",
+      "name_cn": "赛德巫术",
+      "name_en": "Seidr",
+      "definition_cn": "涉及预见、影响命运、精神操作等实践，与芙蕾雅和奥丁相关，也带有复杂性别与社会评价。",
+      "definition_en": "A magical practice involving foresight, fate-shaping, and spirit work, associated with Freyja and Odin and carrying complex gendered judgments.",
+      "editorial_notes": "避免笼统翻译为黑魔法。",
+      "primary_sources": [
+        "《洛基的争辩》《英格林家族萨迦》等"
+      ]
+    },
+    {
+      "id": "NOR-C005",
+      "tradition": "北欧",
+      "name_cn": "英灵战士",
+      "name_en": "Einherjar",
+      "definition_cn": "被女武神选中、在瓦尔哈拉备战诸神黄昏的战死者，但并非所有战死者都进入瓦尔哈拉。",
+      "definition_en": "War-dead chosen by Valkyries to train in Valhalla for Ragnarok, though not every slain warrior goes there.",
+      "editorial_notes": "与芙蕾雅的弗尔克范格并列。",
+      "primary_sources": [
+        "《诗体埃达·格里姆尼尔之歌》《散文埃达》"
+      ]
+    },
+    {
+      "id": "NOR-C006",
+      "tradition": "北欧",
+      "name_cn": "瓦尔哈拉与弗尔克范格",
+      "name_en": "Valhalla and Folkvangr",
+      "definition_cn": "奥丁与芙蕾雅分别接纳部分战死者的领域，显示北欧死后去向不止一个。",
+      "definition_en": "Realms associated respectively with Odin and Freyja receiving portions of the battle-slain, showing multiple afterlife destinations.",
+      "editorial_notes": "不要把瓦尔哈拉写成所有善人的天堂。",
+      "primary_sources": [
+        "《诗体埃达·格里姆尼尔之歌》"
+      ]
+    },
+    {
+      "id": "NOR-C007",
+      "tradition": "北欧",
+      "name_cn": "隐喻称谓",
+      "name_en": "Kenning",
+      "definition_cn": "吟游诗中以复合隐喻替代普通名词，如把海称为船之路；神话故事常用于解释这些表达。",
+      "definition_en": "A compound poetic metaphor replacing an ordinary noun, such as calling the sea the road of ships; myths often explain such expressions.",
+      "editorial_notes": "关系图与故事可为诗语法模块提供点击解释。",
+      "primary_sources": [
+        "《散文埃达·诗语法》与吟游诗"
+      ]
+    },
+    {
+      "id": "NOR-C008",
+      "tradition": "北欧",
+      "name_cn": "形体、随灵与身份",
+      "name_en": "Hamr and Fylgja",
+      "definition_cn": "古诺尔斯观念中，形体可变、伴随灵与家族／个体命运相连，不能完全套用现代灵魂二元论。",
+      "definition_en": "Old Norse ideas of changeable form and accompanying spirits connect person, family, and fate without fitting a simple modern body-soul dualism.",
+      "editorial_notes": "适合作为进阶概念，不必强行拟人化成角色。",
+      "primary_sources": [
+        "萨迦与诗歌材料"
+      ]
+    },
+    {
+      "id": "NOR-C009",
+      "tradition": "北欧",
+      "name_cn": "诸神黄昏",
+      "name_en": "Ragnarok",
+      "definition_cn": "神与敌对力量的终局冲突，包括旧秩序毁灭、重要神祇死亡及世界重生。",
+      "definition_en": "The final conflict of gods and hostile powers, combining destruction of the old order, deaths of major gods, and renewal of the world.",
+      "editorial_notes": "不是单纯世界末日；重生是核心部分。",
+      "primary_sources": [
+        "《诗体埃达·女先知的预言》《瓦夫苏鲁特尼尔之歌》",
+        "《散文埃达》"
+      ]
+    },
+    {
+      "id": "NOR-C010",
+      "tradition": "北欧",
+      "name_cn": "来源与基督教记录语境",
+      "name_en": "Sources and Christian Mediation",
+      "definition_cn": "主要神话文本在冰岛基督教化后被记录，保留旧诗与口传材料，也带有编纂、解释和体系化过程。",
+      "definition_en": "Major mythic texts were recorded after Iceland's conversion, preserving older poetry and oral material while also reflecting compilation and systematization.",
+      "editorial_notes": "页面应同时避免‘全是基督教伪造’和‘完全透明保存异教原貌’两种极端。",
+      "primary_sources": [
+        "《诗体埃达》《散文埃达》手稿与文本史"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "source_id": "IND-E001",
+      "source_name_cn": "阿底提",
+      "relation_type": "母亲",
+      "target_name_cn": "阿底提众神",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E001",
+      "source_name_cn": "阿底提",
+      "relation_type": "对照",
+      "target_name_cn": "迪提",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E001",
+      "source_name_cn": "阿底提",
+      "relation_type": "关联",
+      "target_name_cn": "伐楼拿",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E001",
+      "source_name_cn": "阿底提",
+      "relation_type": "关联",
+      "target_name_cn": "密多罗",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E002",
+      "source_name_cn": "迪提",
+      "relation_type": "配偶",
+      "target_name_cn": "迦叶波",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E002",
+      "source_name_cn": "迪提",
+      "relation_type": "母亲",
+      "target_name_cn": "金床",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E002",
+      "source_name_cn": "迪提",
+      "relation_type": "母亲",
+      "target_name_cn": "金目",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E002",
+      "source_name_cn": "迪提",
+      "relation_type": "谱系对照",
+      "target_name_cn": "阿底提",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E003",
+      "source_name_cn": "密多罗",
+      "relation_type": "同列",
+      "target_name_cn": "伐楼拿",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E003",
+      "source_name_cn": "密多罗",
+      "relation_type": "母系",
+      "target_name_cn": "阿底提",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E003",
+      "source_name_cn": "密多罗",
+      "relation_type": "职能",
+      "target_name_cn": "契约与友谊",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E004",
+      "source_name_cn": "阿耶摩",
+      "relation_type": "母系",
+      "target_name_cn": "阿底提",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E004",
+      "source_name_cn": "阿耶摩",
+      "relation_type": "同列",
+      "target_name_cn": "密多罗",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E004",
+      "source_name_cn": "阿耶摩",
+      "relation_type": "职能",
+      "target_name_cn": "婚姻与宾客秩序",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E005",
+      "source_name_cn": "乌莎斯",
+      "relation_type": "姐妹／对照",
+      "target_name_cn": "罗底利",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E005",
+      "source_name_cn": "乌莎斯",
+      "relation_type": "先行",
+      "target_name_cn": "苏利耶",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E005",
+      "source_name_cn": "乌莎斯",
+      "relation_type": "关联",
+      "target_name_cn": "双马童",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E006",
+      "source_name_cn": "罗底利",
+      "relation_type": "姐妹／对照",
+      "target_name_cn": "乌莎斯",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E006",
+      "source_name_cn": "罗底利",
+      "relation_type": "职能",
+      "target_name_cn": "夜与庇护",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E007",
+      "source_name_cn": "双马童",
+      "relation_type": "关联",
+      "target_name_cn": "乌莎斯",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E007",
+      "source_name_cn": "双马童",
+      "relation_type": "双生关系",
+      "target_name_cn": "彼此",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E007",
+      "source_name_cn": "双马童",
+      "relation_type": "职能",
+      "target_name_cn": "医治与救援",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E008",
+      "source_name_cn": "阎摩",
+      "relation_type": "双生兄妹",
+      "target_name_cn": "阎蜜",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E008",
+      "source_name_cn": "阎摩",
+      "relation_type": "神性父源",
+      "target_name_cn": "坚战",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E008",
+      "source_name_cn": "阎摩",
+      "relation_type": "职能",
+      "target_name_cn": "亡者审判",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E009",
+      "source_name_cn": "阎蜜",
+      "relation_type": "双生兄妹",
+      "target_name_cn": "阎摩",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E010",
+      "source_name_cn": "楼陀罗",
+      "relation_type": "关联",
+      "target_name_cn": "摩录多",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E010",
+      "source_name_cn": "楼陀罗",
+      "relation_type": "传统衔接",
+      "target_name_cn": "湿婆",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E010",
+      "source_name_cn": "楼陀罗",
+      "relation_type": "职能",
+      "target_name_cn": "疾病与疗愈",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E011",
+      "source_name_cn": "摩录多",
+      "relation_type": "父系／关联",
+      "target_name_cn": "楼陀罗",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E011",
+      "source_name_cn": "摩录多",
+      "relation_type": "同盟",
+      "target_name_cn": "因陀罗",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E011",
+      "source_name_cn": "摩录多",
+      "relation_type": "职能",
+      "target_name_cn": "暴风",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E012",
+      "source_name_cn": "毗诃波提",
+      "relation_type": "导师",
+      "target_name_cn": "提婆众神",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E012",
+      "source_name_cn": "毗诃波提",
+      "relation_type": "对手／对应",
+      "target_name_cn": "苏羯罗",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E012",
+      "source_name_cn": "毗诃波提",
+      "relation_type": "职能",
+      "target_name_cn": "祭祀言语",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E013",
+      "source_name_cn": "生主",
+      "relation_type": "创造",
+      "target_name_cn": "众生",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E013",
+      "source_name_cn": "生主",
+      "relation_type": "传统衔接",
+      "target_name_cn": "梵天",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E013",
+      "source_name_cn": "生主",
+      "relation_type": "职能",
+      "target_name_cn": "祭祀性创造",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E014",
+      "source_name_cn": "原人",
+      "relation_type": "献祭生成",
+      "target_name_cn": "宇宙",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E014",
+      "source_name_cn": "原人",
+      "relation_type": "概念关联",
+      "target_name_cn": "祭祀",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E014",
+      "source_name_cn": "原人",
+      "relation_type": "概念关联",
+      "target_name_cn": "社会秩序",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E015",
+      "source_name_cn": "达刹",
+      "relation_type": "父亲",
+      "target_name_cn": "萨蒂",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E015",
+      "source_name_cn": "达刹",
+      "relation_type": "岳父／敌对",
+      "target_name_cn": "湿婆",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E015",
+      "source_name_cn": "达刹",
+      "relation_type": "举办",
+      "target_name_cn": "达刹祭祀",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E016",
+      "source_name_cn": "萨蒂",
+      "relation_type": "父亲",
+      "target_name_cn": "达刹",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E016",
+      "source_name_cn": "萨蒂",
+      "relation_type": "配偶",
+      "target_name_cn": "湿婆",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E016",
+      "source_name_cn": "萨蒂",
+      "relation_type": "转生／传统同一",
+      "target_name_cn": "帕尔瓦蒂",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E017",
+      "source_name_cn": "恒河女神",
+      "relation_type": "承接者",
+      "target_name_cn": "湿婆",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E017",
+      "source_name_cn": "恒河女神",
+      "relation_type": "召请者",
+      "target_name_cn": "跋吉罗陀",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E017",
+      "source_name_cn": "恒河女神",
+      "relation_type": "母亲",
+      "target_name_cn": "毗湿摩",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E017",
+      "source_name_cn": "恒河女神",
+      "relation_type": "配偶",
+      "target_name_cn": "福身王",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E018",
+      "source_name_cn": "迦楼罗",
+      "relation_type": "母亲",
+      "target_name_cn": "毗那多",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E018",
+      "source_name_cn": "迦楼罗",
+      "relation_type": "父亲",
+      "target_name_cn": "迦叶波",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E018",
+      "source_name_cn": "迦楼罗",
+      "relation_type": "坐骑",
+      "target_name_cn": "毗湿奴",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E018",
+      "source_name_cn": "迦楼罗",
+      "relation_type": "敌对",
+      "target_name_cn": "那伽族",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E019",
+      "source_name_cn": "舍沙／阿难陀",
+      "relation_type": "卧榻／侍从",
+      "target_name_cn": "毗湿奴",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E019",
+      "source_name_cn": "舍沙／阿难陀",
+      "relation_type": "化身传统",
+      "target_name_cn": "大力罗摩",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E019",
+      "source_name_cn": "舍沙／阿难陀",
+      "relation_type": "族类",
+      "target_name_cn": "那伽",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E020",
+      "source_name_cn": "钵罗诃罗陀",
+      "relation_type": "父亲",
+      "target_name_cn": "金床",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E020",
+      "source_name_cn": "钵罗诃罗陀",
+      "relation_type": "虔信",
+      "target_name_cn": "毗湿奴",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E020",
+      "source_name_cn": "钵罗诃罗陀",
+      "relation_type": "被保护",
+      "target_name_cn": "人狮",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E021",
+      "source_name_cn": "金床",
+      "relation_type": "母亲",
+      "target_name_cn": "迪提",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E021",
+      "source_name_cn": "金床",
+      "relation_type": "父亲",
+      "target_name_cn": "钵罗诃罗陀",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E021",
+      "source_name_cn": "金床",
+      "relation_type": "敌对／被杀",
+      "target_name_cn": "人狮",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E022",
+      "source_name_cn": "大力王",
+      "relation_type": "祖父",
+      "target_name_cn": "钵罗诃罗陀",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E022",
+      "source_name_cn": "大力王",
+      "relation_type": "受试炼",
+      "target_name_cn": "侏儒化身",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E022",
+      "source_name_cn": "大力王",
+      "relation_type": "导师",
+      "target_name_cn": "苏羯罗",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E023",
+      "source_name_cn": "毗湿摩",
+      "relation_type": "父亲",
+      "target_name_cn": "福身王",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E023",
+      "source_name_cn": "毗湿摩",
+      "relation_type": "母亲",
+      "target_name_cn": "恒河女神",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E023",
+      "source_name_cn": "毗湿摩",
+      "relation_type": "守护",
+      "target_name_cn": "俱卢王朝",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E023",
+      "source_name_cn": "毗湿摩",
+      "relation_type": "导师／长辈",
+      "target_name_cn": "般度族与俱卢族",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E024",
+      "source_name_cn": "迦尔纳",
+      "relation_type": "母亲",
+      "target_name_cn": "贡蒂",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E024",
+      "source_name_cn": "迦尔纳",
+      "relation_type": "神性父亲",
+      "target_name_cn": "苏利耶",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E024",
+      "source_name_cn": "迦尔纳",
+      "relation_type": "盟友",
+      "target_name_cn": "难敌",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E024",
+      "source_name_cn": "迦尔纳",
+      "relation_type": "宿敌",
+      "target_name_cn": "阿周那",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E024",
+      "source_name_cn": "迦尔纳",
+      "relation_type": "养父母",
+      "target_name_cn": "阿提拉陀与罗陀",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E025",
+      "source_name_cn": "德罗纳",
+      "relation_type": "导师",
+      "target_name_cn": "俱卢与般度王子",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E025",
+      "source_name_cn": "德罗纳",
+      "relation_type": "父亲",
+      "target_name_cn": "阿湿婆他曼",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E025",
+      "source_name_cn": "德罗纳",
+      "relation_type": "敌对",
+      "target_name_cn": "木柱王",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E025",
+      "source_name_cn": "德罗纳",
+      "relation_type": "被杀",
+      "target_name_cn": "猛光",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E026",
+      "source_name_cn": "沙恭尼",
+      "relation_type": "兄妹",
+      "target_name_cn": "甘陀利",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E026",
+      "source_name_cn": "沙恭尼",
+      "relation_type": "舅甥／盟友",
+      "target_name_cn": "难敌",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E026",
+      "source_name_cn": "沙恭尼",
+      "relation_type": "操纵",
+      "target_name_cn": "骰子局",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E026",
+      "source_name_cn": "沙恭尼",
+      "relation_type": "敌对",
+      "target_name_cn": "般度族",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E027",
+      "source_name_cn": "毗耶娑",
+      "relation_type": "母亲",
+      "target_name_cn": "贞信女",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E027",
+      "source_name_cn": "毗耶娑",
+      "relation_type": "父亲",
+      "target_name_cn": "持国",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E027",
+      "source_name_cn": "毗耶娑",
+      "relation_type": "父亲",
+      "target_name_cn": "般度",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E027",
+      "source_name_cn": "毗耶娑",
+      "relation_type": "父亲",
+      "target_name_cn": "毗杜罗",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-E027",
+      "source_name_cn": "毗耶娑",
+      "relation_type": "口述／编纂",
+      "target_name_cn": "《摩诃婆罗多》",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "GR-E001",
+      "source_name_cn": "卡俄斯",
+      "relation_type": "先于",
+      "target_name_cn": "盖亚",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E001",
+      "source_name_cn": "卡俄斯",
+      "relation_type": "生出",
+      "target_name_cn": "厄瑞玻斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E001",
+      "source_name_cn": "卡俄斯",
+      "relation_type": "生出",
+      "target_name_cn": "倪克斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E002",
+      "source_name_cn": "盖亚",
+      "relation_type": "母亲",
+      "target_name_cn": "乌拉诺斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E002",
+      "source_name_cn": "盖亚",
+      "relation_type": "配偶",
+      "target_name_cn": "乌拉诺斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E002",
+      "source_name_cn": "盖亚",
+      "relation_type": "母亲",
+      "target_name_cn": "泰坦神族",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E002",
+      "source_name_cn": "盖亚",
+      "relation_type": "协助推翻",
+      "target_name_cn": "乌拉诺斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E002",
+      "source_name_cn": "盖亚",
+      "relation_type": "协助",
+      "target_name_cn": "宙斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E003",
+      "source_name_cn": "塔耳塔罗斯",
+      "relation_type": "空间关系",
+      "target_name_cn": "冥界之下",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E003",
+      "source_name_cn": "塔耳塔罗斯",
+      "relation_type": "囚禁",
+      "target_name_cn": "战败泰坦",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E003",
+      "source_name_cn": "塔耳塔罗斯",
+      "relation_type": "配偶传统",
+      "target_name_cn": "盖亚",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E004",
+      "source_name_cn": "厄瑞玻斯",
+      "relation_type": "父源",
+      "target_name_cn": "卡俄斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E004",
+      "source_name_cn": "厄瑞玻斯",
+      "relation_type": "配偶",
+      "target_name_cn": "倪克斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E004",
+      "source_name_cn": "厄瑞玻斯",
+      "relation_type": "父亲",
+      "target_name_cn": "埃忒耳",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E004",
+      "source_name_cn": "厄瑞玻斯",
+      "relation_type": "父亲",
+      "target_name_cn": "赫墨拉",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E005",
+      "source_name_cn": "倪克斯",
+      "relation_type": "父源",
+      "target_name_cn": "卡俄斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E005",
+      "source_name_cn": "倪克斯",
+      "relation_type": "配偶",
+      "target_name_cn": "厄瑞玻斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E005",
+      "source_name_cn": "倪克斯",
+      "relation_type": "母亲",
+      "target_name_cn": "修普诺斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E005",
+      "source_name_cn": "倪克斯",
+      "relation_type": "母亲",
+      "target_name_cn": "塔纳托斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E005",
+      "source_name_cn": "倪克斯",
+      "relation_type": "母亲",
+      "target_name_cn": "命运诸神",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E006",
+      "source_name_cn": "蓬托斯",
+      "relation_type": "母亲",
+      "target_name_cn": "盖亚",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E006",
+      "source_name_cn": "蓬托斯",
+      "relation_type": "配偶",
+      "target_name_cn": "盖亚",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E006",
+      "source_name_cn": "蓬托斯",
+      "relation_type": "父亲",
+      "target_name_cn": "涅柔斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E006",
+      "source_name_cn": "蓬托斯",
+      "relation_type": "父亲",
+      "target_name_cn": "福耳库斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E006",
+      "source_name_cn": "蓬托斯",
+      "relation_type": "父亲",
+      "target_name_cn": "刻托",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E007",
+      "source_name_cn": "乌拉诺斯",
+      "relation_type": "母亲／配偶",
+      "target_name_cn": "盖亚",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E007",
+      "source_name_cn": "乌拉诺斯",
+      "relation_type": "父亲",
+      "target_name_cn": "泰坦神族",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E007",
+      "source_name_cn": "乌拉诺斯",
+      "relation_type": "被推翻",
+      "target_name_cn": "克洛诺斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E007",
+      "source_name_cn": "乌拉诺斯",
+      "relation_type": "血生",
+      "target_name_cn": "复仇女神与巨人",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E008",
+      "source_name_cn": "俄刻阿诺斯",
+      "relation_type": "配偶",
+      "target_name_cn": "忒堤斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E008",
+      "source_name_cn": "俄刻阿诺斯",
+      "relation_type": "父亲",
+      "target_name_cn": "河神与大洋神女",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E009",
+      "source_name_cn": "科俄斯",
+      "relation_type": "配偶",
+      "target_name_cn": "福柏",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E009",
+      "source_name_cn": "科俄斯",
+      "relation_type": "父亲",
+      "target_name_cn": "勒托",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E009",
+      "source_name_cn": "科俄斯",
+      "relation_type": "父亲",
+      "target_name_cn": "阿斯忒里亚",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E010",
+      "source_name_cn": "克利俄斯",
+      "relation_type": "配偶",
+      "target_name_cn": "欧律比亚",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E010",
+      "source_name_cn": "克利俄斯",
+      "relation_type": "父亲",
+      "target_name_cn": "阿斯特赖俄斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E010",
+      "source_name_cn": "克利俄斯",
+      "relation_type": "父亲",
+      "target_name_cn": "帕拉斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E010",
+      "source_name_cn": "克利俄斯",
+      "relation_type": "父亲",
+      "target_name_cn": "珀耳塞斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E011",
+      "source_name_cn": "许珀里翁",
+      "relation_type": "配偶",
+      "target_name_cn": "忒亚",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E011",
+      "source_name_cn": "许珀里翁",
+      "relation_type": "父亲",
+      "target_name_cn": "赫利俄斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E011",
+      "source_name_cn": "许珀里翁",
+      "relation_type": "父亲",
+      "target_name_cn": "塞勒涅",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E011",
+      "source_name_cn": "许珀里翁",
+      "relation_type": "父亲",
+      "target_name_cn": "厄俄斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E012",
+      "source_name_cn": "伊阿佩托斯",
+      "relation_type": "父亲",
+      "target_name_cn": "阿特拉斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E012",
+      "source_name_cn": "伊阿佩托斯",
+      "relation_type": "父亲",
+      "target_name_cn": "普罗米修斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E012",
+      "source_name_cn": "伊阿佩托斯",
+      "relation_type": "父亲",
+      "target_name_cn": "厄庇米修斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E012",
+      "source_name_cn": "伊阿佩托斯",
+      "relation_type": "父亲",
+      "target_name_cn": "墨诺提俄斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E013",
+      "source_name_cn": "忒亚",
+      "relation_type": "配偶",
+      "target_name_cn": "许珀里翁",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E013",
+      "source_name_cn": "忒亚",
+      "relation_type": "母亲",
+      "target_name_cn": "赫利俄斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E013",
+      "source_name_cn": "忒亚",
+      "relation_type": "母亲",
+      "target_name_cn": "塞勒涅",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E013",
+      "source_name_cn": "忒亚",
+      "relation_type": "母亲",
+      "target_name_cn": "厄俄斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E014",
+      "source_name_cn": "忒弥斯",
+      "relation_type": "配偶",
+      "target_name_cn": "宙斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E014",
+      "source_name_cn": "忒弥斯",
+      "relation_type": "母亲",
+      "target_name_cn": "时序女神",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E014",
+      "source_name_cn": "忒弥斯",
+      "relation_type": "母亲传统",
+      "target_name_cn": "命运三女神",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E014",
+      "source_name_cn": "忒弥斯",
+      "relation_type": "职能",
+      "target_name_cn": "神圣秩序",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E015",
+      "source_name_cn": "谟涅摩叙涅",
+      "relation_type": "配偶",
+      "target_name_cn": "宙斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E015",
+      "source_name_cn": "谟涅摩叙涅",
+      "relation_type": "母亲",
+      "target_name_cn": "九缪斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E015",
+      "source_name_cn": "谟涅摩叙涅",
+      "relation_type": "职能",
+      "target_name_cn": "记忆",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E016",
+      "source_name_cn": "福柏",
+      "relation_type": "配偶",
+      "target_name_cn": "科俄斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E016",
+      "source_name_cn": "福柏",
+      "relation_type": "母亲",
+      "target_name_cn": "勒托",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E016",
+      "source_name_cn": "福柏",
+      "relation_type": "母亲",
+      "target_name_cn": "阿斯忒里亚",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E016",
+      "source_name_cn": "福柏",
+      "relation_type": "外祖母",
+      "target_name_cn": "阿波罗与阿耳忒弥斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E017",
+      "source_name_cn": "忒堤斯",
+      "relation_type": "配偶",
+      "target_name_cn": "俄刻阿诺斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E017",
+      "source_name_cn": "忒堤斯",
+      "relation_type": "母亲",
+      "target_name_cn": "河神与大洋神女",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E018",
+      "source_name_cn": "瑞亚",
+      "relation_type": "配偶",
+      "target_name_cn": "克洛诺斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E018",
+      "source_name_cn": "瑞亚",
+      "relation_type": "母亲",
+      "target_name_cn": "赫斯提亚、得墨忒耳、赫拉、哈得斯、波塞冬、宙斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E018",
+      "source_name_cn": "瑞亚",
+      "relation_type": "救助",
+      "target_name_cn": "宙斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E019",
+      "source_name_cn": "克洛诺斯",
+      "relation_type": "父亲",
+      "target_name_cn": "乌拉诺斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E019",
+      "source_name_cn": "克洛诺斯",
+      "relation_type": "母亲",
+      "target_name_cn": "盖亚",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E019",
+      "source_name_cn": "克洛诺斯",
+      "relation_type": "配偶",
+      "target_name_cn": "瑞亚",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E019",
+      "source_name_cn": "克洛诺斯",
+      "relation_type": "被推翻",
+      "target_name_cn": "宙斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E020",
+      "source_name_cn": "赫卡忒",
+      "relation_type": "母亲",
+      "target_name_cn": "阿斯忒里亚",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E020",
+      "source_name_cn": "赫卡忒",
+      "relation_type": "父亲",
+      "target_name_cn": "珀耳塞斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E020",
+      "source_name_cn": "赫卡忒",
+      "relation_type": "协助",
+      "target_name_cn": "得墨忒耳",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E020",
+      "source_name_cn": "赫卡忒",
+      "relation_type": "伴随",
+      "target_name_cn": "珀耳塞福涅",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E021",
+      "source_name_cn": "摩伊赖三女神",
+      "relation_type": "成员",
+      "target_name_cn": "克洛托、拉刻西斯、阿特洛波斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E021",
+      "source_name_cn": "摩伊赖三女神",
+      "relation_type": "职能",
+      "target_name_cn": "分配命运",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E021",
+      "source_name_cn": "摩伊赖三女神",
+      "relation_type": "谱系异说",
+      "target_name_cn": "倪克斯或宙斯与忒弥斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E022",
+      "source_name_cn": "厄里倪厄斯",
+      "relation_type": "血生传统",
+      "target_name_cn": "乌拉诺斯之血与盖亚",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E022",
+      "source_name_cn": "厄里倪厄斯",
+      "relation_type": "追逐",
+      "target_name_cn": "俄瑞斯忒斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E022",
+      "source_name_cn": "厄里倪厄斯",
+      "relation_type": "调停",
+      "target_name_cn": "雅典娜",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E022",
+      "source_name_cn": "厄里倪厄斯",
+      "relation_type": "职能",
+      "target_name_cn": "复仇与污染",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E023",
+      "source_name_cn": "涅墨西斯",
+      "relation_type": "概念关系",
+      "target_name_cn": "傲慢 Hubris",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E023",
+      "source_name_cn": "涅墨西斯",
+      "relation_type": "职能",
+      "target_name_cn": "报应与尺度",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E024",
+      "source_name_cn": "卡戎",
+      "relation_type": "服务",
+      "target_name_cn": "哈得斯冥界",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E024",
+      "source_name_cn": "卡戎",
+      "relation_type": "运输",
+      "target_name_cn": "亡者",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E024",
+      "source_name_cn": "卡戎",
+      "relation_type": "阻拦",
+      "target_name_cn": "未获葬者传统",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E025",
+      "source_name_cn": "米诺斯",
+      "relation_type": "配偶",
+      "target_name_cn": "帕西淮",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E025",
+      "source_name_cn": "米诺斯",
+      "relation_type": "父亲",
+      "target_name_cn": "阿里阿德涅",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E025",
+      "source_name_cn": "米诺斯",
+      "relation_type": "委托",
+      "target_name_cn": "代达罗斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E025",
+      "source_name_cn": "米诺斯",
+      "relation_type": "敌对",
+      "target_name_cn": "忒修斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E025",
+      "source_name_cn": "米诺斯",
+      "relation_type": "审判",
+      "target_name_cn": "亡者",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E026",
+      "source_name_cn": "卡珊德拉",
+      "relation_type": "父亲",
+      "target_name_cn": "普里阿摩斯",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E026",
+      "source_name_cn": "卡珊德拉",
+      "relation_type": "神力给予／诅咒",
+      "target_name_cn": "阿波罗",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E026",
+      "source_name_cn": "卡珊德拉",
+      "relation_type": "预言",
+      "target_name_cn": "特洛伊覆灭",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "GR-E026",
+      "source_name_cn": "卡珊德拉",
+      "relation_type": "被杀",
+      "target_name_cn": "克吕泰墨涅斯特拉",
+      "tradition": "希腊"
+    },
+    {
+      "source_id": "ROM-E001",
+      "source_name_cn": "雅努斯",
+      "relation_type": "职能",
+      "target_name_cn": "门与开端",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E001",
+      "source_name_cn": "雅努斯",
+      "relation_type": "崇拜关联",
+      "target_name_cn": "战争与和平",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E001",
+      "source_name_cn": "雅努斯",
+      "relation_type": "无直接对应",
+      "target_name_cn": "希腊神系",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E002",
+      "source_name_cn": "奎里努斯",
+      "relation_type": "神化同一传统",
+      "target_name_cn": "罗慕路斯",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E002",
+      "source_name_cn": "奎里努斯",
+      "relation_type": "同列",
+      "target_name_cn": "朱庇特与玛尔斯",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E002",
+      "source_name_cn": "奎里努斯",
+      "relation_type": "守护",
+      "target_name_cn": "罗马国家",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E003",
+      "source_name_cn": "拉尔神",
+      "relation_type": "守护",
+      "target_name_cn": "家庭与地域",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E003",
+      "source_name_cn": "拉尔神",
+      "relation_type": "祭祀关联",
+      "target_name_cn": "十字路口节",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E003",
+      "source_name_cn": "拉尔神",
+      "relation_type": "并列但不等同",
+      "target_name_cn": "佩纳忒斯",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E004",
+      "source_name_cn": "佩纳忒斯",
+      "relation_type": "并列",
+      "target_name_cn": "维斯塔",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E004",
+      "source_name_cn": "佩纳忒斯",
+      "relation_type": "并列",
+      "target_name_cn": "拉尔神",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E004",
+      "source_name_cn": "佩纳忒斯",
+      "relation_type": "携带",
+      "target_name_cn": "埃涅阿斯",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E004",
+      "source_name_cn": "佩纳忒斯",
+      "relation_type": "守护",
+      "target_name_cn": "家庭与罗马国家",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E005",
+      "source_name_cn": "家主守护灵",
+      "relation_type": "守护",
+      "target_name_cn": "个人或团体",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E005",
+      "source_name_cn": "家主守护灵",
+      "relation_type": "家庭祭祀并列",
+      "target_name_cn": "拉尔与佩纳忒斯",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E006",
+      "source_name_cn": "亡灵诸神",
+      "relation_type": "关联",
+      "target_name_cn": "葬仪",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E006",
+      "source_name_cn": "亡灵诸神",
+      "relation_type": "关联",
+      "target_name_cn": "祖先记忆",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E006",
+      "source_name_cn": "亡灵诸神",
+      "relation_type": "对照",
+      "target_name_cn": "凶魂 Lemures",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E007",
+      "source_name_cn": "终界神",
+      "relation_type": "守护",
+      "target_name_cn": "界石与土地",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E007",
+      "source_name_cn": "终界神",
+      "relation_type": "祭日",
+      "target_name_cn": "Terminalia",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E007",
+      "source_name_cn": "终界神",
+      "relation_type": "无直接对应",
+      "target_name_cn": "希腊神系",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E008",
+      "source_name_cn": "信义女神",
+      "relation_type": "职能",
+      "target_name_cn": "信义与誓言",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E008",
+      "source_name_cn": "信义女神",
+      "relation_type": "崇拜关联",
+      "target_name_cn": "元老院与国家契约",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E009",
+      "source_name_cn": "福尔图娜",
+      "relation_type": "职能",
+      "target_name_cn": "机运",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E009",
+      "source_name_cn": "福尔图娜",
+      "relation_type": "崇拜中心",
+      "target_name_cn": "普雷涅斯特",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E009",
+      "source_name_cn": "福尔图娜",
+      "relation_type": "对应／融合",
+      "target_name_cn": "堤喀",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E010",
+      "source_name_cn": "贝罗娜",
+      "relation_type": "同盟／祭祀关联",
+      "target_name_cn": "玛尔斯",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E010",
+      "source_name_cn": "贝罗娜",
+      "relation_type": "职能",
+      "target_name_cn": "宣战与战争",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E011",
+      "source_name_cn": "法乌努斯",
+      "relation_type": "配偶／对应传统",
+      "target_name_cn": "法乌娜",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E011",
+      "source_name_cn": "法乌努斯",
+      "relation_type": "融合对应",
+      "target_name_cn": "潘",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E011",
+      "source_name_cn": "法乌努斯",
+      "relation_type": "职能",
+      "target_name_cn": "乡野与预言",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E012",
+      "source_name_cn": "波摩娜",
+      "relation_type": "配偶",
+      "target_name_cn": "维尔图姆努斯",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E012",
+      "source_name_cn": "波摩娜",
+      "relation_type": "职能",
+      "target_name_cn": "果树与园艺",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E013",
+      "source_name_cn": "埃涅阿斯",
+      "relation_type": "父亲",
+      "target_name_cn": "安喀塞斯",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E013",
+      "source_name_cn": "埃涅阿斯",
+      "relation_type": "儿子",
+      "target_name_cn": "阿斯卡尼乌斯",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E013",
+      "source_name_cn": "埃涅阿斯",
+      "relation_type": "配偶",
+      "target_name_cn": "克瑞乌萨／拉维尼娅",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E013",
+      "source_name_cn": "埃涅阿斯",
+      "relation_type": "恋人",
+      "target_name_cn": "狄多",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E013",
+      "source_name_cn": "埃涅阿斯",
+      "relation_type": "敌对",
+      "target_name_cn": "图尔努斯",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E013",
+      "source_name_cn": "埃涅阿斯",
+      "relation_type": "携带",
+      "target_name_cn": "佩纳忒斯",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E014",
+      "source_name_cn": "拉维尼娅",
+      "relation_type": "父亲",
+      "target_name_cn": "拉丁努斯",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E014",
+      "source_name_cn": "拉维尼娅",
+      "relation_type": "母亲",
+      "target_name_cn": "阿玛塔",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E014",
+      "source_name_cn": "拉维尼娅",
+      "relation_type": "配偶",
+      "target_name_cn": "埃涅阿斯",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E014",
+      "source_name_cn": "拉维尼娅",
+      "relation_type": "原订婚／争夺",
+      "target_name_cn": "图尔努斯",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E015",
+      "source_name_cn": "图尔努斯",
+      "relation_type": "争夺",
+      "target_name_cn": "拉维尼娅",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E015",
+      "source_name_cn": "图尔努斯",
+      "relation_type": "敌对／被杀",
+      "target_name_cn": "埃涅阿斯",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E015",
+      "source_name_cn": "图尔努斯",
+      "relation_type": "盟友",
+      "target_name_cn": "阿玛塔与意大利诸部",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E016",
+      "source_name_cn": "瑞亚·西尔维娅",
+      "relation_type": "父亲",
+      "target_name_cn": "努米托尔",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E016",
+      "source_name_cn": "瑞亚·西尔维娅",
+      "relation_type": "叔祖／迫害",
+      "target_name_cn": "阿穆利乌斯",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E016",
+      "source_name_cn": "瑞亚·西尔维娅",
+      "relation_type": "母亲",
+      "target_name_cn": "罗慕路斯与雷穆斯",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E016",
+      "source_name_cn": "瑞亚·西尔维娅",
+      "relation_type": "神性配偶传统",
+      "target_name_cn": "玛尔斯",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E017",
+      "source_name_cn": "罗慕路斯",
+      "relation_type": "双生兄弟",
+      "target_name_cn": "雷穆斯",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E017",
+      "source_name_cn": "罗慕路斯",
+      "relation_type": "母亲",
+      "target_name_cn": "瑞亚·西尔维娅",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E017",
+      "source_name_cn": "罗慕路斯",
+      "relation_type": "神性父亲",
+      "target_name_cn": "玛尔斯",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E017",
+      "source_name_cn": "罗慕路斯",
+      "relation_type": "建立",
+      "target_name_cn": "罗马",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E017",
+      "source_name_cn": "罗慕路斯",
+      "relation_type": "神化",
+      "target_name_cn": "奎里努斯",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E018",
+      "source_name_cn": "雷穆斯",
+      "relation_type": "双生兄弟",
+      "target_name_cn": "罗慕路斯",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E018",
+      "source_name_cn": "雷穆斯",
+      "relation_type": "母亲",
+      "target_name_cn": "瑞亚·西尔维娅",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E018",
+      "source_name_cn": "雷穆斯",
+      "relation_type": "神性父亲",
+      "target_name_cn": "玛尔斯",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E019",
+      "source_name_cn": "埃革里娅",
+      "relation_type": "顾问／配偶传统",
+      "target_name_cn": "努马",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E019",
+      "source_name_cn": "埃革里娅",
+      "relation_type": "职能",
+      "target_name_cn": "预言与泉水",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E019",
+      "source_name_cn": "埃革里娅",
+      "relation_type": "启示",
+      "target_name_cn": "罗马祭仪",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E020",
+      "source_name_cn": "卢克蕾提娅",
+      "relation_type": "配偶",
+      "target_name_cn": "科拉提努斯",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E020",
+      "source_name_cn": "卢克蕾提娅",
+      "relation_type": "受害于",
+      "target_name_cn": "塞克斯图斯·塔克文",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "ROM-E020",
+      "source_name_cn": "卢克蕾提娅",
+      "relation_type": "激发反抗",
+      "target_name_cn": "布鲁图斯与罗马贵族",
+      "tradition": "罗马"
+    },
+    {
+      "source_id": "NOR-E001",
+      "source_name_cn": "金伦加鸿沟",
+      "relation_type": "介于",
+      "target_name_cn": "穆斯贝尔海姆与尼福尔海姆",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E001",
+      "source_name_cn": "金伦加鸿沟",
+      "relation_type": "生成环境",
+      "target_name_cn": "尤弥尔",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E002",
+      "source_name_cn": "穆斯贝尔海姆",
+      "relation_type": "对极",
+      "target_name_cn": "尼福尔海姆",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E002",
+      "source_name_cn": "穆斯贝尔海姆",
+      "relation_type": "统率／关联",
+      "target_name_cn": "苏尔特尔",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E002",
+      "source_name_cn": "穆斯贝尔海姆",
+      "relation_type": "作用",
+      "target_name_cn": "创世融冰",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E003",
+      "source_name_cn": "尼福尔海姆",
+      "relation_type": "对极",
+      "target_name_cn": "穆斯贝尔海姆",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E003",
+      "source_name_cn": "尼福尔海姆",
+      "relation_type": "泉源",
+      "target_name_cn": "赫瓦格密尔",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E003",
+      "source_name_cn": "尼福尔海姆",
+      "relation_type": "作用",
+      "target_name_cn": "创世冰霜",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E004",
+      "source_name_cn": "尤弥尔",
+      "relation_type": "滋养者",
+      "target_name_cn": "欧德姆布拉",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E004",
+      "source_name_cn": "尤弥尔",
+      "relation_type": "祖先",
+      "target_name_cn": "霜巨人",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E004",
+      "source_name_cn": "尤弥尔",
+      "relation_type": "被杀",
+      "target_name_cn": "奥丁、维利、维",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E004",
+      "source_name_cn": "尤弥尔",
+      "relation_type": "身体构成",
+      "target_name_cn": "世界",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E005",
+      "source_name_cn": "欧德姆布拉",
+      "relation_type": "滋养",
+      "target_name_cn": "尤弥尔",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E005",
+      "source_name_cn": "欧德姆布拉",
+      "relation_type": "舔出",
+      "target_name_cn": "布利",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E006",
+      "source_name_cn": "布利",
+      "relation_type": "生成者",
+      "target_name_cn": "欧德姆布拉",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E006",
+      "source_name_cn": "布利",
+      "relation_type": "父亲",
+      "target_name_cn": "博尔",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E006",
+      "source_name_cn": "布利",
+      "relation_type": "祖先",
+      "target_name_cn": "奥丁、维利、维",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E007",
+      "source_name_cn": "博尔",
+      "relation_type": "父亲",
+      "target_name_cn": "布利",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E007",
+      "source_name_cn": "博尔",
+      "relation_type": "配偶",
+      "target_name_cn": "贝斯特拉",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E007",
+      "source_name_cn": "博尔",
+      "relation_type": "父亲",
+      "target_name_cn": "奥丁、维利、维",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E008",
+      "source_name_cn": "贝斯特拉",
+      "relation_type": "父亲",
+      "target_name_cn": "波尔颂",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E008",
+      "source_name_cn": "贝斯特拉",
+      "relation_type": "配偶",
+      "target_name_cn": "博尔",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E008",
+      "source_name_cn": "贝斯特拉",
+      "relation_type": "母亲",
+      "target_name_cn": "奥丁、维利、维",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E009",
+      "source_name_cn": "维利",
+      "relation_type": "兄弟",
+      "target_name_cn": "奥丁与维",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E009",
+      "source_name_cn": "维利",
+      "relation_type": "共同杀死",
+      "target_name_cn": "尤弥尔",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E009",
+      "source_name_cn": "维利",
+      "relation_type": "创造",
+      "target_name_cn": "阿斯克与恩布拉",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E010",
+      "source_name_cn": "维",
+      "relation_type": "兄弟",
+      "target_name_cn": "奥丁与维利",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E010",
+      "source_name_cn": "维",
+      "relation_type": "共同杀死",
+      "target_name_cn": "尤弥尔",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E010",
+      "source_name_cn": "维",
+      "relation_type": "创造",
+      "target_name_cn": "阿斯克与恩布拉",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E011",
+      "source_name_cn": "尼约德",
+      "relation_type": "父亲",
+      "target_name_cn": "弗雷与芙蕾雅",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E011",
+      "source_name_cn": "尼约德",
+      "relation_type": "配偶",
+      "target_name_cn": "斯卡蒂",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E011",
+      "source_name_cn": "尼约德",
+      "relation_type": "人质交换",
+      "target_name_cn": "阿萨神族",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E012",
+      "source_name_cn": "克瓦希尔",
+      "relation_type": "由…创造",
+      "target_name_cn": "阿萨与华纳神族",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E012",
+      "source_name_cn": "克瓦希尔",
+      "relation_type": "被杀",
+      "target_name_cn": "菲亚拉尔与加拉尔",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E012",
+      "source_name_cn": "克瓦希尔",
+      "relation_type": "血酿成",
+      "target_name_cn": "诗歌蜜酒",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E013",
+      "source_name_cn": "斯卡蒂",
+      "relation_type": "父亲",
+      "target_name_cn": "夏基",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E013",
+      "source_name_cn": "斯卡蒂",
+      "relation_type": "配偶",
+      "target_name_cn": "尼约德",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E013",
+      "source_name_cn": "斯卡蒂",
+      "relation_type": "索赔／和解",
+      "target_name_cn": "阿萨神族",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E013",
+      "source_name_cn": "斯卡蒂",
+      "relation_type": "敌对",
+      "target_name_cn": "洛基",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E014",
+      "source_name_cn": "格尔德",
+      "relation_type": "配偶",
+      "target_name_cn": "弗雷",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E014",
+      "source_name_cn": "格尔德",
+      "relation_type": "使者／胁迫",
+      "target_name_cn": "史基尼尔",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E014",
+      "source_name_cn": "格尔德",
+      "relation_type": "父亲",
+      "target_name_cn": "吉米尔",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E015",
+      "source_name_cn": "密米尔",
+      "relation_type": "顾问",
+      "target_name_cn": "奥丁",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E015",
+      "source_name_cn": "密米尔",
+      "relation_type": "守护",
+      "target_name_cn": "密米尔之泉",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E015",
+      "source_name_cn": "密米尔",
+      "relation_type": "被斩首",
+      "target_name_cn": "华纳神族传统",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E016",
+      "source_name_cn": "乌尔德",
+      "relation_type": "同列",
+      "target_name_cn": "薇儿丹蒂与诗寇蒂",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E016",
+      "source_name_cn": "乌尔德",
+      "relation_type": "居所",
+      "target_name_cn": "乌尔德之泉",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E016",
+      "source_name_cn": "乌尔德",
+      "relation_type": "决定",
+      "target_name_cn": "生命命运",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E017",
+      "source_name_cn": "薇儿丹蒂",
+      "relation_type": "同列",
+      "target_name_cn": "乌尔德与诗寇蒂",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E017",
+      "source_name_cn": "薇儿丹蒂",
+      "relation_type": "决定",
+      "target_name_cn": "生命命运",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E018",
+      "source_name_cn": "诗寇蒂",
+      "relation_type": "同列",
+      "target_name_cn": "乌尔德与薇儿丹蒂",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E018",
+      "source_name_cn": "诗寇蒂",
+      "relation_type": "身份交叉",
+      "target_name_cn": "女武神",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E018",
+      "source_name_cn": "诗寇蒂",
+      "relation_type": "决定",
+      "target_name_cn": "生命命运",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E019",
+      "source_name_cn": "芬里尔",
+      "relation_type": "父母",
+      "target_name_cn": "洛基与安格尔波达",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E019",
+      "source_name_cn": "芬里尔",
+      "relation_type": "被束缚",
+      "target_name_cn": "诸神",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E019",
+      "source_name_cn": "芬里尔",
+      "relation_type": "咬断手",
+      "target_name_cn": "提尔",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E019",
+      "source_name_cn": "芬里尔",
+      "relation_type": "杀死",
+      "target_name_cn": "奥丁",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E019",
+      "source_name_cn": "芬里尔",
+      "relation_type": "被杀",
+      "target_name_cn": "维达尔",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E020",
+      "source_name_cn": "耶梦加得",
+      "relation_type": "父母",
+      "target_name_cn": "洛基与安格尔波达",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E020",
+      "source_name_cn": "耶梦加得",
+      "relation_type": "宿敌",
+      "target_name_cn": "索尔",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E020",
+      "source_name_cn": "耶梦加得",
+      "relation_type": "环绕",
+      "target_name_cn": "米德加尔特",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E021",
+      "source_name_cn": "赫尔",
+      "relation_type": "父母",
+      "target_name_cn": "洛基与安格尔波达",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E021",
+      "source_name_cn": "赫尔",
+      "relation_type": "统治",
+      "target_name_cn": "赫尔领域",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E021",
+      "source_name_cn": "赫尔",
+      "relation_type": "扣留／条件释放",
+      "target_name_cn": "巴德尔",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E022",
+      "source_name_cn": "海姆达尔",
+      "relation_type": "守卫",
+      "target_name_cn": "彩虹桥",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E022",
+      "source_name_cn": "海姆达尔",
+      "relation_type": "吹响",
+      "target_name_cn": "加拉尔霍恩",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E022",
+      "source_name_cn": "海姆达尔",
+      "relation_type": "宿敌／互杀",
+      "target_name_cn": "洛基",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E022",
+      "source_name_cn": "海姆达尔",
+      "relation_type": "可能身份",
+      "target_name_cn": "里格",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E023",
+      "source_name_cn": "巴德尔",
+      "relation_type": "父母",
+      "target_name_cn": "奥丁与弗丽嘉",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E023",
+      "source_name_cn": "巴德尔",
+      "relation_type": "配偶",
+      "target_name_cn": "南娜",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E023",
+      "source_name_cn": "巴德尔",
+      "relation_type": "兄弟／误杀",
+      "target_name_cn": "霍德尔",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E023",
+      "source_name_cn": "巴德尔",
+      "relation_type": "策划死亡",
+      "target_name_cn": "洛基",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E023",
+      "source_name_cn": "巴德尔",
+      "relation_type": "使者救援",
+      "target_name_cn": "赫尔莫德",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E024",
+      "source_name_cn": "赫尔莫德",
+      "relation_type": "兄弟／同族",
+      "target_name_cn": "巴德尔",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E024",
+      "source_name_cn": "赫尔莫德",
+      "relation_type": "骑乘",
+      "target_name_cn": "斯雷普尼尔",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E024",
+      "source_name_cn": "赫尔莫德",
+      "relation_type": "谈判",
+      "target_name_cn": "赫尔",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E024",
+      "source_name_cn": "赫尔莫德",
+      "relation_type": "奉命",
+      "target_name_cn": "弗丽嘉",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E025",
+      "source_name_cn": "苏尔特尔",
+      "relation_type": "领域",
+      "target_name_cn": "穆斯贝尔海姆",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E025",
+      "source_name_cn": "苏尔特尔",
+      "relation_type": "敌对／杀死",
+      "target_name_cn": "弗雷",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "NOR-E025",
+      "source_name_cn": "苏尔特尔",
+      "relation_type": "焚烧",
+      "target_name_cn": "世界",
+      "tradition": "北欧"
+    },
+    {
+      "source_id": "GR-ROM-X001",
+      "source_name_cn": "宙斯",
+      "relation_type": "融合／类比，不等同",
+      "target_name_cn": "朱庇特",
+      "tradition": "跨希腊—罗马"
+    },
+    {
+      "source_id": "GR-ROM-X002",
+      "source_name_cn": "赫拉",
+      "relation_type": "融合／类比，不等同",
+      "target_name_cn": "朱诺",
+      "tradition": "跨希腊—罗马"
+    },
+    {
+      "source_id": "GR-ROM-X003",
+      "source_name_cn": "阿瑞斯",
+      "relation_type": "融合／类比，差异显著",
+      "target_name_cn": "玛尔斯",
+      "tradition": "跨希腊—罗马"
+    },
+    {
+      "source_id": "GR-ROM-X004",
+      "source_name_cn": "雅典娜",
+      "relation_type": "融合／类比，不等同",
+      "target_name_cn": "密涅瓦",
+      "tradition": "跨希腊—罗马"
+    },
+    {
+      "source_id": "GR-ROM-X005",
+      "source_name_cn": "阿佛洛狄忒",
+      "relation_type": "融合／类比，不等同",
+      "target_name_cn": "维纳斯",
+      "tradition": "跨希腊—罗马"
+    },
+    {
+      "source_id": "GR-ROM-X006",
+      "source_name_cn": "赫耳墨斯",
+      "relation_type": "融合／类比，不等同",
+      "target_name_cn": "墨丘利",
+      "tradition": "跨希腊—罗马"
+    },
+    {
+      "source_id": "GR-ROM-X007",
+      "source_name_cn": "克洛诺斯",
+      "relation_type": "融合／类比，神话重构",
+      "target_name_cn": "萨图尔努斯",
+      "tradition": "跨希腊—罗马"
+    },
+    {
+      "source_id": "IND-X001",
+      "source_name_cn": "楼陀罗",
+      "relation_type": "神格演变／传统衔接",
+      "target_name_cn": "湿婆",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "IND-X002",
+      "source_name_cn": "萨蒂",
+      "relation_type": "转生传统／神学同一",
+      "target_name_cn": "帕尔瓦蒂",
+      "tradition": "印度"
+    },
+    {
+      "source_id": "NOR-X001",
+      "source_name_cn": "诗寇蒂",
+      "relation_type": "身份交叉／同名可能",
+      "target_name_cn": "女武神诗寇蒂",
+      "tradition": "北欧"
+    }
+  ],
+  "source_registry": {
+    "印度": [
+      "《梨俱吠陀》：重点包括1.32、10.10、10.14、10.90、10.127及黎明、双马童、楼陀罗颂歌。",
+      "《百道梵书》1.8.1：摩奴与洪水的早期重要版本。",
+      "《罗摩衍那》：尤其《童年篇》恒河降世与王族谱系。",
+      "《摩诃婆罗多》：初篇、大会篇、森林篇、毗湿摩篇、德罗纳篇、迦尔纳篇、和平篇等。",
+      "《薄伽梵歌》：作为《摩诃婆罗多·毗湿摩篇》中的十八章对话。",
+      "《薄伽梵往世书》《毗湿奴往世书》《湿婆往世书》：化身、女神与教派叙事；使用时注明版本层级。"
+    ],
+    "希腊": [
+      "赫西俄德《神谱》：原初神、泰坦谱系、继承神话与普罗米修斯。",
+      "赫西俄德《工作与时日》：潘多拉、人类时代与伦理秩序。",
+      "《荷马颂歌·致得墨忒耳》：珀耳塞福涅与厄琉西斯传统。",
+      "荷马《伊利亚特》《奥德赛》：特洛伊战争局部与返乡叙事。",
+      "埃斯库罗斯、索福克勒斯、欧里庇得斯悲剧：家族诅咒、司法、女性与城邦冲突。",
+      "阿波罗多洛斯《书库》：便于补全谱系，但属于较晚的汇编来源。"
+    ],
+    "罗马": [
+      "维吉尔《埃涅阿斯纪》：特洛伊逃亡、狄多、冥界与拉丁战争。",
+      "李维《自建城以来史》第1卷：建城、王政、卢克蕾提娅与共和国起源。",
+      "奥维德《岁时记》：罗马节日、祭仪与建国传统。",
+      "奥维德《变形记》：希腊—罗马文学融合版本，不能自动视作早期罗马本土传统。",
+      "普鲁塔克《罗慕路斯传》《努马传》与哈利卡纳苏斯的狄奥尼修斯：提供平行版本。",
+      "铭文、家祠与祭祀考古：拉尔、佩纳忒斯、Genius、Manes 等应优先结合宗教实践解释。"
+    ],
+    "北欧": [
+      "《诗体埃达》：《女先知的预言》《高人的箴言》《瓦夫苏鲁特尼尔之歌》《格里姆尼尔之歌》《索列姆之歌》《希米尔之歌》《史基尼尔之歌》《洛基的争辩》《巴德尔之梦》等。",
+      "《散文埃达·欺骗古鲁菲》：创世、诸神、巴德尔之死与诸神黄昏的体系化叙述。",
+      "《散文埃达·诗语法》：克瓦希尔、诗歌蜜酒、伊登、夏基及隐喻称谓来源。",
+      "《英格林家族萨迦》：阿萨—华纳战争与王族化叙述，需和诗体材料区分。",
+      "《沃尔松格萨迦》及英雄诗：希格尔德、布伦希尔德等英雄传统，不与纯神祇宇宙论混为一层。"
+    ]
+  }
+}

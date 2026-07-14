@@ -1,0 +1,434 @@
+import patchJson from "./content-patch-v2.2.json";
+import type {
+  FigureGroup,
+  MythDataset,
+  RawRelation,
+  RelationEdge,
+  StoryStep,
+  SupplementalRelation,
+} from "./myth-data";
+
+export type MythKey = "india" | "greece" | "rome" | "norse";
+
+type PatchEntity = {
+  id: string;
+  tradition: string;
+  action: "ADD" | "ENRICH";
+  name_cn: string;
+  name_en: string;
+  original_name: string;
+  category: string;
+  tradition_layer: string;
+  summary_cn: string;
+  summary_en: string;
+  relations: string[];
+  primary_sources: string[];
+  variant_notes: string;
+};
+
+type PatchRelation = {
+  source_id: string;
+  source_name_cn: string;
+  relation_type: string;
+  target_name_cn: string;
+  tradition: string;
+};
+
+type PatchStory = {
+  id: string;
+  tradition: string;
+  title_cn: string;
+  title_en: string;
+  summary_cn: string;
+  summary_en: string;
+  participants: string[];
+  primary_sources: string[];
+  editorial_notes: string;
+};
+
+type PatchConcept = {
+  id: string;
+  tradition: string;
+  name_cn: string;
+  name_en: string;
+  definition_cn: string;
+  definition_en: string;
+  editorial_notes: string;
+  primary_sources: string[];
+};
+
+type ContentPatch = {
+  entities: PatchEntity[];
+  relations: PatchRelation[];
+  stories: PatchStory[];
+  concepts: PatchConcept[];
+  source_registry: Record<string, string[]>;
+};
+
+export type PatchMergeStats = {
+  entitiesAdded: number;
+  entitiesEnriched: number;
+  addMatchedExisting: number;
+  enrichSkipped: string[];
+  relationsRetained: number;
+  relationsResolved: number;
+  storiesAdded: number;
+  storiesEnriched: number;
+  conceptsAdded: number;
+  conceptsEnriched: number;
+};
+
+const patch = patchJson as ContentPatch;
+const traditionKeys: Record<string, MythKey> = {
+  印度: "india",
+  希腊: "greece",
+  罗马: "rome",
+  北欧: "norse",
+};
+
+const relationEnglish: Record<string, string> = {
+  父亲: "father of", 母亲: "mother of", 父子: "father and son", 母子: "mother and son",
+  父女: "father and daughter", 母女: "mother and daughter", 配偶: "consort of", 兄弟: "brother of",
+  姐妹: "sister of", 兄妹: "siblings", 孪生: "twins", 祖先: "ancestor of", 后裔: "descendant of",
+  创造: "creates", 诞生: "birth of", 化身: "avatar of", 对手: "opponent of", 敌对: "opposed to",
+  杀死: "kills", 被杀: "killed by", 守护: "protects", 帮助: "aids", 导师: "mentor of",
+  主人: "master of", 坐骑: "mount of", 关联: "associated with", 对照: "contrasted with",
+  同族: "same lineage", 成员: "member of", 统治: "rules", 预言: "prophesies",
+};
+
+const groupFor = (entity: PatchEntity): FigureGroup => {
+  const text = `${entity.category} ${entity.tradition_layer}`;
+  if (/原初|创世|宇宙|祖先|神母|生主|吠陀|泰坦|诺恩|命运/.test(text)) return "creation";
+  if (/怪物|巨人|冥界|亡者|复仇|火巨人|边界|猛烈|阿修罗/.test(text)) return "transformation";
+  if (/英雄|王|导师|先知|人物|贞女|虔信|叙事者/.test(text)) return "devotion";
+  return "preservation";
+};
+
+const normalize = (value: string) => value
+  .normalize("NFKD")
+  .toLowerCase()
+  .replace(/[‐‑‒–—―·•・'’‘“”"`´]/g, "")
+  .replace(/[\s_()（）\[\]{}：:，,。.!！?？／/\\-]/g, "");
+
+const aliasesFor = (value: string) => Array.from(new Set([
+  value,
+  ...value.split(/[／/]/g),
+  ...value.split(/[（(]/g).slice(0, 1),
+].map((item) => normalize(item)).filter(Boolean)));
+
+const cloneDataset = (dataset: MythDataset): MythDataset => ({
+  ...dataset,
+  figures: Object.fromEntries(Object.entries(dataset.figures).map(([key, figure]) => [key, {
+    ...figure,
+    aliases: [...(figure.aliases ?? [])],
+    primarySources: [...(figure.primarySources ?? [])],
+    supplementalRelations: [...(figure.supplementalRelations ?? [])],
+  }])),
+  edges: dataset.edges.map((edge) => ({ ...edge })),
+  lenses: Object.fromEntries(Object.entries(dataset.lenses).map(([key, lens]) => [key, { ...lens, keys: [...lens.keys] }])),
+  stories: dataset.stories.map((story) => ({
+    ...story,
+    tags: [...story.tags],
+    outline: story.outline.map((step) => ({ ...step })),
+    participants: [...(story.participants ?? [])],
+    primarySources: [...(story.primarySources ?? [])],
+  })),
+  concepts: dataset.concepts.map((concept) => ({ ...concept, primarySources: [...(concept.primarySources ?? [])] })),
+  rawRelations: [...(dataset.rawRelations ?? [])],
+  sourceRegistry: [...(dataset.sourceRegistry ?? [])],
+});
+
+const unique = (items: string[]) => Array.from(new Set(items.map((item) => item.trim()).filter(Boolean)));
+const mergeText = (current: string, addition: string) => {
+  if (!addition || normalize(current).includes(normalize(addition))) return current;
+  return `${current.trim()} ${addition.trim()}`.trim();
+};
+
+const sourceText = (sources: string[]) => unique(sources).join(" · ");
+
+const relationTypeEnglish = (value: string) => {
+  if (/融合|类比/.test(value)) return "syncretized with; comparable, not identical";
+  const exact = relationEnglish[value];
+  if (exact) return exact;
+  const fragment = Object.entries(relationEnglish).find(([key]) => value.includes(key));
+  return fragment?.[1] ?? "associated with";
+};
+
+const sentences = (value: string, language: "zh" | "en") => {
+  const parts = language === "zh"
+    ? value.split(/(?<=[。！？])/u)
+    : value.split(/(?<=[.!?])\s+/u);
+  return parts.map((item) => item.trim()).filter(Boolean).slice(0, 5);
+};
+
+const outlineFrom = (zh: string, en: string): StoryStep[] => {
+  const zhParts = sentences(zh, "zh");
+  const enParts = sentences(en, "en");
+  const length = Math.max(zhParts.length, enParts.length, 1);
+  return Array.from({ length }, (_, index) => ({
+    labelZh: `脉络 ${String(index + 1).padStart(2, "0")}`,
+    labelEn: `Narrative ${String(index + 1).padStart(2, "0")}`,
+    zh: zhParts[index] ?? zhParts.at(-1) ?? zh,
+    en: enParts[index] ?? enParts.at(-1) ?? en,
+  }));
+};
+
+const addLookup = (lookup: Map<string, string>, value: string, key: string) => {
+  aliasesFor(value).forEach((alias) => {
+    if (!lookup.has(alias)) lookup.set(alias, key);
+  });
+};
+
+const safeKey = (id: string) => `patch_${id.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "")}`;
+
+export function applyContentPatch(base: Record<MythKey, MythDataset>): {
+  data: Record<MythKey, MythDataset>;
+  stats: PatchMergeStats;
+} {
+  const data = Object.fromEntries(Object.entries(base).map(([key, dataset]) => [key, cloneDataset(dataset)])) as Record<MythKey, MythDataset>;
+  const stats: PatchMergeStats = {
+    entitiesAdded: 0, entitiesEnriched: 0, addMatchedExisting: 0, enrichSkipped: [],
+    relationsRetained: 0, relationsResolved: 0,
+    storiesAdded: 0, storiesEnriched: 0, conceptsAdded: 0, conceptsEnriched: 0,
+  };
+
+  const keyById = new Map<string, { myth: MythKey; key: string }>();
+  const lookups = Object.fromEntries((Object.keys(data) as MythKey[]).map((myth) => {
+    const lookup = new Map<string, string>();
+    Object.entries(data[myth].figures).forEach(([key, figure]) => {
+      addLookup(lookup, figure.zh, key);
+      addLookup(lookup, figure.en, key);
+      figure.aliases?.forEach((alias) => addLookup(lookup, alias, key));
+      if (figure.contentId) keyById.set(figure.contentId, { myth, key });
+    });
+    return [myth, lookup];
+  })) as Record<MythKey, Map<string, string>>;
+
+  const addedKeys = Object.fromEntries((Object.keys(data) as MythKey[]).map((key) => [key, [] as string[]])) as Record<MythKey, string[]>;
+
+  patch.entities.forEach((entity) => {
+    const myth = traditionKeys[entity.tradition];
+    if (!myth) return;
+    const lookup = lookups[myth];
+    const existingById = keyById.get(entity.id)?.key;
+    const existingByName = aliasesFor(entity.name_en).map((name) => lookup.get(name)).find(Boolean)
+      ?? aliasesFor(entity.name_cn).map((name) => lookup.get(name)).find(Boolean);
+    const existingKey = existingById ?? existingByName;
+
+    if (entity.action === "ENRICH" && !existingKey) {
+      stats.enrichSkipped.push(entity.id);
+      return;
+    }
+
+    let key = existingKey;
+    if (!key) {
+      key = safeKey(entity.id);
+      data[myth].figures[key] = {
+        zh: entity.name_cn,
+        en: entity.name_en,
+        native: entity.original_name || entity.name_en,
+        roleZh: entity.category,
+        roleEn: `${entity.name_en} · ${entity.tradition_layer}`,
+        summaryZh: entity.summary_cn,
+        summaryEn: entity.summary_en,
+        source: sourceText(entity.primary_sources),
+        group: groupFor(entity),
+        graph: false,
+        x: 0,
+        y: 0,
+        contentId: entity.id,
+        category: entity.category,
+        traditionLayer: entity.tradition_layer,
+        variantNotes: entity.variant_notes,
+        aliases: unique([entity.name_cn, entity.name_en, entity.original_name]),
+        primarySources: unique(entity.primary_sources),
+        supplementalRelations: [],
+      };
+      addedKeys[myth].push(key);
+      stats.entitiesAdded += 1;
+    } else {
+      const current = data[myth].figures[key];
+      current.contentId ??= entity.id;
+      current.summaryZh = mergeText(current.summaryZh, entity.summary_cn);
+      current.summaryEn = mergeText(current.summaryEn, entity.summary_en);
+      current.source = sourceText([current.source, ...entity.primary_sources]);
+      current.primarySources = unique([...(current.primarySources ?? []), ...entity.primary_sources]);
+      current.aliases = unique([...(current.aliases ?? []), entity.name_cn, entity.name_en, entity.original_name]);
+      current.category ??= entity.category;
+      current.traditionLayer ??= entity.tradition_layer;
+      current.variantNotes = mergeText(current.variantNotes ?? "", entity.variant_notes);
+      if (entity.action === "ADD") stats.addMatchedExisting += 1;
+      else stats.entitiesEnriched += 1;
+    }
+
+    keyById.set(entity.id, { myth, key });
+    addLookup(lookup, entity.name_cn, key);
+    addLookup(lookup, entity.name_en, key);
+    addLookup(lookup, entity.original_name, key);
+  });
+
+  const chineseAliases: Record<string, { myth: MythKey; key: string }> = {
+    赫耳墨斯: { myth: "greece", key: "hermes" },
+    盖亚: { myth: "greece", key: "gaia" },
+    萨蒂: { myth: "india", key: "sati" },
+  };
+
+  const resolveName = (name: string, preferredMyth?: MythKey) => {
+    const alias = chineseAliases[name];
+    if (alias && data[alias.myth].figures[alias.key]) return alias;
+    if (preferredMyth) {
+      const key = lookups[preferredMyth].get(normalize(name));
+      if (key) return { myth: preferredMyth, key };
+    }
+    for (const myth of Object.keys(data) as MythKey[]) {
+      const key = lookups[myth].get(normalize(name));
+      if (key) return { myth, key };
+    }
+    return undefined;
+  };
+
+  const edgeSignatures = Object.fromEntries((Object.keys(data) as MythKey[]).map((myth) => [myth, new Set(data[myth].edges.map((edge) => `${edge.from}|${edge.to}|${edge.kind}`))])) as Record<MythKey, Set<string>>;
+
+  patch.relations.forEach((relation) => {
+    let source = keyById.get(relation.source_id);
+    if (!source) {
+      const preferred = relation.tradition === "跨希腊—罗马" ? "greece" : traditionKeys[relation.tradition];
+      source = resolveName(relation.source_name_cn, preferred);
+    }
+    const sourceEntity = patch.entities.find((entity) => entity.id === relation.source_id);
+    const sourceMyth = source?.myth ?? (sourceEntity ? traditionKeys[sourceEntity.tradition] : undefined) ?? (relation.tradition === "跨希腊—罗马" ? "greece" : traditionKeys[relation.tradition]);
+    if (!sourceMyth) return;
+    const target = resolveName(relation.target_name_cn, relation.tradition === "跨希腊—罗马" ? "rome" : sourceMyth);
+    const raw: RawRelation = {
+      sourceId: relation.source_id,
+      sourceNameZh: relation.source_name_cn,
+      relationType: relation.relation_type,
+      targetNameZh: relation.target_name_cn,
+      tradition: relation.tradition,
+      resolvedSourceKey: source?.key,
+      resolvedTargetKey: target?.key,
+    };
+    data[sourceMyth].rawRelations?.push(raw);
+    stats.relationsRetained += 1;
+
+    if (!source) return;
+    const sourceFigure = data[source.myth].figures[source.key];
+    const supplemental: SupplementalRelation = {
+      relationType: relation.relation_type,
+      targetZh: relation.target_name_cn,
+      targetEn: target ? data[target.myth].figures[target.key].en : undefined,
+      tradition: relation.tradition,
+      sourceId: relation.source_id,
+      resolvedKey: target?.myth === source.myth ? target.key : undefined,
+    };
+
+    if (!target || target.myth !== source.myth) {
+      const signature = `${supplemental.relationType}|${supplemental.targetZh}|${supplemental.tradition}`;
+      if (!sourceFigure.supplementalRelations?.some((item) => `${item.relationType}|${item.targetZh}|${item.tradition}` === signature)) {
+        sourceFigure.supplementalRelations?.push(supplemental);
+      }
+      return;
+    }
+
+    const crossType = relation.tradition === "跨希腊—罗马" ? "syncretized_with" : relation.relation_type;
+    const signature = `${source.key}|${target.key}|${crossType}`;
+    const reverseSignature = `${target.key}|${source.key}|${crossType}`;
+    if (!edgeSignatures[source.myth].has(signature) && !edgeSignatures[source.myth].has(reverseSignature)) {
+      const edge: RelationEdge = {
+        from: source.key,
+        to: target.key,
+        zh: relation.relation_type,
+        en: relationTypeEnglish(relation.relation_type),
+        kind: crossType,
+      };
+      data[source.myth].edges.push(edge);
+      edgeSignatures[source.myth].add(signature);
+    }
+    stats.relationsResolved += 1;
+  });
+
+  (Object.keys(addedKeys) as MythKey[]).forEach((myth) => {
+    const chunks = Array.from({ length: Math.ceil(addedKeys[myth].length / 12) }, (_, index) => addedKeys[myth].slice(index * 12, (index + 1) * 12));
+    chunks.forEach((keys, index) => {
+      data[myth].lenses[`patch_${index + 1}`] = {
+        zh: `补全人物 ${index + 1}`,
+        en: `Expanded figures ${index + 1}`,
+        keys,
+      };
+    });
+  });
+
+  patch.stories.forEach((story) => {
+    const myth = traditionKeys[story.tradition];
+    if (!myth) return;
+    const existing = data[myth].stories.find((item) => item.contentId === story.id
+      || normalize(item.titleEn) === normalize(story.title_en)
+      || normalize(item.titleZh) === normalize(story.title_cn));
+    if (existing) {
+      existing.contentId ??= story.id;
+      existing.leadZh = mergeText(existing.leadZh, story.summary_cn);
+      existing.leadEn = mergeText(existing.leadEn, story.summary_en);
+      existing.source = sourceText([existing.source, ...story.primary_sources]);
+      existing.primarySources = unique([...(existing.primarySources ?? []), ...story.primary_sources]);
+      existing.participants = unique([...(existing.participants ?? existing.tags), ...story.participants]);
+      existing.tags = unique([...existing.tags, ...story.participants]);
+      existing.editorialNote = mergeText(existing.editorialNote ?? "", story.editorial_notes);
+      stats.storiesEnriched += 1;
+      return;
+    }
+    const next = Math.max(0, ...data[myth].stories.map((item) => Number.parseInt(item.number, 10) || 0)) + 1;
+    data[myth].stories.push({
+      number: String(next).padStart(2, "0"),
+      titleZh: story.title_cn,
+      titleEn: story.title_en,
+      leadZh: story.summary_cn,
+      leadEn: story.summary_en,
+      outline: outlineFrom(story.summary_cn, story.summary_en),
+      source: sourceText(story.primary_sources),
+      href: "",
+      tags: unique(story.participants),
+      contentId: story.id,
+      participants: unique(story.participants),
+      editorialNote: story.editorial_notes,
+      primarySources: unique(story.primary_sources),
+    });
+    stats.storiesAdded += 1;
+  });
+
+  patch.concepts.forEach((concept) => {
+    const myth = traditionKeys[concept.tradition];
+    if (!myth) return;
+    const existing = data[myth].concepts.find((item) => item.contentId === concept.id
+      || normalize(item.en) === normalize(concept.name_en)
+      || normalize(item.zh) === normalize(concept.name_cn));
+    if (existing) {
+      existing.contentId ??= concept.id;
+      existing.summaryZh = mergeText(existing.summaryZh, concept.definition_cn);
+      existing.summaryEn = mergeText(existing.summaryEn, concept.definition_en);
+      existing.source = sourceText([existing.source, ...concept.primary_sources]);
+      existing.primarySources = unique([...(existing.primarySources ?? []), ...concept.primary_sources]);
+      existing.editorialNote = mergeText(existing.editorialNote ?? "", concept.editorial_notes);
+      stats.conceptsEnriched += 1;
+      return;
+    }
+    data[myth].concepts.push({
+      zh: concept.name_cn,
+      en: concept.name_en,
+      native: concept.name_en,
+      summaryZh: concept.definition_cn,
+      summaryEn: concept.definition_en,
+      source: sourceText(concept.primary_sources),
+      contentId: concept.id,
+      editorialNote: concept.editorial_notes,
+      primarySources: unique(concept.primary_sources),
+    });
+    stats.conceptsAdded += 1;
+  });
+
+  Object.entries(patch.source_registry).forEach(([tradition, sources]) => {
+    const myth = traditionKeys[tradition];
+    if (myth) data[myth].sourceRegistry = unique([...(data[myth].sourceRegistry ?? []), ...sources]);
+  });
+
+  return { data, stats };
+}
